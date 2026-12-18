@@ -208,24 +208,20 @@
             padding: 40px 0;
         }
 
+        .hero-logo {
+            display: block;
+            max-width: 240px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 28px;
+            opacity: 0.95;
+        }
+
         .hero-name {
             font-family: var(--font-display);
             font-size: clamp(3.8rem, 8.2vw, 7.2rem);
             line-height: 0.9;
             color: var(--bone);
-            margin-bottom: 24px;
-        }
-
-        .hero-subtitle {
-            font-size: 1.02rem;
-            color: var(--muted);
-            max-width: 540px;
-            line-height: 1.65;
-        }
-
-        .hero-subtitle strong {
-            color: var(--bone);
-            font-weight: 500;
         }
 
         .hero-actions {
@@ -516,7 +512,7 @@
             color: var(--bg-deep);
         }
 
-        /* Multimedia */
+        /* Multimedia 2x2 */
         .video-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -524,11 +520,13 @@
 
         .video-card {
             border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
             display: flex;
             flex-direction: column;
         }
 
-        .video-card:last-child { border-right: 0; }
+        .video-card:nth-child(2n) { border-right: 0; }
+        .video-card:nth-last-child(-n+2) { border-bottom: 0; }
 
         .video-wrapper {
             position: relative;
@@ -550,6 +548,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             background: var(--bg-panel);
         }
 
@@ -568,6 +567,7 @@
             padding: 4px 10px;
             font-weight: 700;
             text-transform: uppercase;
+            white-space: nowrap;
         }
 
         /* Biografía & Tabla de Premios */
@@ -690,7 +690,7 @@
             color: #2b3035;
         }
 
-        /* Archivo Fotográfico (sin moodboards) */
+        /* Archivo Fotográfico */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -1038,8 +1038,8 @@
             .section-bar { grid-template-columns: 56px 1fr; }
             .section-action { display: none; }
             .disco-grid, .video-grid, .dual-feature { grid-template-columns: 1fr; }
-            .album-card, .video-card, .feature-panel { border-right: 0; border-bottom: 1px solid var(--line); }
-            .album-card:last-child, .video-card:last-child, .feature-panel:last-child { border-bottom: 0; }
+            .album-card, .video-card, .feature-panel { border-right: 0; border-bottom: 1px solid var(--line) !important; }
+            .album-card:last-child, .video-card:last-child, .feature-panel:last-child { border-bottom: 0 !important; }
             .hero-release-card { grid-template-columns: 1fr; }
             .spec-row { grid-template-columns: 1fr; gap: 4px; }
             footer { grid-template-columns: 1fr; text-align: center; }
@@ -1086,8 +1086,8 @@
             </div>
 
             <div class="hero-title-block">
+                <img src="logo.png" alt="Logo Marco Montero" class="hero-logo">
                 <h1 class="hero-name">Marco<br>Montero</h1>
-                <p class="hero-subtitle">Compositor, guitarrista e ingeniero de sonido. Música instrumental escrita para <strong>ensambles actuales</strong>, donde la guitarra eléctrica articula estructuras progresivas, atmósferas sobrias y pulsos contemporáneos.</p>
             </div>
 
             <div class="hero-actions">
@@ -1207,7 +1207,25 @@
             <div class="video-grid">
                 <div class="video-card">
                     <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/2J8v-ONCevI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/Jr5hQ5_U_BE" title="ZIGZAG - Marco Montero, Jose D. Porras (Video Oficial)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-meta">
+                        <span class="video-caption">ZIGZAG</span>
+                        <span class="video-tag">Video Oficial</span>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/3TsmpveaQxA" title="Pistacha Marchita - Marco Montero (Video Oficial)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-meta">
+                        <span class="video-caption">Pistacha Marchita</span>
+                        <span class="video-tag">Video Oficial</span>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/2J8v-ONCevI" title="El Gangster - Guitar Playthrough" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                     <div class="video-meta">
                         <span class="video-caption">El Gangster</span>
@@ -1216,7 +1234,7 @@
                 </div>
                 <div class="video-card">
                     <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/ln0_VUJKFTc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/ln0_VUJKFTc" title="Migrar o Morir - En Vivo @London Room" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                     <div class="video-meta">
                         <span class="video-caption">Migrar o Morir</span>
