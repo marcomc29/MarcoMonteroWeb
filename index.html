@@ -567,6 +567,7 @@
             border-right: 1px solid var(--line);
             display: flex;
             flex-direction: column;
+            justify-content: center;
             gap: 20px;
             background: var(--bg);
         }
@@ -583,32 +584,6 @@
             font-size: 0.96rem;
             color: var(--muted);
             line-height: 1.7;
-        }
-
-        .bio-specs {
-            margin-top: 12px;
-            border-top: 1px solid var(--line);
-        }
-
-        .spec-row {
-            display: grid;
-            grid-template-columns: 140px 1fr;
-            gap: 16px;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--line);
-            font-size: 0.88rem;
-        }
-
-        .spec-key {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            color: var(--amber);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        .spec-val {
-            color: var(--bone);
         }
 
         .awards-stack {
@@ -1032,7 +1007,6 @@
             .album-card, .video-card, .feature-panel { border-right: 0; border-bottom: 1px solid var(--line) !important; }
             .album-card:last-child, .video-card:last-child, .feature-panel:last-child { border-bottom: 0 !important; }
             .hero-release-card { grid-template-columns: 1fr; }
-            .spec-row { grid-template-columns: 1fr; gap: 4px; }
             footer { grid-template-columns: 1fr; text-align: center; }
             .social-nav { justify-content: center; }
             .player-track-info span { display: none; }
@@ -1250,21 +1224,6 @@
                     <p class="bio-text">
                         Su propuesta instrumental combina estructuras de rock progresivo con una sensibilidad directa y narrativa. Debutó en 2022 con el álbum solista <em>New Adventures</em> y continuó su catálogo con el EP <em>Entre Mareas</em> (2024) y el LP <em>Ecos de Anochecer</em> (2025).
                     </p>
-
-                    <div class="bio-specs">
-                        <div class="spec-row">
-                            <span class="spec-key">Formación</span>
-                            <span class="spec-val">Graduado con honores en Ingeniería de Sonido — ULACIT (2025)</span>
-                        </div>
-                        <div class="spec-row">
-                            <span class="spec-key">Directo</span>
-                            <span class="spec-val">Shows eléctricos respaldados por visuales ligados a la naturaleza y cada álbum</span>
-                        </div>
-                        <div class="spec-row">
-                            <span class="spec-key">Ubicación</span>
-                            <span class="spec-val">San Ramón, Alajuela, Costa Rica</span>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="awards-stack">
