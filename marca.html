@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marco Montero — Libro de Marca</title>
+    <title>Marco Montero — Brand Sheet (1 Pantalla)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #111417;
@@ -23,199 +23,126 @@
             --font-display: 'Archivo', sans-serif;
             --font-body: 'Inter', sans-serif;
             --font-mono: 'Space Mono', monospace;
-            --snap: all 0.16s linear;
+            --snap: all 0.14s linear;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0; }
-        html { scroll-behavior: smooth; font-size: 16px; }
 
         body {
             font-family: var(--font-body);
             background: var(--bg);
             color: var(--bone);
-            line-height: 1.6;
+            height: 100vh;
+            overflow: hidden;
+            display: grid;
+            grid-template-rows: 52px 1fr 34px;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Navegación superior */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--bg-deep);
-            border-bottom: 1px solid var(--line-strong);
-            display: flex;
-            justify-content: space-between;
-            align-items: stretch;
-            height: 52px;
-        }
-
-        .nav-title {
-            display: flex;
-            align-items: center;
-            padding: 0 22px;
-            font-family: var(--font-display);
-            font-size: 0.85rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            border-right: 1px solid var(--line);
-            white-space: nowrap;
-        }
-
-        .nav-links {
-            display: flex;
-            overflow-x: auto;
-        }
-
-        .nav-links a {
-            display: flex;
-            align-items: center;
-            padding: 0 16px;
-            color: var(--muted);
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            border-left: 1px solid var(--line);
-            white-space: nowrap;
-            transition: var(--snap);
-        }
-
-        .nav-links a:hover {
-            background: var(--amber);
-            color: var(--bg-deep);
-        }
-
-        /* Portada */
+        /* Header compacto */
         header {
-            border-bottom: 1px solid var(--line-strong);
-            padding: 64px 5% 56px;
-            background: var(--bg);
-            display: grid;
-            grid-template-columns: 1.3fr 0.7fr;
-            gap: 40px;
-            align-items: end;
-        }
-
-        .kicker {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.14em;
-            color: var(--amber);
-            text-transform: uppercase;
-            margin-bottom: 16px;
-            display: block;
-        }
-
-        h1 {
-            font-family: var(--font-display);
-            font-size: clamp(2.8rem, 6.5vw, 5.4rem);
-            font-weight: 800;
-            line-height: 0.92;
-            letter-spacing: -0.03em;
-            text-transform: uppercase;
-            color: var(--bone);
-        }
-
-        .cover-meta {
-            border-left: 1px solid var(--line-strong);
-            padding-left: 28px;
-            font-size: 0.94rem;
-            color: var(--muted);
-        }
-
-        .cover-meta strong {
-            color: var(--bone);
-            display: block;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-            color: var(--amber);
-        }
-
-        /* Secciones */
-        section {
-            border-bottom: 1px solid var(--line-strong);
-        }
-
-        .section-bar {
-            padding: 18px 5%;
             background: var(--bg-deep);
-            border-bottom: 1px solid var(--line);
+            border-bottom: 1px solid var(--line-strong);
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .brand-id {
+            display: flex;
             align-items: baseline;
-            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .brand-id h1 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .brand-id span {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.12em;
+            color: var(--amber);
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
             gap: 12px;
         }
 
-        .section-bar h2 {
-            font-family: var(--font-display);
-            font-size: clamp(1.4rem, 2.5vw, 2rem);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: -0.02em;
-        }
-
-        .section-bar span {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.14em;
-            color: var(--concrete);
-            text-transform: uppercase;
-        }
-
-        /* Esencia */
-        .essence-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .essence-card {
-            padding: 32px 5%;
-            border-right: 1px solid var(--line);
-        }
-
-        .essence-card:last-child { border-right: 0; }
-
-        .essence-card h3 {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.14em;
-            color: var(--amber);
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-
-        .essence-card p {
-            font-size: 0.92rem;
-            color: var(--muted);
-            line-height: 1.65;
-        }
-
-        /* Paleta de colores */
-        .proportion-bar {
+        .prop-mini {
             display: flex;
-            height: 22px;
-            border-bottom: 1px solid var(--line);
+            width: 150px;
+            height: 12px;
+            border: 1px solid var(--line);
+        }
+
+        .prop-mini .p60 { width: 60%; background: var(--bg); }
+        .prop-mini .p30 { width: 30%; background: var(--stage-blue); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+        .prop-mini .p10 { width: 10%; background: var(--amber); }
+
+        .btn-copy {
+            background: var(--amber);
+            color: var(--bg-deep);
+            border: 1px solid var(--amber);
+            padding: 6px 12px;
             font-family: var(--font-mono);
-            font-size: 0.62rem;
+            font-size: 0.64rem;
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--snap);
         }
 
-        .prop-60 { width: 60%; background: var(--bg); color: var(--bone); display: flex; align-items: center; padding-left: 14px; border-right: 1px solid var(--line-strong); }
-        .prop-30 { width: 30%; background: var(--stage-blue); color: var(--bone); display: flex; align-items: center; padding-left: 14px; border-right: 1px solid var(--line-strong); }
-        .prop-10 { width: 10%; background: var(--amber); color: var(--bg-deep); display: flex; align-items: center; justify-content: center; }
+        .btn-copy:hover { background: var(--bone); border-color: var(--bone); }
 
+        /* Grilla principal sin scroll */
+        main {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr 0.85fr;
+            min-height: 0;
+        }
+
+        .col {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--line-strong);
+            min-height: 0;
+        }
+
+        .col:last-child { border-right: 0; }
+
+        .panel-label {
+            padding: 8px 16px;
+            background: var(--bg-deep);
+            border-bottom: 1px solid var(--line);
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            color: var(--concrete);
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .panel-label strong { color: var(--amber); font-weight: 700; }
+
+        /* Columna 1: Paleta 3x3 */
         .palette-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            flex: 1;
+            min-height: 0;
         }
 
         .swatch {
@@ -224,657 +151,423 @@
             display: flex;
             flex-direction: column;
             background: var(--bg-panel);
+            cursor: pointer;
+            transition: var(--snap);
+            min-height: 0;
         }
 
         .swatch:nth-child(3n) { border-right: 0; }
         .swatch:nth-last-child(-n+3) { border-bottom: 0; }
+        .swatch:hover { background: #1d2227; }
 
-        .swatch-color {
-            height: 118px;
+        .swatch-fill {
+            flex: 1;
             border-bottom: 1px solid var(--line);
             position: relative;
-            cursor: pointer;
-            transition: var(--snap);
         }
 
-        .swatch-color:hover::after {
-            content: "COPIAR HEX";
+        .swatch-fill::after {
+            content: attr(data-hex);
             position: absolute;
-            bottom: 10px;
-            right: 10px;
-            background: var(--bg-deep);
+            bottom: 6px;
+            right: 6px;
+            background: rgba(11, 13, 15, 0.82);
             color: var(--bone);
-            border: 1px solid var(--line-strong);
-            padding: 3px 8px;
+            padding: 2px 6px;
             font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.1em;
+            font-size: 0.58rem;
+            letter-spacing: 0.08em;
+            border: 1px solid var(--line);
         }
 
-        .swatch-info {
-            padding: 18px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+        .swatch-meta {
+            padding: 8px 10px;
+            flex-shrink: 0;
         }
 
-        .swatch-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 10px;
-        }
-
-        .swatch-name {
+        .swatch-meta h3 {
             font-family: var(--font-display);
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--bone);
-        }
-
-        .swatch-hex {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--amber);
-            cursor: pointer;
-            background: none;
-            border: 0;
-            padding: 0;
-        }
-
-        .swatch-hex:hover { color: var(--bone); }
-
-        .swatch-rgb {
-            font-family: var(--font-mono);
-            font-size: 0.64rem;
-            color: var(--concrete);
-        }
-
-        .swatch-role {
-            font-size: 0.84rem;
-            color: var(--muted);
-            margin-top: 4px;
-            line-height: 1.5;
-        }
-
-        /* Líneas estructurales */
-        .lines-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            border-top: 1px solid var(--line);
-            background: var(--bg);
-        }
-
-        .line-demo {
-            padding: 24px 5%;
-            border-right: 1px solid var(--line);
-        }
-
-        .line-demo:last-child { border-right: 0; }
-        .line-demo code {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--amber);
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .line-sample-1 { height: 1px; background: var(--line); }
-        .line-sample-2 { height: 1px; background: var(--line-strong); }
-
-        /* Tipografía */
-        .type-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-        }
-
-        .type-row {
-            display: grid;
-            grid-template-columns: 260px 1fr;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .type-row:last-child { border-bottom: 0; }
-
-        .type-meta {
-            padding: 32px 24px;
-            border-right: 1px solid var(--line);
-            background: var(--bg-panel);
-        }
-
-        .type-meta .role {
-            font-family: var(--font-mono);
-            font-size: 0.66rem;
-            letter-spacing: 0.14em;
-            color: var(--amber);
-            text-transform: uppercase;
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .type-meta h3 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            margin-bottom: 6px;
-        }
-
-        .type-meta p {
             font-size: 0.82rem;
-            color: var(--muted);
-            line-height: 1.5;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2px;
         }
 
-        .type-sample {
-            padding: 32px 5%;
+        .swatch-meta p {
+            font-size: 0.68rem;
+            color: var(--muted);
+            line-height: 1.25;
+        }
+
+        /* Columna 2: Tipografía + Dirección */
+        .type-stack {
+            display: grid;
+            grid-template-rows: 1fr 1fr 0.85fr auto;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .type-box {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--line);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 10px;
+            gap: 6px;
+            min-height: 0;
         }
 
-        .sample-archivo {
+        .type-box:last-child { border-bottom: 0; background: var(--bg-panel); }
+
+        .t-role {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            color: var(--amber);
+            text-transform: uppercase;
+        }
+
+        .t-archivo {
             font-family: var(--font-display);
-            font-size: clamp(2rem, 4.5vw, 3.6rem);
+            font-size: clamp(1.6rem, 2.8vw, 2.4rem);
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: -0.03em;
-            line-height: 0.95;
+            line-height: 0.94;
         }
 
-        .sample-inter {
+        .t-inter {
             font-family: var(--font-body);
-            font-size: 1.05rem;
+            font-size: 0.86rem;
             color: var(--bone);
-            max-width: 680px;
-            line-height: 1.65;
+            line-height: 1.48;
         }
 
-        .sample-mono {
+        .t-mono {
             font-family: var(--font-mono);
-            font-size: 0.82rem;
-            letter-spacing: 0.12em;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: var(--amber);
-        }
-
-        .badge-preview {
-            display: inline-block;
-            width: fit-content;
-            background: var(--amber);
-            color: var(--bg-deep);
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            padding: 5px 12px;
-        }
-
-        /* Dos & Don'ts */
-        .rules-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .rule-col {
-            padding: 34px 5%;
-            border-right: 1px solid var(--line);
-        }
-
-        .rule-col:last-child { border-right: 0; }
-
-        .rule-col h3 {
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            margin-bottom: 18px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .rule-col.do h3 { color: var(--amber); }
-        .rule-col.dont h3 { color: var(--concrete); }
-
-        .rule-col ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .rule-col li {
-            font-size: 0.92rem;
             color: var(--bone);
-            padding-left: 18px;
-            position: relative;
         }
 
-        .rule-col.do li::before { content: "+"; position: absolute; left: 0; color: var(--amber); font-family: var(--font-mono); font-weight: 700; }
-        .rule-col.dont li::before { content: "×"; position: absolute; left: 0; color: var(--concrete); font-family: var(--font-mono); font-weight: 700; }
-
-        /* Tokens CSS */
-        .code-wrap {
-            padding: 28px 5%;
-            background: var(--bg-deep);
-        }
-
-        .code-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-
-        .code-head span {
-            font-family: var(--font-mono);
+        .t-sub {
             font-size: 0.7rem;
             color: var(--concrete);
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
         }
 
-        .btn-copy {
+        .badges-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+
+        .badge {
             background: var(--amber);
             color: var(--bg-deep);
-            border: 1px solid var(--amber);
-            padding: 8px 16px;
             font-family: var(--font-mono);
-            font-size: 0.68rem;
+            font-size: 0.6rem;
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            cursor: pointer;
-            transition: var(--snap);
+            padding: 3px 8px;
         }
 
-        .btn-copy:hover {
-            background: var(--bone);
-            border-color: var(--bone);
+        .direction-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .direction-mini div {
+            font-size: 0.74rem;
+            color: var(--muted);
+            line-height: 1.38;
+        }
+
+        .direction-mini strong {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: var(--bone);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 3px;
+        }
+
+        /* Columna 3: Reglas + Tokens */
+        .right-stack {
+            display: grid;
+            grid-template-rows: auto auto 1fr;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .rule-box {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .rule-box h3 {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .rule-box.do h3 { color: var(--amber); }
+        .rule-box.dont h3 { color: var(--concrete); }
+
+        .rule-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .rule-box li {
+            font-size: 0.76rem;
+            color: var(--bone);
+            line-height: 1.35;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .rule-box.do li::before { content: "+"; position: absolute; left: 0; color: var(--amber); font-family: var(--font-mono); font-weight: 700; }
+        .rule-box.dont li::before { content: "×"; position: absolute; left: 0; color: var(--concrete); font-family: var(--font-mono); font-weight: 700; }
+
+        .tokens-box {
+            padding: 12px 16px;
+            background: var(--bg-deep);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
         }
 
         pre {
+            flex: 1;
+            overflow: auto;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            line-height: 1.5;
+            color: var(--muted);
             background: var(--bg-panel);
             border: 1px solid var(--line);
-            padding: 22px;
-            overflow-x: auto;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            line-height: 1.75;
-            color: var(--bone);
+            padding: 10px 12px;
+            margin-top: 8px;
         }
 
-        /* Toast */
+        /* Footer */
+        footer {
+            background: var(--bg-deep);
+            border-top: 1px solid var(--line-strong);
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            color: var(--concrete);
+            text-transform: uppercase;
+        }
+
         #toast {
             position: fixed;
-            bottom: 22px;
-            right: 22px;
+            bottom: 44px;
+            right: 16px;
             background: var(--amber);
             color: var(--bg-deep);
-            padding: 10px 18px;
+            padding: 6px 12px;
             font-family: var(--font-mono);
-            font-size: 0.7rem;
+            font-size: 0.64rem;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            border: 1px solid var(--bg-deep);
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.18s linear;
-            z-index: 200;
+            transition: opacity 0.15s linear;
         }
 
         #toast.show { opacity: 1; }
 
-        footer {
-            padding: 32px 5%;
-            background: var(--bg-deep);
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.12em;
-            color: var(--concrete);
-            text-transform: uppercase;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            header { grid-template-columns: 1fr; }
-            .cover-meta { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; }
-            .essence-grid, .palette-grid, .rules-grid, .lines-row { grid-template-columns: 1fr; }
-            .essence-card, .swatch, .rule-col, .line-demo { border-right: 0 !important; border-bottom: 1px solid var(--line); }
-            .essence-card:last-child, .swatch:last-child, .rule-col:last-child, .line-demo:last-child { border-bottom: 0; }
-            .type-row { grid-template-columns: 1fr; }
-            .type-meta { border-right: 0; border-bottom: 1px solid var(--line); }
-        }
-
-        @media print {
-            nav, #toast, .btn-copy { display: none !important; }
-            body { background: #fff; color: #111417; }
-            .swatch-color { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        /* Fallback en pantallas muy pequeñas */
+        @media (max-width: 980px) {
+            body { height: auto; overflow: auto; grid-template-rows: auto auto auto; }
+            main { grid-template-columns: 1fr; }
+            .col { border-right: 0; border-bottom: 1px solid var(--line-strong); }
+            .palette-grid { grid-template-rows: repeat(3, 120px); }
+            .prop-mini { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <nav>
-        <div class="nav-title">Marco Montero — Brand Book</div>
-        <div class="nav-links">
-            <a href="#esencia">Esencia</a>
-            <a href="#paleta">Paleta</a>
-            <a href="#tipografia">Tipografía</a>
-            <a href="#reglas">Reglas</a>
-            <a href="#tokens">CSS</a>
-        </div>
-    </nav>
-
     <header>
-        <div>
-            <span class="kicker">Guía de Identidad Visual • 2026</span>
-            <h1>Marco<br>Montero</h1>
+        <div class="brand-id">
+            <h1>Marco Montero</h1>
+            <span>Brand Sheet // 2026</span>
         </div>
-        <div class="cover-meta">
-            <strong>Dirección</strong>
-            Brutalismo utilitario sobrio. Sin adornos decorativos, sin efectos neón ni sombras difusas. Pensado para aplicarse de forma consistente en web, EPK, miniaturas, portadas y material impreso.
+        <div class="header-actions">
+            <div class="prop-mini" title="Proporción 60 / 30 / 10">
+                <div class="p60"></div>
+                <div class="p30"></div>
+                <div class="p10"></div>
+            </div>
+            <button class="btn-copy" onclick="copyTokens()">Copiar CSS</button>
         </div>
     </header>
 
-    <!-- ESENCIA -->
-    <section id="esencia">
-        <div class="section-bar">
-            <h2>Esencia &amp; Dirección</h2>
-            <span>Principios base</span>
-        </div>
-        <div class="essence-grid">
-            <div class="essence-card">
-                <h3>Concepto</h3>
-                <p>Estructura limpia, líneas de 1px y bordes rectos (0px). La música, la fotografía y el logo cargan todo el peso visual.</p>
+    <main>
+        <!-- COLUMNA 1: PALETA -->
+        <section class="col">
+            <div class="panel-label">
+                <span>Paleta Oficial (60 / 30 / 10)</span>
+                <strong>Click para copiar</strong>
             </div>
-            <div class="essence-card">
-                <h3>Solista (Marco Montero)</h3>
-                <p>Dominan <strong>Carbón Neblina</strong>, <strong>Papel Hueso</strong> y el acento único en <strong>Ámbar Butterscotch</strong>.</p>
+            <div class="palette-grid">
+                <div class="swatch" onclick="copyHex('#111417')">
+                    <div class="swatch-fill" data-hex="#111417" style="background:#111417;"></div>
+                    <div class="swatch-meta"><h3>Carbón Neblina</h3><p>Base principal (60%)</p></div>
+                </div>
+                <div class="swatch" onclick="copyHex('#0B0D0F')">
+                    <div class="swatch-fill" data-hex="#0B0D0F" style="background:#0B0D0F;"></div>
+                    <div class="swatch-meta"><h3>Negro Profundo</h3><p>Nav, footer, contraste</p></div>
+                </div>
+                <div class="swatch" onclick="copyHex('#15191D')">
+                    <div class="swatch-fill" data-hex="#15191D" style="background:#15191D;"></div>
+                    <div class="swatch-meta"><h3>Grafito Panel</h3><p>Tarjetas y hover</p></div>
+                </div>
+                <div class="swatch" onclick="copyHex('#E8E4DC')">
+                    <div class="swatch-fill" data-hex="#E8E4DC" style="background:#E8E4DC;"></div>
+                    <div class="swatch-meta"><h3>Papel Hueso</h3><p>Texto y fondo EPK</p></div>
+                </div>
+                <div class="swatch" onclick="copyHex('#A3A8AD')">
+                    <div class="swatch-fill" data-hex="#A3A8AD" style="background:#A3A8AD;"></div>
+                    <div class="swatch-meta"><h3>Gris Lectura</h3><p>Cuerpo secundario</p></div>
+                </div>
+                <div class="swatch" onclick="copyHex('#6B7278')">
+                    <div class="swatch-fill" data-hex="#6B7278" style="background:#6B7278;"></div>
+                    <div class="swatch-meta"><h3>Gris Concreto</h3><p>Metadatos terciarios</p></div>
+                </div>
+                <div class="swatch" onclick="copyHex('#C88E4A')">
+                    <div class="swatch-fill" data-hex="#C88E4A" style="background:#C88E4A;"></div>
+                    <div class="swatch-meta"><h3>Ámbar Butterscotch</h3><p>Acento único (10%)</p></div>
+                </div>
+                <div class="swatch" onclick="copyHex('#1F3044')">
+                    <div class="swatch-fill" data-hex="#1F3044" style="background:#1F3044;"></div>
+                    <div class="swatch-meta"><h3>Azul Escenario</h3><p>Prensa y directos</p></div>
+                </div>
+                <div class="swatch" onclick="copyHex('#4A5D53')">
+                    <div class="swatch-fill" data-hex="#4A5D53" style="background:#4A5D53;"></div>
+                    <div class="swatch-meta"><h3>Verde Musgo</h3><p>Terciopelo y exterior</p></div>
+                </div>
             </div>
-            <div class="essence-card">
-                <h3>Terciopelo (Banda)</h3>
-                <p>Inclinar el soporte hacia <strong>Verde Musgo</strong> y <strong>Azul Escenario</strong> para diferenciar el proyecto manteniendo coherencia.</p>
+        </section>
+
+        <!-- COLUMNA 2: TIPOGRAFÍA -->
+        <section class="col">
+            <div class="panel-label">
+                <span>Sistema Tipográfico</span>
+                <span>Google Fonts</span>
             </div>
-        </div>
-    </section>
-
-    <!-- PALETA DE COLORES -->
-    <section id="paleta">
-        <div class="section-bar">
-            <h2>Paleta de Color</h2>
-            <span>Click en cualquier color para copiar HEX</span>
-        </div>
-
-        <div class="proportion-bar">
-            <div class="prop-60">60% Base Oscura</div>
-            <div class="prop-30">30% Soporte / Neutros</div>
-            <div class="prop-10">10%</div>
-        </div>
-
-        <div class="palette-grid">
-            <div class="swatch">
-                <div class="swatch-color" style="background: #111417;" onclick="copyText('#111417')"></div>
-                <div class="swatch-info">
-                    <div class="swatch-top">
-                        <span class="swatch-name">Carbón Neblina</span>
-                        <button class="swatch-hex" onclick="copyText('#111417')">#111417</button>
+            <div class="type-stack">
+                <div class="type-box">
+                    <span class="t-role">Display // Archivo (700–800)</span>
+                    <div class="t-archivo">Marco<br>Montero</div>
+                    <span class="t-sub">MAYÚSCULAS · Tracking -0.025em · Interlineado 0.94</span>
+                </div>
+                <div class="type-box">
+                    <span class="t-role">Cuerpo // Inter (400–600)</span>
+                    <p class="t-inter">Compositor, guitarrista e ingeniero de sonido radicado en San Ramón, Costa Rica. Estructuras de rock progresivo con narrativa directa.</p>
+                    <span class="t-sub">Lectura limpia · Interlineado 1.55–1.7</span>
+                </div>
+                <div class="type-box">
+                    <span class="t-role">Técnica / UI // Space Mono (400–700)</span>
+                    <div class="t-mono">2025 / LP / 07 Temas • ACAM 2025</div>
+                    <div class="badges-row">
+                        <span class="badge">Video Oficial</span>
+                        <span class="badge">Playthrough</span>
+                        <span class="badge">En Vivo</span>
                     </div>
-                    <span class="swatch-rgb">RGB 17, 20, 23</span>
-                    <p class="swatch-role">Base principal (60%). Fondos web, portadas, flyers y texto sobre fondos claros.</p>
                 </div>
-            </div>
-
-            <div class="swatch">
-                <div class="swatch-color" style="background: #0B0D0F;" onclick="copyText('#0B0D0F')"></div>
-                <div class="swatch-info">
-                    <div class="swatch-top">
-                        <span class="swatch-name">Negro Profundo</span>
-                        <button class="swatch-hex" onclick="copyText('#0B0D0F')">#0B0D0F</button>
-                    </div>
-                    <span class="swatch-rgb">RGB 11, 13, 15</span>
-                    <p class="swatch-role">Estructura. Barra de navegación, footer, reproductor y fondos de alto contraste.</p>
-                </div>
-            </div>
-
-            <div class="swatch">
-                <div class="swatch-color" style="background: #15191D;" onclick="copyText('#15191D')"></div>
-                <div class="swatch-info">
-                    <div class="swatch-top">
-                        <span class="swatch-name">Grafito Panel</span>
-                        <button class="swatch-hex" onclick="copyText('#15191D')">#15191D</button>
-                    </div>
-                    <span class="swatch-rgb">RGB 21, 25, 29</span>
-                    <p class="swatch-role">Superficies secundarias. Tarjetas, barras de metadatos y bloques en estado hover.</p>
-                </div>
-            </div>
-
-            <div class="swatch">
-                <div class="swatch-color" style="background: #E8E4DC;" onclick="copyText('#E8E4DC')"></div>
-                <div class="swatch-info">
-                    <div class="swatch-top">
-                        <span class="swatch-name">Papel Hueso</span>
-                        <button class="swatch-hex" onclick="copyText('#E8E4DC')">#E8E4DC</button>
-                    </div>
-                    <span class="swatch-rgb">RGB 232, 228, 220</span>
-                    <p class="swatch-role">Texto principal y fondo claro editorial (EPK, fichas de prensa, estados invertidos).</p>
-                </div>
-            </div>
-
-            <div class="swatch">
-                <div class="swatch-color" style="background: #A3A8AD;" onclick="copyText('#A3A8AD')"></div>
-                <div class="swatch-info">
-                    <div class="swatch-top">
-                        <span class="swatch-name">Gris Lectura</span>
-                        <button class="swatch-hex" onclick="copyText('#A3A8AD')">#A3A8AD</button>
-                    </div>
-                    <span class="swatch-rgb">RGB 163, 168, 173</span>
-                    <p class="swatch-role">Cuerpo secundario. Descripciones de álbumes, biografía y subtítulos.</p>
-                </div>
-            </div>
-
-            <div class="swatch">
-                <div class="swatch-color" style="background: #6B7278;" onclick="copyText('#6B7278')"></div>
-                <div class="swatch-info">
-                    <div class="swatch-top">
-                        <span class="swatch-name">Gris Concreto</span>
-                        <button class="swatch-hex" onclick="copyText('#6B7278')">#6B7278</button>
-                    </div>
-                    <span class="swatch-rgb">RGB 107, 114, 120</span>
-                    <p class="swatch-role">Metadatos terciarios, etiquetas de sección, fechas y copyright.</p>
-                </div>
-            </div>
-
-            <div class="swatch">
-                <div class="swatch-color" style="background: #C88E4A;" onclick="copyText('#C88E4A')"></div>
-                <div class="swatch-info">
-                    <div class="swatch-top">
-                        <span class="swatch-name">Ámbar Butterscotch</span>
-                        <button class="swatch-hex" onclick="copyText('#C88E4A')">#C88E4A</button>
-                    </div>
-                    <span class="swatch-rgb">RGB 200, 142, 74</span>
-                    <p class="swatch-role">Acento único (10%). Botones primarios, etiquetas, años y puntos de atención.</p>
-                </div>
-            </div>
-
-            <div class="swatch">
-                <div class="swatch-color" style="background: #1F3044;" onclick="copyText('#1F3044')"></div>
-                <div class="swatch-info">
-                    <div class="swatch-top">
-                        <span class="swatch-name">Azul Escenario</span>
-                        <button class="swatch-hex" onclick="copyText('#1F3044')">#1F3044</button>
-                    </div>
-                    <span class="swatch-rgb">RGB 31, 48, 68</span>
-                    <p class="swatch-role">Soporte atmosférico. Bloques destacados (prensa), iluminación en vivo y miniaturas.</p>
-                </div>
-            </div>
-
-            <div class="swatch">
-                <div class="swatch-color" style="background: #4A5D53;" onclick="copyText('#4A5D53')"></div>
-                <div class="swatch-info">
-                    <div class="swatch-top">
-                        <span class="swatch-name">Verde Musgo</span>
-                        <button class="swatch-hex" onclick="copyText('#4A5D53')">#4A5D53</button>
-                    </div>
-                    <span class="swatch-rgb">RGB 74, 93, 83</span>
-                    <p class="swatch-role">Soporte orgánico. Acento sutil para bloques de Terciopelo y fotografía en exteriores.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="lines-row">
-            <div class="line-demo">
-                <code>Línea estándar: rgba(232, 228, 220, 0.22)</code>
-                <div class="line-sample-1"></div>
-            </div>
-            <div class="line-demo">
-                <code>Línea fuerte: rgba(232, 228, 220, 0.45)</code>
-                <div class="line-sample-2"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TIPOGRAFÍA -->
-    <section id="tipografia">
-        <div class="section-bar">
-            <h2>Sistema Tipográfico</h2>
-            <span>Google Fonts • Archivo / Inter / Space Mono</span>
-        </div>
-
-        <div class="type-grid">
-            <div class="type-row">
-                <div class="type-meta">
-                    <span class="role">Display / Titulares</span>
-                    <h3>Archivo</h3>
-                    <p>Pesos 700–800 en titulares (MAYÚSCULAS, tracking -0.025em). Pesos 500–600 en citas y frases destacadas.</p>
-                </div>
-                <div class="type-sample">
-                    <div class="sample-archivo">Marco Montero</div>
-                    <div class="sample-archivo" style="font-size: clamp(1.4rem, 3vw, 2.2rem); color: var(--muted);">Discografía • Ecos de Anochecer</div>
-                </div>
-            </div>
-
-            <div class="type-row">
-                <div class="type-meta">
-                    <span class="role">Cuerpo de texto</span>
-                    <h3>Inter</h3>
-                    <p>Pesos 400–600. Lectura neutra y limpia con interlineado 1.55 a 1.7 para biografía y descripciones.</p>
-                </div>
-                <div class="type-sample">
-                    <p class="sample-inter">Compositor, guitarrista e ingeniero de sonido radicado en San Ramón, Costa Rica. Su propuesta instrumental combina estructuras de rock progresivo con una sensibilidad directa y narrativa.</p>
-                </div>
-            </div>
-
-            <div class="type-row">
-                <div class="type-meta">
-                    <span class="role">Técnica / UI</span>
-                    <h3>Space Mono</h3>
-                    <p>Pesos 400–700 en MAYÚSCULAS con tracking 0.08em–0.14em. Para menús, botones, años y etiquetas.</p>
-                </div>
-                <div class="type-sample">
-                    <div class="sample-mono">2025 / LP / 07 Temas &nbsp;•&nbsp; ACAM 2025 &nbsp;•&nbsp; San Ramón, CR</div>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
-                        <span class="badge-preview">Video Oficial</span>
-                        <span class="badge-preview">Guitar Playthrough</span>
-                        <span class="badge-preview">En Vivo</span>
+                <div class="type-box">
+                    <div class="direction-mini">
+                        <div><strong>Solista</strong>Carbón + Papel Hueso + Ámbar Butterscotch.</div>
+                        <div><strong>Terciopelo</strong>Soporte hacia Verde Musgo + Azul Escenario.</div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- REGLAS -->
-    <section id="reglas">
-        <div class="section-bar">
-            <h2>Do's &amp; Don'ts</h2>
-            <span>Consistencia visual</span>
-        </div>
-
-        <div class="rules-grid">
-            <div class="rule-col do">
-                <h3>Hacer (Sí)</h3>
-                <ul>
-                    <li>Mantener bordes rectos (<code>border-radius: 0</code>) y grillas de <code>1px</code>.</li>
-                    <li>Usar un solo color de acento fuerte: <strong>Ámbar Butterscotch</strong>.</li>
-                    <li>Dar protagonismo al logo junto al nombre en grande sobre fondos limpios.</li>
-                    <li>Mantener transiciones secas y lineales (<code>0.16s linear</code>) con inversión de contraste.</li>
-                    <li>Aplicar desaturación suave (-15% a -30%) y contraste contenido en fotografía.</li>
-                </ul>
+        <!-- COLUMNA 3: REGLAS + TOKENS -->
+        <section class="col">
+            <div class="panel-label">
+                <span>Reglas &amp; Tokens</span>
+                <span>Brutalismo Utilitario</span>
             </div>
-            <div class="rule-col dont">
-                <h3>Evitar (No)</h3>
-                <ul>
-                    <li>Esquinas redondeadas, sombras difusas (<code>box-shadow</code>) o brillos neón.</li>
-                    <li>Mezclar azul eléctrico, rojos saturados o degradados llamativos.</li>
-                    <li>Encerrar el logo en cajas pequeñas o ponerlo sobre fondos muy cargados.</li>
-                    <li>Etiquetas técnicas falsas (como nombres de archivo) sobre fotos principales.</li>
-                    <li>Textos largos, clichés promocionales o numeraciones <code>[01]</code>, <code>[02]</code> en menús.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- TOKENS CSS -->
-    <section id="tokens">
-        <div class="section-bar">
-            <h2>Tokens CSS</h2>
-            <span>Listo para copiar en proyectos web</span>
-        </div>
-        <div class="code-wrap">
-            <div class="code-head">
-                <span>:root variables</span>
-                <button class="btn-copy" onclick="copyTokens()">Copiar CSS</button>
-            </div>
-            <pre id="css-tokens">:root {
-    --mm-bg: #111417;
-    --mm-bg-deep: #0b0d0f;
-    --mm-bg-panel: #15191d;
-    --mm-bone: #E8E4DC;
-    --mm-muted: #a3a8ad;
-    --mm-concrete: #6B7278;
-    --mm-amber: #C88E4A;
-    --mm-stage-blue: #1F3044;
-    --mm-moss: #4A5D53;
-    --mm-line: rgba(232, 228, 220, 0.22);
-    --mm-line-strong: rgba(232, 228, 220, 0.45);
-    --mm-font-display: 'Archivo', sans-serif;
-    --mm-font-body: 'Inter', sans-serif;
-    --mm-font-mono: 'Space Mono', monospace;
+            <div class="right-stack">
+                <div class="rule-box do">
+                    <h3>Hacer (Sí)</h3>
+                    <ul>
+                        <li>Bordes rectos (<code>0px</code>) y líneas de <code>1px</code>.</li>
+                        <li>Un solo acento fuerte: Ámbar Butterscotch.</li>
+                        <li>Logo grande junto al nombre sobre fondo limpio.</li>
+                        <li>Hover seco (<code>0.16s linear</code>) invirtiendo contraste.</li>
+                        <li>Foto desaturada (-15% a -30%) y sobria.</li>
+                    </ul>
+                </div>
+                <div class="rule-box dont">
+                    <h3>Evitar (No)</h3>
+                    <ul>
+                        <li>Esquinas redondeadas, sombras o brillos neón.</li>
+                        <li>Mezclar azul eléctrico, rojos o degradados.</li>
+                        <li>Textos largos o numeraciones <code>[01]</code>, <code>[02]</code>.</li>
+                        <li>Etiquetas falsas encima de fotos principales.</li>
+                    </ul>
+                </div>
+                <div class="tokens-box">
+                    <span class="t-role">Variables CSS</span>
+                    <pre id="css-tokens">:root {
+  --mm-bg: #111417;
+  --mm-bg-deep: #0b0d0f;
+  --mm-bg-panel: #15191d;
+  --mm-bone: #E8E4DC;
+  --mm-muted: #a3a8ad;
+  --mm-concrete: #6B7278;
+  --mm-amber: #C88E4A;
+  --mm-stage-blue: #1F3044;
+  --mm-moss: #4A5D53;
+  --mm-line: rgba(232,228,220,0.22);
+  --mm-line-strong: rgba(232,228,220,0.45);
 }</pre>
-        </div>
-    </section>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <span>Marco Montero — Manual de Identidad</span>
-        <span>2026 • San Ramón, Costa Rica</span>
+        <span>Borde estándar: rgba(232,228,220,0.22) · Fuerte: 0.45</span>
+        <span>San Ramón, Costa Rica</span>
     </footer>
 
     <div id="toast">Copiado</div>
 
     <script>
-        function showToast(msg) {
+        function toast(msg) {
             const t = document.getElementById('toast');
             t.textContent = msg;
             t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 1600);
+            setTimeout(() => t.classList.remove('show'), 1400);
         }
-
-        function copyText(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('Copiado: ' + text);
-            });
+        function copyHex(hex) {
+            navigator.clipboard.writeText(hex).then(() => toast('Copiado: ' + hex));
         }
-
         function copyTokens() {
             const code = document.getElementById('css-tokens').innerText;
-            navigator.clipboard.writeText(code).then(() => {
-                showToast('Tokens CSS copiados');
-            });
+            navigator.clipboard.writeText(code).then(() => toast('CSS copiado'));
         }
     </script>
 
