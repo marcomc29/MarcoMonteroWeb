@@ -205,24 +205,24 @@
         }
 
         .hero-title-block {
-            padding: 40px 0;
+            padding: 44px 0;
             display: flex;
-            align-items: center;
-            gap: 32px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 28px;
         }
 
         .hero-logo {
             display: block;
-            width: clamp(130px, 16vw, 220px);
+            width: clamp(200px, 24vw, 320px);
             height: auto;
             flex-shrink: 0;
-            opacity: 0.96;
+            opacity: 1;
         }
 
         .hero-name {
             font-family: var(--font-display);
-            font-size: clamp(3rem, 6.2vw, 5.6rem);
+            font-size: clamp(3rem, 6vw, 5.4rem);
             font-weight: 800;
             line-height: 0.92;
             letter-spacing: -0.03em;
@@ -250,20 +250,6 @@
             min-height: 360px;
             filter: grayscale(30%) contrast(1.08);
             border-bottom: 1px solid var(--line-strong);
-        }
-
-        .hero-photo::after {
-            content: "IMG // MARCO3.WEBP";
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            background: var(--bg-deep);
-            border: 1px solid var(--line-strong);
-            padding: 4px 10px;
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            letter-spacing: 0.12em;
-            color: var(--bone);
         }
 
         /* Módulo Último Lanzamiento */
@@ -1039,7 +1025,7 @@
         @media (max-width: 768px) {
             .nav-links { display: none; }
             nav { grid-template-columns: 1fr auto; }
-            .hero-title-block { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .hero-logo { width: clamp(170px, 52vw, 250px); }
             .section-bar { grid-template-columns: 1fr; }
             .section-action { display: none; }
             .disco-grid, .video-grid, .dual-feature { grid-template-columns: 1fr; }
@@ -1259,10 +1245,10 @@
             <div class="bio-layout">
                 <div class="bio-story">
                     <p class="bio-lead">
-                        Compositor y guitarrista de San Ramón de Alajuela, Costa Rica. Con un trasfondo marcado por las ciencias exactas, la biología y el estudio formal de la guitarra eléctrica desde los 14 años.
+                        Compositor, guitarrista e ingeniero de sonido radicado en San Ramón, Costa Rica.
                     </p>
                     <p class="bio-text">
-                        Aborda la música desde una mirada analítica y honesta. Debutó en 2022 con el álbum solista <em>New Adventures</em> y consolidó su evolución hacia un lenguaje más introspectivo con el EP <em>Entre Mareas</em> (2024) y el LP <em>Ecos de Anochecer</em> (2025).
+                        Su propuesta instrumental combina estructuras de rock progresivo con una sensibilidad directa y narrativa. Debutó en 2022 con el álbum solista <em>New Adventures</em> y continuó su catálogo con el EP <em>Entre Mareas</em> (2024) y el LP <em>Ecos de Anochecer</em> (2025).
                     </p>
 
                     <div class="bio-specs">
