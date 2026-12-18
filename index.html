@@ -1,3 +1,11 @@
+Listo, aquí tenés el `index.html` actualizado con todos los ajustes:
+
+* **«Biografía»:** reemplazado en el menú y en el título de la sección en lugar de «El Artista».
+* **Sin numeraciones:** eliminados todos los `[01]`–`[06]` de la navegación y la columna numérica de cada encabezado de sección (la barra quedó ajustada a dos columnas limpias).
+* **Logo y nombre juntos en grande:** en el hero ahora el logo (`logo.png`) aparece mucho más grande junto a **Marco Montero**.
+* **Tipografía más seria:** sustituida `Instrument Serif` por **`Archivo`** (peso 600–800, estilo neo-grotesco firme y arquitectónico), manteniendo `Inter` y `Space Mono` para el contraste técnico.
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,7 +23,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -34,7 +42,7 @@
             --line: rgba(232, 228, 220, 0.22);
             --line-strong: rgba(232, 228, 220, 0.45);
             
-            --font-display: 'Instrument Serif', serif;
+            --font-display: 'Archivo', sans-serif;
             --font-body: 'Inter', sans-serif;
             --font-mono: 'Space Mono', monospace;
             
@@ -57,8 +65,8 @@
 
         h1, h2, h3, .font-display { 
             font-family: var(--font-display); 
-            font-weight: 400;
-            letter-spacing: -0.01em;
+            font-weight: 700;
+            letter-spacing: -0.025em;
         }
 
         .mono {
@@ -89,10 +97,10 @@
             padding: 0 22px;
             text-decoration: none;
             color: var(--bone);
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.08em;
             border-right: 1px solid var(--line);
             transition: var(--snap);
         }
@@ -103,7 +111,7 @@
         }
 
         .nav-brand img {
-            height: 22px;
+            height: 24px;
             width: auto;
         }
 
@@ -206,21 +214,27 @@
 
         .hero-title-block {
             padding: 40px 0;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
         }
 
         .hero-logo {
             display: block;
-            max-width: 240px;
-            width: 100%;
+            width: clamp(130px, 16vw, 220px);
             height: auto;
-            margin-bottom: 28px;
-            opacity: 0.95;
+            flex-shrink: 0;
+            opacity: 0.96;
         }
 
         .hero-name {
             font-family: var(--font-display);
-            font-size: clamp(3.8rem, 8.2vw, 7.2rem);
-            line-height: 0.9;
+            font-size: clamp(3rem, 6.2vw, 5.6rem);
+            font-weight: 800;
+            line-height: 0.92;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
             color: var(--bone);
         }
 
@@ -288,10 +302,11 @@
         }
 
         .hero-release-meta h3 {
-            font-size: 1.55rem;
+            font-size: 1.35rem;
             line-height: 1.05;
             color: var(--bone);
             margin-bottom: 6px;
+            text-transform: uppercase;
         }
 
         .hero-release-meta p {
@@ -361,25 +376,14 @@
 
         .section-bar {
             display: grid;
-            grid-template-columns: 90px 1fr auto;
+            grid-template-columns: 1fr auto;
             align-items: stretch;
             border-bottom: 1px solid var(--line);
             background: var(--bg-deep);
         }
 
-        .section-idx {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--amber);
-            border-right: 1px solid var(--line);
-        }
-
         .section-title-wrap {
-            padding: 18px 24px;
+            padding: 18px 28px;
             display: flex;
             align-items: baseline;
             gap: 16px;
@@ -387,7 +391,10 @@
         }
 
         .section-title {
-            font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+            font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
             line-height: 1;
             color: var(--bone);
         }
@@ -477,8 +484,8 @@
         }
 
         .album-title {
-            font-size: 1.6rem;
-            line-height: 1.05;
+            font-size: 1.35rem;
+            line-height: 1.1;
             color: var(--bone);
             margin-bottom: 10px;
         }
@@ -554,7 +561,8 @@
 
         .video-caption {
             font-family: var(--font-display);
-            font-size: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
             color: var(--bone);
         }
 
@@ -587,8 +595,9 @@
 
         .bio-lead {
             font-family: var(--font-display);
-            font-size: clamp(1.55rem, 2.5vw, 2.05rem);
-            line-height: 1.28;
+            font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+            font-weight: 600;
+            line-height: 1.3;
             color: var(--bone);
         }
 
@@ -676,8 +685,9 @@
 
         .award-info h4 {
             font-family: var(--font-display);
-            font-size: 1.35rem;
-            line-height: 1.1;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.15;
             margin-bottom: 3px;
         }
 
@@ -787,9 +797,9 @@
 
         .press-quote {
             font-family: var(--font-display);
-            font-style: italic;
-            font-size: 1.48rem;
-            line-height: 1.35;
+            font-weight: 500;
+            font-size: 1.2rem;
+            line-height: 1.45;
             margin-bottom: 24px;
         }
 
@@ -862,7 +872,8 @@
         }
 
         .feature-panel h3 {
-            font-size: 2rem;
+            font-size: 1.7rem;
+            text-transform: uppercase;
             line-height: 1;
             color: var(--bone);
         }
@@ -962,10 +973,11 @@
         .player-track-info strong {
             display: block;
             font-family: var(--font-display);
-            font-size: 1.25rem;
-            font-weight: 400;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
             color: var(--bone);
-            line-height: 1;
+            line-height: 1.1;
         }
 
         .player-track-info span {
@@ -1035,7 +1047,8 @@
         @media (max-width: 768px) {
             .nav-links { display: none; }
             nav { grid-template-columns: 1fr auto; }
-            .section-bar { grid-template-columns: 56px 1fr; }
+            .hero-title-block { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .section-bar { grid-template-columns: 1fr; }
             .section-action { display: none; }
             .disco-grid, .video-grid, .dual-feature { grid-template-columns: 1fr; }
             .album-card, .video-card, .feature-panel { border-right: 0; border-bottom: 1px solid var(--line) !important; }
@@ -1057,12 +1070,12 @@
             <span>MARCO MONTERO</span>
         </a>
         <div class="nav-links">
-            <a href="#discografia">[01] Música</a>
-            <a href="#multimedia">[02] Videos</a>
-            <a href="#biografia">[03] Artista</a>
-            <a href="#galeria">[04] Archivo</a>
-            <a href="#prensa">[05] Prensa</a>
-            <a href="#proyectos">[06] Estudio</a>
+            <a href="#discografia">Música</a>
+            <a href="#multimedia">Videos</a>
+            <a href="#biografia">Biografía</a>
+            <a href="#galeria">Archivo</a>
+            <a href="#prensa">Prensa</a>
+            <a href="#proyectos">Estudio</a>
             <a href="clases/">Clases</a>
         </div>
         <div class="nav-social">
@@ -1115,10 +1128,9 @@
 
     <main>
 
-        <!-- [01] DISCOGRAFÍA -->
+        <!-- DISCOGRAFÍA -->
         <section id="discografia" class="band">
             <div class="section-bar">
-                <div class="section-idx">01</div>
                 <div class="section-title-wrap">
                     <h2 class="section-title">Discografía</h2>
                     <span class="section-sub">Catálogo oficial 2022–2025</span>
@@ -1191,10 +1203,9 @@
             </div>
         </section>
 
-        <!-- [02] MULTIMEDIA -->
+        <!-- MULTIMEDIA -->
         <section id="multimedia" class="band">
             <div class="section-bar">
-                <div class="section-idx">02</div>
                 <div class="section-title-wrap">
                     <h2 class="section-title">Videos y Directo</h2>
                     <span class="section-sub">Registro audiovisual</span>
@@ -1244,12 +1255,11 @@
             </div>
         </section>
 
-        <!-- [03] ARTISTA & RECONOCIMIENTOS -->
+        <!-- BIOGRAFÍA & RECONOCIMIENTOS -->
         <section id="biografia" class="band">
             <div class="section-bar">
-                <div class="section-idx">03</div>
                 <div class="section-title-wrap">
-                    <h2 class="section-title">El Artista</h2>
+                    <h2 class="section-title">Biografía</h2>
                     <span class="section-sub">Ficha &amp; trayectoria</span>
                 </div>
             </div>
@@ -1324,10 +1334,9 @@
             </div>
         </section>
 
-        <!-- [04] ARCHIVO FOTOGRÁFICO -->
+        <!-- ARCHIVO FOTOGRÁFICO -->
         <section id="galeria" class="band">
             <div class="section-bar">
-                <div class="section-idx">04</div>
                 <div class="section-title-wrap">
                     <h2 class="section-title">Archivo Visual</h2>
                     <span class="section-sub">Fotografía oficial</span>
@@ -1366,10 +1375,9 @@
             </div>
         </section>
 
-        <!-- [05] PRENSA -->
+        <!-- PRENSA -->
         <section id="prensa" class="band">
             <div class="section-bar">
-                <div class="section-idx">05</div>
                 <div class="section-title-wrap">
                     <h2 class="section-title">Prensa</h2>
                     <span class="section-sub">Medios &amp; reseñas</span>
@@ -1423,10 +1431,9 @@
             </div>
         </section>
 
-        <!-- [06] PROYECTOS & ESTUDIO -->
+        <!-- PROYECTOS & ESTUDIO -->
         <section id="proyectos" class="band">
             <div class="section-bar">
-                <div class="section-idx">06</div>
                 <div class="section-title-wrap">
                     <h2 class="section-title">Estudio &amp; Proyectos</h2>
                     <span class="section-sub">Producción y banda</span>
@@ -1517,3 +1524,5 @@
 
 </body>
 </html>
+
+```
