@@ -15,259 +15,212 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root { 
-            --bg-dark: #111417;        /* Carbón Neblina (60%) */
+            --bg: #111417;             /* Carbón Neblina */
             --bg-deep: #0b0d0f;
-            --bg-surface: #171b1f;
-            --bg-glass: rgba(17, 20, 23, 0.86);
+            --bg-panel: #15191d;
             
-            --moss: #4A5D53;           /* Verde Musgo / Salvia (30%) */
-            --moss-dim: rgba(74, 93, 83, 0.22);
+            --moss: #4A5D53;           /* Verde Musgo */
             --stage-blue: #1F3044;     /* Azul Escenario */
-            --stage-blue-dim: rgba(31, 48, 68, 0.4);
-            
-            --amber: #C88E4A;          /* Ámbar Butterscotch (10%) */
-            --amber-glow: rgba(200, 142, 74, 0.25);
-            
+            --amber: #C88E4A;          /* Ámbar Butterscotch */
             --bone: #E8E4DC;           /* Papel Hueso */
-            --muted: #9aa0a6;
+            --muted: #a3a8ad;
             --concrete: #6B7278;       /* Gris Concreto */
             
-            --border-subtle: rgba(232, 228, 220, 0.1);
-            --border-accent: rgba(200, 142, 74, 0.35);
-            --border-moss: rgba(74, 93, 83, 0.45);
+            --line: rgba(232, 228, 220, 0.22);
+            --line-strong: rgba(232, 228, 220, 0.45);
             
             --font-display: 'Instrument Serif', serif;
             --font-body: 'Inter', sans-serif;
             --font-mono: 'Space Mono', monospace;
             
-            --transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            --snap: all 0.16s linear;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0; }
         
         html { scroll-behavior: smooth; font-size: 16px; }
 
         body {
             font-family: var(--font-body);
-            background: var(--bg-dark);
+            background: var(--bg);
             color: var(--bone);
-            line-height: 1.75;
+            line-height: 1.6;
             overflow-x: hidden;
-            padding-bottom: 92px;
+            padding-bottom: 68px;
             -webkit-font-smoothing: antialiased;
-        }
-
-        /* Grano cinematográfico sutil (35mm) */
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.038;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-
-        /* Atmósfera radial sutil */
-        body::before {
-            content: "";
-            position: fixed;
-            top: -15%; right: -10%;
-            width: 55vw; height: 55vw;
-            background: radial-gradient(circle, rgba(31, 48, 68, 0.25) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: -1;
         }
 
         h1, h2, h3, .font-display { 
             font-family: var(--font-display); 
             font-weight: 400;
-            letter-spacing: 0.01em;
+            letter-spacing: -0.01em;
         }
 
-        .font-mono {
+        .mono {
             font-family: var(--font-mono);
             text-transform: uppercase;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.08em;
         }
 
-        /* Navegación Superior */
+        /* Navegación Utilitaria */
         nav {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
-            padding: 18px 5%;
+            height: 56px;
             z-index: 1000;
-            background: rgba(11, 13, 15, 0.85);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-subtle);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            background: var(--bg-deep);
+            border-bottom: 1px solid var(--line-strong);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: stretch;
         }
 
         .nav-brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            padding: 0 22px;
             text-decoration: none;
             color: var(--bone);
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            letter-spacing: 0.04em;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            border-right: 1px solid var(--line);
+            transition: var(--snap);
+        }
+
+        .nav-brand:hover {
+            background: var(--bone);
+            color: var(--bg-deep);
         }
 
         .nav-brand img {
-            height: 26px;
+            height: 22px;
             width: auto;
-            opacity: 0.92;
+        }
+
+        .nav-brand:hover img {
+            filter: invert(1);
         }
 
         .nav-links {
             display: flex;
-            gap: 28px;
-            align-items: center;
+            align-items: stretch;
+            overflow-x: auto;
         }
 
         .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
             color: var(--muted);
             text-decoration: none;
             font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.15em;
-            transition: var(--transition);
-            position: relative;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-right: 1px solid var(--line);
+            transition: var(--snap);
+            white-space: nowrap;
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -6px; left: 0;
-            width: 0; height: 1px;
+        .nav-links a:hover {
             background: var(--amber);
-            transition: var(--transition);
+            color: var(--bg-deep);
         }
-
-        .nav-links a:hover { color: var(--bone); }
-        .nav-links a:hover::after { width: 100%; }
 
         .nav-social {
             display: flex;
-            align-items: center;
-            gap: 18px;
+            align-items: stretch;
         }
 
         .nav-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
             color: var(--bone);
-            font-size: 1rem;
-            opacity: 0.75;
-            transition: var(--transition);
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-left: 1px solid var(--line);
+            transition: var(--snap);
         }
 
         .nav-social a:hover {
-            color: var(--amber);
-            opacity: 1;
-            transform: translateY(-2px);
+            background: var(--bone);
+            color: var(--bg-deep);
         }
 
         .nav-social .lang-switch {
+            width: 56px;
             font-family: var(--font-mono);
             font-size: 0.7rem;
-            letter-spacing: 0.15em;
-            text-decoration: none;
+            font-weight: 700;
             color: var(--amber);
-            border: 1px solid var(--border-accent);
-            padding: 4px 10px;
-            background: rgba(200, 142, 74, 0.06);
-            opacity: 1;
         }
 
         .nav-social .lang-switch:hover {
             background: var(--amber);
             color: var(--bg-deep);
-            border-color: var(--amber);
         }
 
-        /* Hero Editorial Cinematográfico */
+        /* Hero Brutalista en Grilla Dividida */
         header {
-            min-height: 100vh;
-            background: 
-                linear-gradient(90deg, rgba(11, 13, 15, 0.94) 0%, rgba(17, 20, 23, 0.72) 55%, rgba(17, 20, 23, 0.88) 100%),
-                linear-gradient(0deg, var(--bg-dark) 0%, transparent 28%),
-                url('MOOD4.jpg') no-repeat;
-            background-size: cover;
-            background-position: center 30%;
-            display: flex;
-            align-items: center;
-            padding: 130px 5% 80px;
-            position: relative;
-        }
-
-        .hero-grid {
-            max-width: 1260px;
-            width: 100%;
-            margin: 0 auto;
+            margin-top: 56px;
+            border-bottom: 1px solid var(--line-strong);
             display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            gap: 56px;
-            align-items: end;
+            grid-template-columns: 1.15fr 0.85fr;
+            min-height: calc(100vh - 124px);
         }
 
-        .hero-identity {
+        .hero-left {
+            padding: 56px 5%;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            justify-content: space-between;
+            border-right: 1px solid var(--line-strong);
+            background: var(--bg);
         }
 
-        .hero-logo {
-            max-width: 240px;
-            width: 100%;
-            height: auto;
-            margin-bottom: 24px;
-            opacity: 0.95;
-            filter: sepia(0.12) brightness(1.05);
-        }
-
-        .hero-kicker {
+        .hero-meta-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--line);
             font-family: var(--font-mono);
-            font-size: 0.74rem;
-            letter-spacing: 0.2em;
+            font-size: 0.7rem;
             color: var(--amber);
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            margin-bottom: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
         }
 
-        .hero-kicker::before {
-            content: "";
-            width: 22px;
-            height: 1px;
-            background: var(--amber);
+        .hero-title-block {
+            padding: 40px 0;
         }
 
         .hero-name {
             font-family: var(--font-display);
-            font-size: clamp(3.4rem, 7.2vw, 6.2rem);
-            line-height: 0.95;
+            font-size: clamp(3.8rem, 8.2vw, 7.2rem);
+            line-height: 0.9;
             color: var(--bone);
-            margin-bottom: 22px;
-            text-shadow: 0 12px 45px rgba(0, 0, 0, 0.65);
+            margin-bottom: 24px;
         }
 
         .hero-subtitle {
-            font-size: 1.05rem;
-            font-weight: 300;
+            font-size: 1.02rem;
             color: var(--muted);
-            max-width: 550px;
-            margin-bottom: 36px;
-            line-height: 1.75;
+            max-width: 540px;
+            line-height: 1.65;
         }
 
         .hero-subtitle strong {
@@ -278,230 +231,224 @@
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
+            border-top: 1px solid var(--line);
+            border-left: 1px solid var(--line);
+            width: fit-content;
         }
 
-        /* Tarjeta Último Lanzamiento */
-        .hero-release-card {
-            background: var(--bg-glass);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-subtle);
-            border-top: 2px solid var(--amber);
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
-            transition: var(--transition);
+        .hero-right {
+            display: grid;
+            grid-template-rows: 1fr auto;
+            background: var(--bg-deep);
         }
 
-        .hero-release-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-accent);
+        .hero-photo {
+            position: relative;
+            background: url('marco3.webp') center 22% / cover no-repeat;
+            min-height: 360px;
+            filter: grayscale(30%) contrast(1.08);
+            border-bottom: 1px solid var(--line-strong);
         }
 
-        .release-badge {
+        .hero-photo::after {
+            content: "IMG // MARCO3.WEBP";
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--bg-deep);
+            border: 1px solid var(--line-strong);
+            padding: 4px 10px;
             font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.16em;
-            color: var(--amber);
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            color: var(--bone);
         }
 
-        .release-badge::before {
-            content: "";
-            width: 6px; height: 6px;
-            background: var(--amber);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--amber);
-        }
-
-        .hero-release-inner {
-            display: flex;
+        /* Módulo Último Lanzamiento */
+        .hero-release-card {
+            padding: 24px;
+            background: var(--bg-panel);
+            display: grid;
+            grid-template-columns: 96px 1fr;
             gap: 20px;
             align-items: center;
         }
 
         .hero-release-cover {
-            width: 108px;
-            height: 108px;
+            width: 96px;
+            height: 96px;
             object-fit: cover;
-            border: 1px solid var(--border-subtle);
-            flex-shrink: 0;
+            border: 1px solid var(--line-strong);
+        }
+
+        .release-badge {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            color: var(--amber);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: block;
         }
 
         .hero-release-meta h3 {
             font-size: 1.55rem;
-            margin-bottom: 6px;
+            line-height: 1.05;
             color: var(--bone);
-            line-height: 1.1;
+            margin-bottom: 6px;
         }
 
         .hero-release-meta p {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--muted);
-            font-weight: 300;
-            margin-bottom: 16px;
-            line-height: 1.6;
+            margin-bottom: 12px;
+            line-height: 1.5;
         }
 
-        /* Botones */
-        .btn-primary {
+        /* Botones Utilitarios */
+        .btn-primary, .btn-outline {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 13px 26px;
-            background: var(--amber);
-            color: var(--bg-deep);
+            padding: 13px 22px;
             text-decoration: none;
             font-family: var(--font-mono);
-            font-size: 0.75rem;
-            letter-spacing: 0.14em;
+            font-size: 0.72rem;
             font-weight: 700;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            border: 1px solid var(--amber);
-            transition: var(--transition);
+            transition: var(--snap);
             cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--amber);
+            color: var(--bg-deep);
+            border: 1px solid var(--amber);
         }
 
         .btn-primary:hover {
-            background: transparent;
-            color: var(--amber);
-            box-shadow: 0 0 22px var(--amber-glow);
+            background: var(--bone);
+            border-color: var(--bone);
+            color: var(--bg-deep);
         }
 
         .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 13px 26px;
-            background: rgba(232, 228, 220, 0.03);
+            background: transparent;
             color: var(--bone);
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            border: 1px solid var(--border-subtle);
-            transition: var(--transition);
-            cursor: pointer;
+            border: 1px solid var(--line-strong);
+        }
+
+        .hero-actions .btn-primary,
+        .hero-actions .btn-outline {
+            border-top: 0;
+            border-left: 0;
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
         }
 
         .btn-outline:hover {
-            border-color: var(--amber);
-            color: var(--amber);
-            background: rgba(200, 142, 74, 0.07);
+            background: var(--bone);
+            color: var(--bg-deep);
+            border-color: var(--bone);
         }
 
         .btn-sm {
-            padding: 9px 16px;
-            font-size: 0.68rem;
-            letter-spacing: 0.13em;
+            padding: 8px 14px;
+            font-size: 0.66rem;
         }
 
-        /* Contenedor y Encabezados de Sección */
-        .container {
-            width: 100%;
-            max-width: 1260px;
-            margin: 0 auto;
-            padding: 100px 5%;
+        /* Estructura de Secciones */
+        section.band {
+            border-bottom: 1px solid var(--line-strong);
         }
 
-        .section-header {
+        .section-bar {
+            display: grid;
+            grid-template-columns: 90px 1fr auto;
+            align-items: stretch;
+            border-bottom: 1px solid var(--line);
+            background: var(--bg-deep);
+        }
+
+        .section-idx {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 52px;
-            border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 18px;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--amber);
+            border-right: 1px solid var(--line);
         }
 
-        .section-header-left span {
-            display: block;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.2em;
-            color: var(--amber);
-            text-transform: uppercase;
-            margin-bottom: 6px;
+        .section-title-wrap {
+            padding: 18px 24px;
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         .section-title {
-            font-size: clamp(2.1rem, 4vw, 3.1rem);
+            font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+            line-height: 1;
             color: var(--bone);
-            line-height: 1.05;
         }
 
-        /* Manifiesto Sonoro con textura ambiental */
-        .manifesto-banner {
-            background: 
-                linear-gradient(125deg, rgba(17, 20, 23, 0.94) 20%, rgba(23, 27, 31, 0.88) 100%),
-                url('MOOD3.jpg') center/cover no-repeat;
-            border: 1px solid var(--border-moss);
-            border-left: 3px solid var(--moss);
-            padding: 54px 52px;
-            margin-bottom: 120px;
-            position: relative;
-        }
-
-        .manifesto-kicker {
+        .section-sub {
             font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.22em;
-            color: var(--amber);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            color: var(--concrete);
             text-transform: uppercase;
-            margin-bottom: 18px;
-            display: block;
         }
 
-        .manifesto-quote {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: clamp(1.6rem, 3vw, 2.35rem);
+        .section-action {
+            display: flex;
+            align-items: center;
+            padding: 0 22px;
+            border-left: 1px solid var(--line);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
             color: var(--bone);
-            line-height: 1.35;
-            margin-bottom: 22px;
-            max-width: 900px;
+            gap: 8px;
+            transition: var(--snap);
         }
 
-        .manifesto-sub {
-            font-size: 1rem;
-            color: var(--muted);
-            font-weight: 300;
-            max-width: 780px;
-            line-height: 1.8;
+        .section-action:hover {
+            background: var(--amber);
+            color: var(--bg-deep);
         }
 
-        /* Discografía */
-        .disco-showcase {
+        /* Discografía en Grilla Pegada */
+        .disco-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 26px;
         }
 
         .album-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            padding: 18px;
-            transition: var(--transition);
+            border-right: 1px solid var(--line);
             display: flex;
             flex-direction: column;
+            background: var(--bg);
+            transition: var(--snap);
         }
 
+        .album-card:last-child { border-right: 0; }
+
         .album-card:hover {
-            border-color: var(--border-accent);
-            transform: translateY(-6px);
-            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55);
+            background: var(--bg-panel);
         }
 
         .album-art-box {
             position: relative;
             aspect-ratio: 1 / 1;
             overflow: hidden;
-            margin-bottom: 20px;
+            border-bottom: 1px solid var(--line);
             background: var(--bg-deep);
         }
 
@@ -509,84 +456,79 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-            filter: saturate(0.88) contrast(1.03);
+            filter: saturate(0.85) contrast(1.06);
+            transition: var(--snap);
         }
 
         .album-card:hover .album-art-box img {
-            transform: scale(1.06);
-            filter: saturate(1) contrast(1.05);
+            filter: saturate(1.05) contrast(1.08);
         }
 
-        .album-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(11, 13, 15, 0.7);
+        .album-body {
+            padding: 20px;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: var(--transition);
+            flex-direction: column;
+            flex-grow: 1;
         }
-
-        .album-card:hover .album-overlay { opacity: 1; }
-
-        .play-circle {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: var(--amber);
-            color: var(--bg-deep);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            text-decoration: none;
-            transform: scale(0.85);
-            transition: var(--transition);
-        }
-
-        .album-card:hover .play-circle { transform: scale(1); }
 
         .album-year {
             font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.14em;
+            font-size: 0.66rem;
+            letter-spacing: 0.12em;
             color: var(--amber);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
         }
 
         .album-title {
-            font-size: 1.55rem;
-            margin-bottom: 10px;
+            font-size: 1.6rem;
+            line-height: 1.05;
             color: var(--bone);
-            line-height: 1.1;
+            margin-bottom: 10px;
         }
 
         .album-desc {
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             color: var(--muted);
-            font-weight: 300;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             flex-grow: 1;
-            line-height: 1.65;
+            line-height: 1.55;
+        }
+
+        .album-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            border-top: 1px solid var(--line);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--bone);
+            transition: var(--snap);
+        }
+
+        .album-link:hover {
+            background: var(--amber);
+            color: var(--bg-deep);
         }
 
         /* Multimedia */
         .video-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
         }
 
         .video-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            padding: 16px;
-            transition: var(--transition);
+            border-right: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
         }
 
-        .video-card:hover { border-color: var(--border-moss); }
+        .video-card:last-child { border-right: 0; }
 
         .video-wrapper {
             position: relative;
@@ -594,6 +536,7 @@
             height: 0;
             overflow: hidden;
             background: #000;
+            border-bottom: 1px solid var(--line);
         }
 
         .video-wrapper iframe {
@@ -603,368 +546,331 @@
         }
 
         .video-meta {
-            padding-top: 16px;
+            padding: 16px 22px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            background: var(--bg-panel);
         }
 
         .video-caption {
             font-family: var(--font-display);
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             color: var(--bone);
         }
 
         .video-tag {
             font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.13em;
-            color: var(--amber);
-            text-transform: uppercase;
-            border: 1px solid var(--border-accent);
+            font-size: 0.66rem;
+            letter-spacing: 0.12em;
+            color: var(--bg-deep);
+            background: var(--amber);
             padding: 4px 10px;
+            font-weight: 700;
+            text-transform: uppercase;
         }
 
-        /* Biografía & Premios */
+        /* Biografía & Tabla de Premios */
         .bio-layout {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 60px;
-            align-items: start;
+            grid-template-columns: 1.05fr 0.95fr;
         }
 
         .bio-story {
+            padding: 44px 5%;
+            border-right: 1px solid var(--line);
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 20px;
+            background: var(--bg);
         }
 
         .bio-lead {
             font-family: var(--font-display);
-            font-size: 1.75rem;
+            font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+            line-height: 1.28;
             color: var(--bone);
-            line-height: 1.38;
         }
 
         .bio-text {
-            font-size: 0.98rem;
-            font-weight: 300;
+            font-size: 0.96rem;
             color: var(--muted);
-            line-height: 1.85;
+            line-height: 1.7;
         }
 
-        .bio-pillars {
+        .bio-specs {
+            margin-top: 12px;
+            border-top: 1px solid var(--line);
+        }
+
+        .spec-row {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: 140px 1fr;
             gap: 16px;
-            margin-top: 8px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.88rem;
         }
 
-        .pillar-box {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 2px solid var(--moss);
-            padding: 20px 24px;
-        }
-
-        .pillar-box h4 {
+        .spec-key {
             font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: var(--amber);
-            letter-spacing: 0.16em;
             text-transform: uppercase;
-            margin-bottom: 8px;
+            letter-spacing: 0.1em;
         }
 
-        .pillar-box p {
-            font-size: 0.9rem;
-            color: var(--muted);
-            font-weight: 300;
-            line-height: 1.65;
-        }
-
-        .credential-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            padding: 16px 22px;
-            background: var(--stage-blue-dim);
-            border-left: 3px solid var(--amber);
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            letter-spacing: 0.08em;
+        .spec-val {
             color: var(--bone);
-            margin-top: 6px;
         }
 
         .awards-stack {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            background: var(--bg-panel);
+        }
+
+        .awards-head {
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--line);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            color: var(--concrete);
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            background: var(--bg-deep);
         }
 
         .award-item {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 98px 1fr auto;
             align-items: center;
-            padding: 20px 24px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
+            gap: 18px;
+            padding: 22px 24px;
+            border-bottom: 1px solid var(--line);
             text-decoration: none;
             color: inherit;
-            transition: var(--transition);
-            gap: 16px;
+            transition: var(--snap);
         }
 
+        .award-item:last-child { border-bottom: 0; }
+
         .award-item:hover {
-            border-color: var(--border-accent);
-            background: #1b2126;
-            transform: translateX(5px);
+            background: var(--bone);
+            color: var(--bg-deep);
         }
 
         .award-year {
             font-family: var(--font-mono);
             font-size: 0.72rem;
+            font-weight: 700;
             color: var(--amber);
-            letter-spacing: 0.15em;
-            white-space: nowrap;
+            letter-spacing: 0.08em;
         }
 
-        .award-info { flex: 1; }
+        .award-item:hover .award-year {
+            color: var(--bg-deep);
+        }
 
         .award-info h4 {
             font-family: var(--font-display);
-            font-size: 1.25rem;
-            font-weight: 400;
-            color: var(--bone);
-            margin-bottom: 2px;
+            font-size: 1.35rem;
+            line-height: 1.1;
+            margin-bottom: 3px;
         }
 
         .award-info p {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: var(--muted);
-            font-weight: 300;
         }
 
-        /* Archivo Visual + Moodboards (Lookbook Cinematográfico) */
-        .mood-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 16px;
-            margin-bottom: 16px;
+        .award-item:hover .award-info p {
+            color: #2b3035;
         }
 
-        .mood-item {
-            position: relative;
-            overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            cursor: pointer;
-            background: var(--bg-deep);
-        }
-
-        .mood-item.span-8 { grid-column: span 8; height: 340px; }
-        .mood-item.span-4 { grid-column: span 4; height: 340px; }
-        .mood-item.span-6 { grid-column: span 6; height: 280px; }
-
-        .mood-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: saturate(0.78) contrast(1.06) brightness(0.92);
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
-        }
-
-        .mood-item:hover img {
-            transform: scale(1.04);
-            filter: saturate(1) contrast(1.05) brightness(1);
-        }
-
-        .mood-caption {
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            padding: 24px 18px 14px;
-            background: linear-gradient(0deg, rgba(11, 13, 15, 0.9) 0%, transparent 100%);
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            opacity: 0.9;
-            transition: var(--transition);
-        }
-
-        .mood-caption span {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.16em;
-            color: var(--bone);
-            text-transform: uppercase;
-        }
-
-        .mood-caption small {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: var(--amber);
-        }
-
-        .portraits-row {
+        /* Archivo Fotográfico (sin moodboards) */
+        .gallery-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
         }
 
-        .portrait-item {
+        .gallery-item {
             position: relative;
-            height: 220px;
+            aspect-ratio: 4 / 5;
             overflow: hidden;
-            border: 1px solid var(--border-subtle);
+            border-right: 1px solid var(--line);
             cursor: pointer;
             background: var(--bg-deep);
         }
 
-        .portrait-item img {
+        .gallery-item:last-child { border-right: 0; }
+
+        .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center 20%;
-            filter: grayscale(45%) sepia(12%) contrast(1.05);
-            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+            filter: grayscale(60%) contrast(1.08);
+            transition: var(--snap);
         }
 
-        .portrait-item:hover img {
-            transform: scale(1.06);
-            filter: grayscale(0%) sepia(0%) contrast(1.05);
+        .gallery-item:hover img {
+            filter: grayscale(0%) contrast(1.05);
+        }
+
+        .gallery-index {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 8px 12px;
+            background: rgba(11, 13, 15, 0.88);
+            border-top: 1px solid var(--line);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            color: var(--bone);
+            display: flex;
+            justify-content: space-between;
+            transition: var(--snap);
+        }
+
+        .gallery-item:hover .gallery-index {
+            background: var(--amber);
+            color: var(--bg-deep);
         }
 
         /* Prensa */
         .press-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
         }
 
         .press-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
             padding: 36px 32px;
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
             text-decoration: none;
             color: inherit;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: var(--transition);
+            background: var(--bg);
+            transition: var(--snap);
         }
 
+        .press-card:nth-child(2n) { border-right: 0; }
+        .press-card:nth-last-child(-n+2) { border-bottom: 0; }
+
         .press-card.featured-press {
-            border-color: var(--border-accent);
-            background: linear-gradient(145deg, rgba(31, 48, 68, 0.25), var(--bg-surface));
+            background: var(--stage-blue);
         }
 
         .press-card:hover {
-            border-color: var(--amber);
-            transform: translateY(-4px);
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+            background: var(--bone);
+            color: var(--bg-deep);
         }
 
         .press-badge {
-            display: inline-block;
             font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.16em;
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
             color: var(--amber);
             text-transform: uppercase;
             margin-bottom: 14px;
+            display: block;
         }
+
+        .press-card:hover .press-badge { color: var(--bg-deep); }
 
         .press-quote {
             font-family: var(--font-display);
             font-style: italic;
-            font-size: 1.45rem;
-            color: var(--bone);
+            font-size: 1.48rem;
+            line-height: 1.35;
             margin-bottom: 24px;
-            line-height: 1.42;
         }
 
         .press-source {
             font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.14em;
-            color: var(--muted);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-top: 1px solid var(--border-subtle);
-            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            padding-top: 14px;
+            color: var(--muted);
         }
 
-        .press-card:hover .press-source { color: var(--amber); }
+        .press-card:hover .press-source {
+            color: var(--bg-deep);
+            border-top-color: rgba(17, 20, 23, 0.25);
+        }
 
         /* Proyectos & Estudio */
         .dual-feature {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
         }
 
         .feature-panel {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            padding: 38px;
+            padding: 40px 5%;
+            border-right: 1px solid var(--line);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: var(--transition);
+            gap: 24px;
         }
 
+        .feature-panel:last-child { border-right: 0; }
+
         .feature-panel.terciopelo-panel {
-            border-top: 2px solid var(--moss);
-            background: linear-gradient(155deg, var(--moss-dim), var(--bg-surface) 60%);
+            background: rgba(74, 93, 83, 0.2);
         }
 
         .feature-panel.studio-panel {
-            border-top: 2px solid var(--amber);
+            background: var(--bg-panel);
         }
-
-        .feature-panel:hover { border-color: var(--border-accent); }
 
         .project-top {
             display: flex;
-            gap: 22px;
+            gap: 20px;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .project-img {
-            width: 84px;
-            height: 84px;
+            width: 82px;
+            height: 82px;
             object-fit: cover;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--line-strong);
             flex-shrink: 0;
-        }
-
-        .feature-panel h3 {
-            font-size: 1.85rem;
-            color: var(--bone);
-            line-height: 1.05;
         }
 
         .feature-tag {
             font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.16em;
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
             color: var(--amber);
             text-transform: uppercase;
             display: block;
             margin-bottom: 4px;
         }
 
+        .feature-panel h3 {
+            font-size: 2rem;
+            line-height: 1;
+            color: var(--bone);
+        }
+
         .feature-panel p {
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             color: var(--muted);
-            font-weight: 300;
-            margin-bottom: 26px;
-            line-height: 1.75;
+            line-height: 1.65;
         }
 
         /* Lightbox */
@@ -974,18 +880,55 @@
             z-index: 3000;
             inset: 0;
             background: rgba(11, 13, 15, 0.96);
-            backdrop-filter: blur(10px);
             justify-content: center;
             align-items: center;
             padding: 30px;
+            cursor: pointer;
         }
 
         #lightbox img {
             max-width: 92%;
             max-height: 88vh;
-            border: 1px solid var(--border-accent);
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--line-strong);
         }
+
+        /* Footer */
+        footer {
+            padding: 48px 5%;
+            background: var(--bg-deep);
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .footer-meta {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            color: var(--concrete);
+            text-transform: uppercase;
+        }
+
+        .footer-logo {
+            max-width: 130px;
+            opacity: 0.85;
+            justify-self: center;
+        }
+
+        .social-nav {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .social-nav a {
+            color: var(--bone);
+            font-size: 1.15rem;
+            transition: var(--snap);
+        }
+
+        .social-nav a:hover { color: var(--amber); }
 
         /* Barra Persistente de Escucha */
         .sticky-player {
@@ -993,106 +936,116 @@
             bottom: 0;
             left: 0;
             width: 100%;
-            background: rgba(11, 13, 15, 0.95);
-            backdrop-filter: blur(16px);
-            border-top: 1px solid var(--border-subtle);
-            padding: 12px 5%;
+            height: 68px;
+            background: var(--bg-deep);
+            border-top: 1px solid var(--line-strong);
             z-index: 1500;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
         }
 
         .player-track {
             display: flex;
             align-items: center;
             gap: 14px;
+            height: 100%;
         }
 
         .player-track img {
-            width: 44px;
-            height: 44px;
+            width: 68px;
+            height: 67px;
             object-fit: cover;
-            border: 1px solid var(--border-subtle);
+            border-right: 1px solid var(--line);
         }
 
         .player-track-info strong {
             display: block;
             font-family: var(--font-display);
-            font-size: 1.15rem;
+            font-size: 1.25rem;
             font-weight: 400;
             color: var(--bone);
-            line-height: 1.1;
+            line-height: 1;
         }
 
         .player-track-info span {
             font-family: var(--font-mono);
-            font-size: 0.66rem;
-            color: var(--concrete);
-            letter-spacing: 0.1em;
+            font-size: 0.62rem;
+            color: var(--amber);
+            letter-spacing: 0.12em;
             text-transform: uppercase;
         }
 
         .player-links {
             display: flex;
-            align-items: center;
-            gap: 12px;
+            align-items: stretch;
+            height: 100%;
         }
 
-        /* Footer */
-        footer {
-            padding: 72px 5% 60px;
-            text-align: center;
-            border-top: 1px solid var(--border-subtle);
-            background: var(--bg-deep);
-        }
-
-        .footer-logo {
-            max-width: 160px;
-            opacity: 0.8;
-            margin-bottom: 24px;
-        }
-
-        .social-nav {
-            margin-bottom: 24px;
+        .player-links a {
             display: flex;
-            justify-content: center;
-            gap: 26px;
+            align-items: center;
+            gap: 8px;
+            padding: 0 22px;
+            border-left: 1px solid var(--line);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: var(--snap);
         }
 
-        .social-nav a {
+        .player-links a.sp {
+            background: var(--amber);
+            color: var(--bg-deep);
+        }
+
+        .player-links a.sp:hover {
+            background: var(--bone);
+        }
+
+        .player-links a.yt {
             color: var(--bone);
-            font-size: 1.3rem;
-            opacity: 0.8;
-            transition: var(--transition);
         }
 
-        .social-nav a:hover {
-            color: var(--amber);
-            opacity: 1;
-            transform: translateY(-3px);
+        .player-links a.yt:hover {
+            background: var(--bone);
+            color: var(--bg-deep);
         }
 
         /* Responsive */
         @media (max-width: 1024px) {
-            .disco-showcase { grid-template-columns: repeat(2, 1fr); }
-            .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+            header { grid-template-columns: 1fr; }
+            .hero-left { border-right: 0; border-bottom: 1px solid var(--line-strong); }
+            .disco-grid { grid-template-columns: repeat(2, 1fr); }
+            .album-card:nth-child(2n) { border-right: 0; }
+            .album-card:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
             .bio-layout { grid-template-columns: 1fr; }
+            .bio-story { border-right: 0; border-bottom: 1px solid var(--line); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:nth-child(2n) { border-right: 0; }
+            .gallery-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
             .press-grid { grid-template-columns: 1fr; }
-            .mood-item.span-8, .mood-item.span-4, .mood-item.span-6 { grid-column: span 6; height: 260px; }
-            .portraits-row { grid-template-columns: repeat(2, 1fr); }
+            .press-card { border-right: 0; border-bottom: 1px solid var(--line) !important; }
+            .press-card:last-child { border-bottom: 0 !important; }
         }
 
         @media (max-width: 768px) {
             .nav-links { display: none; }
-            .video-grid { grid-template-columns: 1fr; }
-            .dual-feature { grid-template-columns: 1fr; }
-            .manifesto-banner { padding: 36px 26px; }
-            .disco-showcase { grid-template-columns: 1fr; }
-            .mood-item.span-8, .mood-item.span-4, .mood-item.span-6 { grid-column: span 12; height: 220px; }
-            .sticky-player { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 5%; }
-            body { padding-bottom: 136px; }
+            nav { grid-template-columns: 1fr auto; }
+            .section-bar { grid-template-columns: 56px 1fr; }
+            .section-action { display: none; }
+            .disco-grid, .video-grid, .dual-feature { grid-template-columns: 1fr; }
+            .album-card, .video-card, .feature-panel { border-right: 0; border-bottom: 1px solid var(--line); }
+            .album-card:last-child, .video-card:last-child, .feature-panel:last-child { border-bottom: 0; }
+            .hero-release-card { grid-template-columns: 1fr; }
+            .spec-row { grid-template-columns: 1fr; gap: 4px; }
+            footer { grid-template-columns: 1fr; text-align: center; }
+            .social-nav { justify-content: center; }
+            .player-track-info span { display: none; }
+            .player-links a { padding: 0 14px; }
         }
     </style>
 </head>
@@ -1101,15 +1054,15 @@
     <nav>
         <a href="#" class="nav-brand">
             <img src="logo.png" alt="Marco Montero Logo">
-            <span>Marco Montero</span>
+            <span>MARCO MONTERO</span>
         </a>
         <div class="nav-links">
-            <a href="#discografia">Música</a>
-            <a href="#multimedia">Videos</a>
-            <a href="#biografia">Artista</a>
-            <a href="#galeria">Archivo</a>
-            <a href="#prensa">Prensa</a>
-            <a href="#proyectos">Estudio</a>
+            <a href="#discografia">[01] Música</a>
+            <a href="#multimedia">[02] Videos</a>
+            <a href="#biografia">[03] Artista</a>
+            <a href="#galeria">[04] Archivo</a>
+            <a href="#prensa">[05] Prensa</a>
+            <a href="#proyectos">[06] Estudio</a>
             <a href="clases/">Clases</a>
         </div>
         <div class="nav-social">
@@ -1125,136 +1078,128 @@
     </div>
 
     <header>
-        <div class="hero-grid">
-            <div class="hero-identity">
-                <img src="logo.png" alt="Logo Marco Montero" class="hero-logo">
-                <span class="hero-kicker">San Ramón, Costa Rica // 09.94° N</span>
-                <h1 class="hero-name">Marco Montero</h1>
-                <p class="hero-subtitle">Compositor, guitarrista e ingeniero de sonido. Música instrumental escrita para <strong>ensambles actuales</strong>, donde la guitarra eléctrica articula estructuras progresivas, atmósferas sobrias y narrativa cinematográfica.</p>
-                <div class="hero-actions">
-                    <a href="#discografia" class="btn-primary"><i class="fas fa-compact-disc"></i> Discografía</a>
-                    <a href="clases/" class="btn-outline"><i class="fas fa-guitar"></i> Clases de música</a>
-                    <a href="mailto:marcomonteromusic@gmail.com" class="btn-outline"><i class="fas fa-envelope"></i> Booking &amp; Estudio</a>
-                </div>
+        <div class="hero-left">
+            <div class="hero-meta-bar">
+                <span>San Ramón, Costa Rica</span>
+                <span>IDX // MM-2026</span>
+                <span>Compositor • Guitarra • Audio</span>
             </div>
 
-            <!-- Spotlight Último Lanzamiento -->
+            <div class="hero-title-block">
+                <h1 class="hero-name">Marco<br>Montero</h1>
+                <p class="hero-subtitle">Compositor, guitarrista e ingeniero de sonido. Música instrumental escrita para <strong>ensambles actuales</strong>, donde la guitarra eléctrica articula estructuras progresivas, atmósferas sobrias y pulsos contemporáneos.</p>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#discografia" class="btn-primary"><i class="fas fa-compact-disc"></i> Discografía</a>
+                <a href="clases/" class="btn-outline"><i class="fas fa-guitar"></i> Clases</a>
+                <a href="mailto:marcomonteromusic@gmail.com" class="btn-outline"><i class="fas fa-envelope"></i> Booking &amp; Estudio</a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-photo" role="img" aria-label="Marco Montero"></div>
             <aside class="hero-release-card">
-                <span class="release-badge">Último Álbum • Septiembre 2025</span>
-                <div class="hero-release-inner">
-                    <img src="ecosdeanochecer.png" alt="Ecos de Anochecer" class="hero-release-cover">
-                    <div class="hero-release-meta">
-                        <h3>Ecos de Anochecer</h3>
-                        <p>7 cortes instrumentales sobre el azar aparente y la transformación personal. Arte original dibujado a mano.</p>
-                        <a href="https://open.spotify.com/album/5d4ly1XeuafSm2Cw7gVXbX" target="_blank" class="btn-outline btn-sm">
-                            <i class="fab fa-spotify"></i> Escuchar
-                        </a>
-                    </div>
+                <img src="ecosdeanochecer.png" alt="Ecos de Anochecer" class="hero-release-cover">
+                <div class="hero-release-meta">
+                    <span class="release-badge">Último Álbum • Sep 2025</span>
+                    <h3>Ecos de Anochecer</h3>
+                    <p>7 cortes instrumentales. Arte original dibujado a mano.</p>
+                    <a href="https://open.spotify.com/album/5d4ly1XeuafSm2Cw7gVXbX" target="_blank" class="btn-outline btn-sm">
+                        <i class="fab fa-spotify"></i> Escuchar
+                    </a>
                 </div>
             </aside>
         </div>
     </header>
 
-    <main class="container">
+    <main>
 
-        <!-- MANIFIESTO ESTÉTICO -->
-        <section class="manifesto-banner">
-            <span class="manifesto-kicker">Concepto // Realismo Cinematográfico</span>
-            <p class="manifesto-quote">“Hago la música que quiero escuchar y sé que aún no existe; piezas honestas pensadas para acompañar el viaje personal de quien las escucha.”</p>
-            <p class="manifesto-sub">Con formación científica e inquietud experimental, Marco Montero cruza la precisión rítmica del rock progresivo con texturas urbanas y atmósferas impresionistas. Sonido e imagen operan como una misma unidad sobria y sin artificios.</p>
-        </section>
-
-        <!-- DISCOGRAFÍA -->
-        <section id="discografia" style="margin-bottom: 120px;">
-            <div class="section-header">
-                <div class="section-header-left">
-                    <span>Catálogo Seleccionado</span>
+        <!-- [01] DISCOGRAFÍA -->
+        <section id="discografia" class="band">
+            <div class="section-bar">
+                <div class="section-idx">01</div>
+                <div class="section-title-wrap">
                     <h2 class="section-title">Discografía</h2>
+                    <span class="section-sub">Catálogo oficial 2022–2025</span>
                 </div>
-                <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank" class="btn-outline btn-sm">
+                <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank" class="section-action">
                     <i class="fab fa-spotify"></i> Spotify
                 </a>
             </div>
 
-            <div class="disco-showcase">
+            <div class="disco-grid">
                 <article class="album-card">
                     <div class="album-art-box">
                         <img src="ecosdeanochecer.png" alt="Ecos de Anochecer">
-                        <div class="album-overlay">
-                            <a href="https://open.spotify.com/album/5d4ly1XeuafSm2Cw7gVXbX" target="_blank" class="play-circle" aria-label="Escuchar Ecos de Anochecer">
-                                <i class="fas fa-play"></i>
-                            </a>
-                        </div>
                     </div>
-                    <span class="album-year">2025 // Álbum (7 temas)</span>
-                    <h3 class="album-title">Ecos de Anochecer</h3>
-                    <p class="album-desc">Un recorrido por el caos y el misticismo bajo la idea de que nada ocurre por azar. Ilustrado con dibujos en papel del propio autor.</p>
-                    <a href="https://open.spotify.com/album/5d4ly1XeuafSm2Cw7gVXbX" target="_blank" class="btn-outline btn-sm" style="justify-content: center;">
-                        <i class="fab fa-spotify"></i> Escuchar
+                    <div class="album-body">
+                        <span class="album-year">2025 / LP / 07 Temas</span>
+                        <h3 class="album-title">Ecos de Anochecer</h3>
+                        <p class="album-desc">Un recorrido por el caos y el misticismo bajo la idea de que nada ocurre por azar. Ilustrado con dibujos en papel del propio autor.</p>
+                    </div>
+                    <a href="https://open.spotify.com/album/5d4ly1XeuafSm2Cw7gVXbX" target="_blank" class="album-link">
+                        <span>Escuchar en Spotify</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
                 </article>
 
                 <article class="album-card">
                     <div class="album-art-box">
                         <img src="zigzag.png" alt="ZIGZAG">
-                        <div class="album-overlay">
-                            <a href="https://open.spotify.com/album/64qCO933912UrydW3A3m80" target="_blank" class="play-circle" aria-label="Escuchar ZIGZAG">
-                                <i class="fas fa-play"></i>
-                            </a>
-                        </div>
                     </div>
-                    <span class="album-year">2024 // Sencillo</span>
-                    <h3 class="album-title">ZIGZAG</h3>
-                    <p class="album-desc">En colaboración con José D. Porras. Carácter directo nominado a Mejor Sencillo Rock Progresivo en los Premios ACAM 2025.</p>
-                    <a href="https://open.spotify.com/album/64qCO933912UrydW3A3m80" target="_blank" class="btn-outline btn-sm" style="justify-content: center;">
-                        <i class="fab fa-spotify"></i> Escuchar
+                    <div class="album-body">
+                        <span class="album-year">2024 / Sencillo</span>
+                        <h3 class="album-title">ZIGZAG</h3>
+                        <p class="album-desc">En colaboración con José D. Porras. Carácter directo nominado a Mejor Sencillo Rock Progresivo en los Premios ACAM 2025.</p>
+                    </div>
+                    <a href="https://open.spotify.com/album/64qCO933912UrydW3A3m80" target="_blank" class="album-link">
+                        <span>Escuchar en Spotify</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
                 </article>
 
                 <article class="album-card">
                     <div class="album-art-box">
                         <img src="entremareas.png" alt="Entre Mareas">
-                        <div class="album-overlay">
-                            <a href="https://open.spotify.com/album/7iBTpdxTTRaaVtFx0pwLoD" target="_blank" class="play-circle" aria-label="Escuchar Entre Mareas">
-                                <i class="fas fa-play"></i>
-                            </a>
-                        </div>
                     </div>
-                    <span class="album-year">2024 // EP</span>
-                    <h3 class="album-title">Entre Mareas</h3>
-                    <p class="album-desc">Introspección, nostalgia y resiliencia narradas desde la metáfora de una ballena varada en la costa.</p>
-                    <a href="https://open.spotify.com/album/7iBTpdxTTRaaVtFx0pwLoD" target="_blank" class="btn-outline btn-sm" style="justify-content: center;">
-                        <i class="fab fa-spotify"></i> Escuchar
+                    <div class="album-body">
+                        <span class="album-year">2024 / EP</span>
+                        <h3 class="album-title">Entre Mareas</h3>
+                        <p class="album-desc">Introspección, nostalgia y resiliencia narradas desde la metáfora de una ballena varada en la costa.</p>
+                    </div>
+                    <a href="https://open.spotify.com/album/7iBTpdxTTRaaVtFx0pwLoD" target="_blank" class="album-link">
+                        <span>Escuchar en Spotify</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
                 </article>
 
                 <article class="album-card">
                     <div class="album-art-box">
                         <img src="newadventures.png" alt="New Adventures">
-                        <div class="album-overlay">
-                            <a href="https://open.spotify.com/album/7G6s9D96yXBaJeqvAyzgPs" target="_blank" class="play-circle" aria-label="Escuchar New Adventures">
-                                <i class="fas fa-play"></i>
-                            </a>
-                        </div>
                     </div>
-                    <span class="album-year">2022 // Debut (8 temas)</span>
-                    <h3 class="album-title">New Adventures</h3>
-                    <p class="album-desc">Euforia y coraje para zarpar hacia lo desconocido en una nueva aventura. Disco instrumental nominado a los Premios ACAM.</p>
-                    <a href="https://open.spotify.com/album/7G6s9D96yXBaJeqvAyzgPs" target="_blank" class="btn-outline btn-sm" style="justify-content: center;">
-                        <i class="fab fa-spotify"></i> Escuchar
+                    <div class="album-body">
+                        <span class="album-year">2022 / Debut / 08 Temas</span>
+                        <h3 class="album-title">New Adventures</h3>
+                        <p class="album-desc">Euforia y coraje para zarpar hacia lo desconocido en una nueva aventura. Disco instrumental solista nominado a los Premios ACAM.</p>
+                    </div>
+                    <a href="https://open.spotify.com/album/7G6s9D96yXBaJeqvAyzgPs" target="_blank" class="album-link">
+                        <span>Escuchar en Spotify</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
                 </article>
             </div>
         </section>
 
-        <!-- MULTIMEDIA & VIDEOS -->
-        <section id="multimedia" style="margin-bottom: 120px;">
-            <div class="section-header">
-                <div class="section-header-left">
-                    <span>Audiovisual</span>
+        <!-- [02] MULTIMEDIA -->
+        <section id="multimedia" class="band">
+            <div class="section-bar">
+                <div class="section-idx">02</div>
+                <div class="section-title-wrap">
                     <h2 class="section-title">Videos y Directo</h2>
+                    <span class="section-sub">Registro audiovisual</span>
                 </div>
-                <a href="https://www.youtube.com/@MarcoMontero" target="_blank" class="btn-outline btn-sm">
+                <a href="https://www.youtube.com/@MarcoMontero" target="_blank" class="section-action">
                     <i class="fab fa-youtube"></i> YouTube
                 </a>
             </div>
@@ -1281,12 +1226,13 @@
             </div>
         </section>
 
-        <!-- BIOGRAFÍA & RECONOCIMIENTOS -->
-        <section id="biografia" style="margin-bottom: 120px;">
-            <div class="section-header">
-                <div class="section-header-left">
-                    <span>Perfil &amp; Trayectoria</span>
+        <!-- [03] ARTISTA & RECONOCIMIENTOS -->
+        <section id="biografia" class="band">
+            <div class="section-bar">
+                <div class="section-idx">03</div>
+                <div class="section-title-wrap">
                     <h2 class="section-title">El Artista</h2>
+                    <span class="section-sub">Ficha &amp; trayectoria</span>
                 </div>
             </div>
 
@@ -1296,30 +1242,38 @@
                         Compositor y guitarrista de San Ramón de Alajuela, Costa Rica. Con un trasfondo marcado por las ciencias exactas, la biología y el estudio formal de la guitarra eléctrica desde los 14 años.
                     </p>
                     <p class="bio-text">
-                        Aborda la música desde una mirada analítica y honesta. Debutó en 2022 con el álbum <em>New Adventures</em> y consolidó su evolución hacia un lenguaje más introspectivo con el EP <em>Entre Mareas</em> (2024) y el LP <em>Ecos de Anochecer</em> (2025).
+                        Aborda la música desde una mirada analítica y honesta. Debutó en 2022 con el álbum solista <em>New Adventures</em> y consolidó su evolución hacia un lenguaje más introspectivo con el EP <em>Entre Mareas</em> (2024) y el LP <em>Ecos de Anochecer</em> (2025).
                     </p>
 
-                    <div class="bio-pillars">
-                        <div class="pillar-box">
-                            <h4><i class="fas fa-film"></i> Directo &amp; Atmósfera</h4>
-                            <p>Shows eléctricos respaldados por visuales ligados a la naturaleza, el paisaje y la narrativa de cada álbum.</p>
+                    <div class="bio-specs">
+                        <div class="spec-row">
+                            <span class="spec-key">Formación</span>
+                            <span class="spec-val">Graduado con honores en Ingeniería de Sonido — ULACIT (2025)</span>
                         </div>
-                    </div>
-
-                    <div class="credential-pill">
-                        <i class="fas fa-award" style="color: var(--amber); font-size: 1.25rem;"></i>
-                        <span>Graduado con honores en Ingeniería de Sonido — ULACIT (2025)</span>
+                        <div class="spec-row">
+                            <span class="spec-key">Directo</span>
+                            <span class="spec-val">Shows eléctricos respaldados por visuales ligados a la naturaleza y cada álbum</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">Ubicación</span>
+                            <span class="spec-val">San Ramón, Alajuela, Costa Rica</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="awards-stack">
+                    <div class="awards-head">
+                        <span>Nominaciones &amp; Archivo ACAM</span>
+                        <span>REF // 2022–2025</span>
+                    </div>
+
                     <a href="https://www.youtube.com/watch?v=Jr5hQ5_U_BE&list=RDJr5hQ5_U_BE&start_radio=1" target="_blank" class="award-item">
                         <span class="award-year">ACAM 2025</span>
                         <div class="award-info">
                             <h4>Mejor Sencillo Rock Progresivo</h4>
                             <p>Nominado por <em>ZIGZAG</em> (colab. José D. Porras)</p>
                         </div>
-                        <i class="fas fa-arrow-up-right-from-square" style="color: var(--concrete); font-size: 0.85rem;"></i>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
 
                     <a href="https://www.youtube.com/watch?v=pRqZV9egSaQ" target="_blank" class="award-item">
@@ -1328,7 +1282,7 @@
                             <h4>Mejor Sencillo Instrumental</h4>
                             <p>Nominado por <em>Caos y Luz</em> (colab. Chanti)</p>
                         </div>
-                        <i class="fas fa-arrow-up-right-from-square" style="color: var(--concrete); font-size: 0.85rem;"></i>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
 
                     <a href="https://www.youtube.com/watch?v=Wqh1NXguyr0&list=RDWqh1NXguyr0&start_radio=1&t=7s" target="_blank" class="award-item">
@@ -1337,7 +1291,7 @@
                             <h4>Mejor Álbum de Rock Progresivo</h4>
                             <p>Nominado por <em>Galería 1930 (En Vivo)</em></p>
                         </div>
-                        <i class="fas fa-arrow-up-right-from-square" style="color: var(--concrete); font-size: 0.85rem;"></i>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
 
                     <a href="https://www.youtube.com/watch?v=rTgqXU5kj1E&list=RDrTgqXU5kj1E&start_radio=1&t=351s" target="_blank" class="award-item">
@@ -1346,76 +1300,61 @@
                             <h4>Mejor Disco Instrumental</h4>
                             <p>Nominado por <em>New Adventures</em></p>
                         </div>
-                        <i class="fas fa-arrow-up-right-from-square" style="color: var(--concrete); font-size: 0.85rem;"></i>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- ARCHIVO VISUAL & MOODBOARDS -->
-        <section id="galeria" style="margin-bottom: 120px;">
-            <div class="section-header">
-                <div class="section-header-left">
-                    <span>Lookbook &amp; Atmósferas</span>
+        <!-- [04] ARCHIVO FOTOGRÁFICO -->
+        <section id="galeria" class="band">
+            <div class="section-bar">
+                <div class="section-idx">04</div>
+                <div class="section-title-wrap">
                     <h2 class="section-title">Archivo Visual</h2>
+                    <span class="section-sub">Fotografía oficial</span>
                 </div>
             </div>
 
-            <!-- Moodboards principales -->
-            <div class="mood-grid">
-                <div class="mood-item span-8" onclick="openLightbox('MOOD1.jpg')">
-                    <img src="MOOD1.jpg" alt="Moodboard Narrativa Cinematográfica">
-                    <div class="mood-caption">
-                        <span>Narrativa &amp; Simbolismo</span>
-                        <small>REF // 01</small>
-                    </div>
-                </div>
-                <div class="mood-item span-4" onclick="openLightbox('MOOD5.jpg')">
-                    <img src="MOOD5.jpg" alt="Moodboard Directo y Oficio">
-                    <div class="mood-caption">
-                        <span>Oficio en Vivo</span>
-                        <small>REF // 05</small>
-                    </div>
-                </div>
-                <div class="mood-item span-6" onclick="openLightbox('MOOD3.jpg')">
-                    <img src="MOOD3.jpg" alt="Moodboard Concreto y Naturaleza">
-                    <div class="mood-caption">
-                        <span>Concreto &amp; Montaña</span>
-                        <small>REF // 03</small>
-                    </div>
-                </div>
-                <div class="mood-item span-6" onclick="openLightbox('MOOD2.jpg')">
-                    <img src="MOOD2.jpg" alt="Moodboard Estudio y Tarima">
-                    <div class="mood-caption">
-                        <span>Estudio &amp; Ruta</span>
-                        <small>REF // 02</small>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Retratos individuales -->
-            <div class="portraits-row">
-                <div class="portrait-item" onclick="openLightbox('marco.webp')">
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox('marco.webp')">
                     <img src="marco.webp" alt="Marco Montero Retrato 1">
+                    <div class="gallery-index">
+                        <span>IMG_01</span>
+                        <i class="fas fa-expand"></i>
+                    </div>
                 </div>
-                <div class="portrait-item" onclick="openLightbox('marco1.webp')">
+                <div class="gallery-item" onclick="openLightbox('marco1.webp')">
                     <img src="marco1.webp" alt="Marco Montero Retrato 2">
+                    <div class="gallery-index">
+                        <span>IMG_02</span>
+                        <i class="fas fa-expand"></i>
+                    </div>
                 </div>
-                <div class="portrait-item" onclick="openLightbox('marco2.webp')">
+                <div class="gallery-item" onclick="openLightbox('marco2.webp')">
                     <img src="marco2.webp" alt="Marco Montero Retrato 3">
+                    <div class="gallery-index">
+                        <span>IMG_03</span>
+                        <i class="fas fa-expand"></i>
+                    </div>
                 </div>
-                <div class="portrait-item" onclick="openLightbox('marco3.webp')">
+                <div class="gallery-item" onclick="openLightbox('marco3.webp')">
                     <img src="marco3.webp" alt="Marco Montero Retrato 4">
+                    <div class="gallery-index">
+                        <span>IMG_04</span>
+                        <i class="fas fa-expand"></i>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- PRENSA -->
-        <section id="prensa" style="margin-bottom: 120px;">
-            <div class="section-header">
-                <div class="section-header-left">
-                    <span>Medios &amp; Reseñas</span>
+        <!-- [05] PRENSA -->
+        <section id="prensa" class="band">
+            <div class="section-bar">
+                <div class="section-idx">05</div>
+                <div class="section-title-wrap">
                     <h2 class="section-title">Prensa</h2>
+                    <span class="section-sub">Medios &amp; reseñas</span>
                 </div>
             </div>
 
@@ -1466,8 +1405,16 @@
             </div>
         </section>
 
-        <!-- PROYECTOS PARALELOS & INGENIERÍA DE SONIDO -->
-        <section id="proyectos">
+        <!-- [06] PROYECTOS & ESTUDIO -->
+        <section id="proyectos" class="band">
+            <div class="section-bar">
+                <div class="section-idx">06</div>
+                <div class="section-title-wrap">
+                    <h2 class="section-title">Estudio &amp; Proyectos</h2>
+                    <span class="section-sub">Producción y banda</span>
+                </div>
+            </div>
+
             <div class="dual-feature">
                 <div class="feature-panel terciopelo-panel">
                     <div>
@@ -1490,11 +1437,11 @@
                 <div class="feature-panel studio-panel">
                     <div>
                         <div class="project-top">
-                            <div style="width: 84px; height: 84px; border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; background: rgba(200, 142, 74, 0.08); flex-shrink: 0;">
-                                <i class="fas fa-sliders" style="font-size: 1.85rem; color: var(--amber);"></i>
+                            <div style="width: 82px; height: 82px; border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; background: var(--bg-deep); flex-shrink: 0;">
+                                <i class="fas fa-sliders" style="font-size: 1.7rem; color: var(--amber);"></i>
                             </div>
                             <div>
-                                <span class="feature-tag">Servicios</span>
+                                <span class="feature-tag">Servicios de Audio</span>
                                 <h3>Ingeniería de Sonido</h3>
                             </div>
                         </div>
@@ -1512,6 +1459,7 @@
     </main>
 
     <footer>
+        <div class="footer-meta">Marco Montero • 2026<br>San Ramón, Costa Rica</div>
         <img src="logo.png" alt="Marco Montero" class="footer-logo">
         <div class="social-nav">
             <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
@@ -1519,8 +1467,6 @@
             <a href="https://www.instagram.com/__marcomontero__/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             <a href="mailto:marcomonteromusic@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
-        <p class="font-mono" style="font-size: 0.72rem; color: var(--amber);">Marco Montero • 2026</p>
-        <p class="font-mono" style="font-size: 0.66rem; color: var(--concrete); margin-top: 8px;">San Ramón, Costa Rica</p>
     </footer>
 
     <!-- Barra Persistente de Escucha -->
@@ -1529,14 +1475,14 @@
             <img src="ecosdeanochecer.png" alt="Ecos de Anochecer">
             <div class="player-track-info">
                 <strong>Ecos de Anochecer</strong>
-                <span>Marco Montero • Disponible en plataformas</span>
+                <span>Marco Montero // Disponible ahora</span>
             </div>
         </div>
         <div class="player-links">
-            <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank" class="btn-primary btn-sm">
+            <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank" class="sp">
                 <i class="fab fa-spotify"></i> Spotify
             </a>
-            <a href="https://www.youtube.com/@MarcoMontero" target="_blank" class="btn-outline btn-sm">
+            <a href="https://www.youtube.com/@MarcoMontero" target="_blank" class="yt">
                 <i class="fab fa-youtube"></i> YouTube
             </a>
         </div>
