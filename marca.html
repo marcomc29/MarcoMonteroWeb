@@ -6,7 +6,7 @@
     <title>Marco Montero — Brand Book</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #111417;
@@ -38,7 +38,7 @@
             height: 100vh;
             overflow: hidden;
             display: grid;
-            grid-template-rows: 48px 1fr 78px;
+            grid-template-rows: 50px 1fr 84px;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -52,24 +52,49 @@
             padding: 0 20px;
         }
 
+        .brand-id {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
         h1 {
             font-family: var(--font-display);
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             font-weight: 800;
             letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .brand-id span {
+            font-size: 0.56rem;
+            letter-spacing: 0.14em;
+            color: var(--amber);
             text-transform: uppercase;
         }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
+        }
+
+        .prop-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prop-wrap span {
+            font-size: 0.52rem;
+            letter-spacing: 0.1em;
+            color: var(--concrete);
         }
 
         .prop-bar {
             display: flex;
-            width: 180px;
-            height: 14px;
+            width: 160px;
+            height: 13px;
             border: 1px solid var(--line-strong);
         }
         .prop-bar .p60 { width: 60%; background: var(--bg); }
@@ -82,19 +107,19 @@
             border: none;
             padding: 6px 14px;
             font-family: var(--font-mono);
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             font-weight: 700;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             cursor: pointer;
             transition: var(--snap);
         }
         .btn-copy:hover { background: var(--bone); }
 
-        /* MAIN: SOLO COLOR */
+        /* MAIN: COLOR */
         main {
             display: grid;
-            grid-template-columns: 1fr 220px;
+            grid-template-columns: 1fr 236px;
             min-height: 0;
         }
 
@@ -112,36 +137,52 @@
             border-right: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
             display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
+            flex-direction: column;
+            justify-content: flex-end;
             padding: 14px 16px;
+            gap: 4px;
             transition: var(--snap);
             overflow: hidden;
         }
         .swatch:nth-child(3n) { border-right: 0; }
         .swatch:nth-last-child(-n+3) { border-bottom: 0; }
 
-        .swatch .hex {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
+        .swatch-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
         }
-        .swatch .tag {
-            font-size: 0.56rem;
-            letter-spacing: 0.14em;
+
+        .swatch .name {
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1;
+        }
+
+        .swatch .hex {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            opacity: 0.65;
-            transition: var(--snap);
+            opacity: 0.85;
+        }
+
+        .swatch .role {
+            font-family: var(--font-body);
+            font-size: 0.64rem;
+            letter-spacing: 0.02em;
+            opacity: 0.68;
+            line-height: 1.2;
         }
 
         .swatch.light { color: var(--bg-deep); }
         .swatch.dark { color: var(--bone); }
 
-        .swatch:hover {
-            filter: brightness(1.08);
-        }
-        .swatch:hover .tag { opacity: 1; }
+        .swatch:hover { filter: brightness(1.08); }
+        .swatch:hover .role, .swatch:hover .hex { opacity: 1; }
 
         /* COLUMNA MICRO-ACENTOS */
         .micros {
@@ -158,21 +199,22 @@
             flex-direction: column;
             justify-content: flex-end;
             padding: 14px 16px;
-            gap: 2px;
+            gap: 3px;
             color: var(--bone);
             transition: var(--snap);
         }
         .micro:last-child { border-bottom: 0; }
         .micro:hover { filter: brightness(1.1); }
-        .micro .hex { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; }
-        .micro .tag { font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+        .micro .name { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; }
+        .micro .hex { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; opacity: 0.9; }
+        .micro .role { font-family: var(--font-body); font-size: 0.6rem; opacity: 0.72; }
 
-        /* BARRA INFERIOR: TIPOGRAFÍA + PROYECTOS */
+        /* BARRA INFERIOR: TIPOGRAFÍA + COMBINACIONES */
         footer {
             background: var(--bg-deep);
             border-top: 1px solid var(--line-strong);
             display: grid;
-            grid-template-columns: 1.4fr 1fr 1fr auto;
+            grid-template-columns: 1.35fr 1fr 1fr auto;
             align-items: stretch;
         }
 
@@ -180,14 +222,14 @@
             border-right: 1px solid var(--line);
             padding: 0 20px;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
         }
         .spec:last-child { border-right: 0; }
 
         .spec .label {
-            font-size: 0.52rem;
+            font-size: 0.5rem;
             letter-spacing: 0.14em;
             color: var(--concrete);
             text-transform: uppercase;
@@ -195,7 +237,7 @@
 
         .f-archivo {
             font-family: var(--font-display);
-            font-size: 1.65rem;
+            font-size: 1.45rem;
             font-weight: 800;
             letter-spacing: -0.03em;
             text-transform: uppercase;
@@ -203,28 +245,28 @@
         }
         .f-inter {
             font-family: var(--font-body);
-            font-size: 1.45rem;
+            font-size: 1.3rem;
             font-weight: 500;
             line-height: 1;
         }
         .f-mono {
             font-family: var(--font-mono);
-            font-size: 1.25rem;
+            font-size: 1.12rem;
             font-weight: 400;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.03em;
             line-height: 1;
         }
 
         .splits {
             display: flex;
-            gap: 18px;
+            gap: 20px;
             padding: 0 20px;
             align-items: center;
         }
         .split-group {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
         }
         .chips {
             display: flex;
@@ -232,24 +274,34 @@
         }
         .chips i {
             display: block;
-            width: 14px;
-            height: 22px;
+            width: 13px;
+            height: 26px;
         }
-        .split-group span {
-            font-size: 0.56rem;
-            letter-spacing: 0.14em;
+        .split-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .split-meta strong {
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--muted);
+            color: var(--bone);
+        }
+        .split-meta span {
+            font-family: var(--font-body);
+            font-size: 0.56rem;
+            color: var(--concrete);
         }
 
         #toast {
             position: fixed;
-            top: 62px;
+            top: 64px;
             right: 20px;
             background: var(--bone);
             color: var(--bg-deep);
             padding: 6px 12px;
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -259,8 +311,8 @@
         }
         #toast.show { opacity: 1; }
 
-        @media (max-width: 900px) {
-            body { height: auto; overflow: auto; grid-template-rows: 48px auto auto; }
+        @media (max-width: 960px) {
+            body { height: auto; overflow: auto; grid-template-rows: 50px auto auto; }
             main { grid-template-columns: 1fr; }
             .palette {
                 border-right: 0;
@@ -269,102 +321,138 @@
             }
             .micros {
                 grid-template-columns: repeat(3, 1fr);
-                grid-template-rows: 96px;
+                grid-template-rows: 100px;
             }
             .micro { border-bottom: 0; border-right: 1px solid var(--line); }
             .micro:last-child { border-right: 0; }
             footer {
                 grid-template-columns: 1fr 1fr;
-                grid-template-rows: 64px 64px;
+                grid-template-rows: 72px 72px;
             }
             .spec:nth-child(2) { border-right: 0; }
             .spec:nth-child(1), .spec:nth-child(2) { border-bottom: 1px solid var(--line); }
-            .prop-bar { width: 90px; }
+            .prop-wrap { display: none; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Marco Montero</h1>
+        <div class="brand-id">
+            <h1>Marco Montero</h1>
+            <span>Brand Book · 2026</span>
+        </div>
         <div class="header-right">
-            <div class="prop-bar" title="60 / 30 / 10">
-                <div class="p60"></div>
-                <div class="p30"></div>
-                <div class="p10"></div>
+            <div class="prop-wrap" title="Proporción de uso">
+                <span>60 / 30 / 10</span>
+                <div class="prop-bar">
+                    <div class="p60"></div>
+                    <div class="p30"></div>
+                    <div class="p10"></div>
+                </div>
             </div>
-            <button class="btn-copy" onclick="copyTokens()">CSS</button>
+            <button class="btn-copy" onclick="copyTokens()">Copiar CSS</button>
         </div>
     </header>
 
     <main>
         <section class="palette">
             <div class="swatch dark" style="background:#111417" onclick="copyHex('#111417')">
-                <span class="hex">#111417</span>
-                <span class="tag">60%</span>
+                <div class="swatch-top">
+                    <span class="name">Carbón Neblina</span>
+                    <span class="hex">#111417</span>
+                </div>
+                <span class="role">Base principal · 60%</span>
             </div>
             <div class="swatch dark" style="background:#0B0D0F" onclick="copyHex('#0B0D0F')">
-                <span class="hex">#0B0D0F</span>
-                <span class="tag">Base</span>
+                <div class="swatch-top">
+                    <span class="name">Negro Profundo</span>
+                    <span class="hex">#0B0D0F</span>
+                </div>
+                <span class="role">Nav y contraste</span>
             </div>
             <div class="swatch dark" style="background:#15191D" onclick="copyHex('#15191D')">
-                <span class="hex">#15191D</span>
-                <span class="tag">Panel</span>
+                <div class="swatch-top">
+                    <span class="name">Grafito Panel</span>
+                    <span class="hex">#15191D</span>
+                </div>
+                <span class="role">Superficies y hover</span>
             </div>
             <div class="swatch light" style="background:#E8E4DC" onclick="copyHex('#E8E4DC')">
-                <span class="hex">#E8E4DC</span>
-                <span class="tag">Hueso</span>
+                <div class="swatch-top">
+                    <span class="name">Vintage Cream</span>
+                    <span class="hex">#E8E4DC</span>
+                </div>
+                <span class="role">Texto y fondo EPK</span>
             </div>
             <div class="swatch light" style="background:#A3A8AD" onclick="copyHex('#A3A8AD')">
-                <span class="hex">#A3A8AD</span>
-                <span class="tag">Lectura</span>
+                <div class="swatch-top">
+                    <span class="name">Gris Lectura</span>
+                    <span class="hex">#A3A8AD</span>
+                </div>
+                <span class="role">Cuerpo secundario</span>
             </div>
             <div class="swatch dark" style="background:#6B7278" onclick="copyHex('#6B7278')">
-                <span class="hex">#6B7278</span>
-                <span class="tag">Concreto</span>
+                <div class="swatch-top">
+                    <span class="name">Gris Concreto</span>
+                    <span class="hex">#6B7278</span>
+                </div>
+                <span class="role">Metadatos y etiquetas</span>
             </div>
             <div class="swatch light" style="background:#C88E4A" onclick="copyHex('#C88E4A')">
-                <span class="hex">#C88E4A</span>
-                <span class="tag">10%</span>
+                <div class="swatch-top">
+                    <span class="name">Butterscotch Blonde</span>
+                    <span class="hex">#C88E4A</span>
+                </div>
+                <span class="role">Acento único · 10%</span>
             </div>
             <div class="swatch dark" style="background:#1F3044" onclick="copyHex('#1F3044')">
-                <span class="hex">#1F3044</span>
-                <span class="tag">30%</span>
+                <div class="swatch-top">
+                    <span class="name">Azul Escenario</span>
+                    <span class="hex">#1F3044</span>
+                </div>
+                <span class="role">Directos y prensa · 30%</span>
             </div>
             <div class="swatch dark" style="background:#4A5D53" onclick="copyHex('#4A5D53')">
-                <span class="hex">#4A5D53</span>
-                <span class="tag">Musgo</span>
+                <div class="swatch-top">
+                    <span class="name">Verde Musgo</span>
+                    <span class="hex">#4A5D53</span>
+                </div>
+                <span class="role">Acento orgánico y UI</span>
             </div>
         </section>
 
         <aside class="micros">
             <div class="micro" style="background:#3E6B47" onclick="copyHex('#3E6B47')">
+                <span class="name">Verde Strat</span>
                 <span class="hex">#3E6B47</span>
-                <span class="tag">Strat</span>
+                <span class="role">Firma de instrumento</span>
             </div>
             <div class="micro" style="background:#8C5230" onclick="copyHex('#8C5230')">
+                <span class="name">Madera Mesa</span>
                 <span class="hex">#8C5230</span>
-                <span class="tag">Mesa</span>
+                <span class="role">Acento cálido de taller</span>
             </div>
             <div class="micro" style="background:#A62B2B" onclick="copyHex('#A62B2B')">
+                <span class="name">Rojo Interfaz</span>
                 <span class="hex">#A62B2B</span>
-                <span class="tag">REC</span>
+                <span class="role">Indicador REC</span>
             </div>
         </aside>
     </main>
 
     <footer>
         <div class="spec">
+            <span class="label">Display · 800</span>
             <span class="f-archivo">Archivo</span>
-            <span class="label">800</span>
         </div>
         <div class="spec">
+            <span class="label">Cuerpo · 500</span>
             <span class="f-inter">Inter</span>
-            <span class="label">500</span>
         </div>
         <div class="spec">
-            <span class="f-mono">Mono</span>
-            <span class="label">400</span>
+            <span class="label">Técnica · 400</span>
+            <span class="f-mono">Space Mono</span>
         </div>
         <div class="splits">
             <div class="split-group">
@@ -373,14 +461,20 @@
                     <i style="background:#E8E4DC"></i>
                     <i style="background:#C88E4A"></i>
                 </div>
-                <span>Solo</span>
+                <div class="split-meta">
+                    <strong>Principal</strong>
+                    <span>Carbón / Cream / Butterscotch</span>
+                </div>
             </div>
             <div class="split-group">
                 <div class="chips">
                     <i style="background:#4A5D53"></i>
                     <i style="background:#1F3044"></i>
                 </div>
-                <span>Terciopelo</span>
+                <div class="split-meta">
+                    <strong>Secundaria</strong>
+                    <span>Musgo / Azul</span>
+                </div>
             </div>
         </div>
     </footer>
@@ -413,10 +507,10 @@
             window._t = setTimeout(() => t.classList.remove('show'), 1200);
         }
         function copyHex(hex) {
-            navigator.clipboard.writeText(hex).then(() => toast(hex));
+            navigator.clipboard.writeText(hex).then(() => toast('Copiado: ' + hex));
         }
         function copyTokens() {
-            navigator.clipboard.writeText(TOKENS).then(() => toast('CSS OK'));
+            navigator.clipboard.writeText(TOKENS).then(() => toast('CSS copiado'));
         }
     </script>
 
