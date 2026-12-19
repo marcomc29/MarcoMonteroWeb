@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marco Montero — Brand Sheet (1 Pantalla)</title>
+    <title>Marco Montero — Brand Book Unificado</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -18,6 +18,9 @@
             --amber: #C88E4A;
             --stage-blue: #1F3044;
             --moss: #4A5D53;
+            --strat-green: #3E6B47;
+            --mesa-wood: #8C5230;
+            --rec-red: #A62B2B;
             --line: rgba(232, 228, 220, 0.22);
             --line-strong: rgba(232, 228, 220, 0.45);
             --font-display: 'Archivo', sans-serif;
@@ -35,11 +38,11 @@
             height: 100vh;
             overflow: hidden;
             display: grid;
-            grid-template-rows: 52px 1fr 34px;
+            grid-template-rows: 50px 1fr 32px;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Header compacto */
+        /* Header */
         header {
             background: var(--bg-deep);
             border-bottom: 1px solid var(--line-strong);
@@ -57,7 +60,7 @@
 
         .brand-id h1 {
             font-family: var(--font-display);
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             text-transform: uppercase;
@@ -65,7 +68,7 @@
 
         .brand-id span {
             font-family: var(--font-mono);
-            font-size: 0.64rem;
+            font-size: 0.62rem;
             letter-spacing: 0.12em;
             color: var(--amber);
             text-transform: uppercase;
@@ -79,11 +82,10 @@
 
         .prop-mini {
             display: flex;
-            width: 150px;
-            height: 12px;
+            width: 140px;
+            height: 11px;
             border: 1px solid var(--line);
         }
-
         .prop-mini .p60 { width: 60%; background: var(--bg); }
         .prop-mini .p30 { width: 30%; background: var(--stage-blue); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
         .prop-mini .p10 { width: 10%; background: var(--amber); }
@@ -94,20 +96,19 @@
             border: 1px solid var(--amber);
             padding: 6px 12px;
             font-family: var(--font-mono);
-            font-size: 0.64rem;
+            font-size: 0.62rem;
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             cursor: pointer;
             transition: var(--snap);
         }
-
         .btn-copy:hover { background: var(--bone); border-color: var(--bone); }
 
-        /* Grilla principal sin scroll */
+        /* Grilla principal 3 columnas sin scroll en escritorio */
         main {
             display: grid;
-            grid-template-columns: 1.25fr 1fr 0.85fr;
+            grid-template-columns: 1.25fr 1.05fr 0.9fr;
             min-height: 0;
         }
 
@@ -117,15 +118,14 @@
             border-right: 1px solid var(--line-strong);
             min-height: 0;
         }
-
         .col:last-child { border-right: 0; }
 
         .panel-label {
-            padding: 8px 16px;
+            padding: 7px 14px;
             background: var(--bg-deep);
             border-bottom: 1px solid var(--line);
             font-family: var(--font-mono);
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             letter-spacing: 0.14em;
             color: var(--concrete);
             text-transform: uppercase;
@@ -133,10 +133,16 @@
             justify-content: space-between;
             flex-shrink: 0;
         }
-
         .panel-label strong { color: var(--amber); font-weight: 700; }
 
-        /* Columna 1: Paleta 3x3 */
+        /* Columna 1: Paleta Oficial 3x3 + Micro-acentos */
+        .palette-wrap {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+
         .palette-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -155,9 +161,7 @@
             transition: var(--snap);
             min-height: 0;
         }
-
         .swatch:nth-child(3n) { border-right: 0; }
-        .swatch:nth-last-child(-n+3) { border-bottom: 0; }
         .swatch:hover { background: #1d2227; }
 
         .swatch-fill {
@@ -165,63 +169,93 @@
             border-bottom: 1px solid var(--line);
             position: relative;
         }
-
         .swatch-fill::after {
             content: attr(data-hex);
             position: absolute;
-            bottom: 6px;
-            right: 6px;
-            background: rgba(11, 13, 15, 0.82);
+            bottom: 5px;
+            right: 5px;
+            background: rgba(11, 13, 15, 0.85);
             color: var(--bone);
-            padding: 2px 6px;
+            padding: 1px 5px;
             font-family: var(--font-mono);
-            font-size: 0.58rem;
+            font-size: 0.56rem;
             letter-spacing: 0.08em;
             border: 1px solid var(--line);
         }
 
-        .swatch-meta {
-            padding: 8px 10px;
-            flex-shrink: 0;
-        }
-
+        .swatch-meta { padding: 6px 8px; flex-shrink: 0; }
         .swatch-meta h3 {
             font-family: var(--font-display);
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 700;
             line-height: 1.1;
-            margin-bottom: 2px;
         }
-
         .swatch-meta p {
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             color: var(--muted);
             line-height: 1.25;
         }
 
-        /* Columna 2: Tipografía + Dirección */
-        .type-stack {
+        /* Micro-acentos del Estudio & Firma del Instrumento */
+        .micro-strip {
             display: grid;
-            grid-template-rows: 1fr 1fr 0.85fr auto;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line-strong);
+            background: var(--bg-deep);
+            flex-shrink: 0;
+        }
+
+        .micro-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-right: 1px solid var(--line);
+            cursor: pointer;
+            transition: var(--snap);
+        }
+        .micro-item:last-child { border-right: 0; }
+        .micro-item:hover { background: #1b2026; }
+
+        .micro-dot {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--line-strong);
+            flex-shrink: 0;
+        }
+
+        .micro-item strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            line-height: 1.1;
+        }
+        .micro-item span {
+            font-family: var(--font-mono);
+            font-size: 0.53rem;
+            color: var(--concrete);
+            letter-spacing: 0.04em;
+        }
+
+        /* Columna 2: Tipografía + 4 Pilares Visuales */
+        .mid-stack {
+            display: grid;
+            grid-template-rows: auto auto auto 1fr;
             flex: 1;
             min-height: 0;
         }
 
         .type-box {
-            padding: 16px 18px;
+            padding: 12px 16px;
             border-bottom: 1px solid var(--line);
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            gap: 6px;
-            min-height: 0;
+            gap: 4px;
         }
-
-        .type-box:last-child { border-bottom: 0; background: var(--bg-panel); }
 
         .t-role {
             font-family: var(--font-mono);
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             letter-spacing: 0.12em;
             color: var(--amber);
             text-transform: uppercase;
@@ -229,7 +263,7 @@
 
         .t-archivo {
             font-family: var(--font-display);
-            font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+            font-size: clamp(1.5rem, 2.5vw, 2.15rem);
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: -0.03em;
@@ -238,22 +272,17 @@
 
         .t-inter {
             font-family: var(--font-body);
-            font-size: 0.86rem;
+            font-size: 0.8rem;
             color: var(--bone);
-            line-height: 1.48;
+            line-height: 1.42;
         }
 
         .t-mono {
             font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.66rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--bone);
-        }
-
-        .t-sub {
-            font-size: 0.7rem;
-            color: var(--concrete);
         }
 
         .badges-row {
@@ -267,79 +296,119 @@
             background: var(--amber);
             color: var(--bg-deep);
             font-family: var(--font-mono);
-            font-size: 0.6rem;
+            font-size: 0.56rem;
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            padding: 3px 8px;
+            padding: 2px 7px;
+        }
+        .badge.rec {
+            background: var(--rec-red);
+            color: var(--bone);
         }
 
-        .direction-mini {
+        /* 4 Pilares Visuales */
+        .pillars-box {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            grid-template-rows: 1fr 1fr;
+            flex: 1;
+            min-height: 0;
         }
 
-        .direction-mini div {
-            font-size: 0.74rem;
-            color: var(--muted);
-            line-height: 1.38;
+        .pillar {
+            padding: 10px 14px;
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: var(--bg-panel);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
         }
+        .pillar:nth-child(2n) { border-right: 0; }
+        .pillar:nth-last-child(-n+2) { border-bottom: 0; }
+        .pillar.taller { background: rgba(140, 82, 48, 0.14); }
+        .pillar.diurno { background: rgba(74, 93, 83, 0.16); }
 
-        .direction-mini strong {
-            display: block;
+        .pillar .p-tag {
             font-family: var(--font-mono);
-            font-size: 0.6rem;
-            color: var(--bone);
+            font-size: 0.55rem;
+            color: var(--amber);
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 3px;
+        }
+        .pillar h4 {
+            font-family: var(--font-display);
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+        .pillar p {
+            font-size: 0.68rem;
+            color: var(--muted);
+            line-height: 1.32;
         }
 
-        /* Columna 3: Reglas + Tokens */
+        /* Columna 3: Reglas + Frontera + Tokens */
         .right-stack {
             display: grid;
-            grid-template-rows: auto auto 1fr;
+            grid-template-rows: auto auto auto 1fr;
             flex: 1;
             min-height: 0;
         }
 
         .rule-box {
-            padding: 14px 16px;
+            padding: 10px 14px;
             border-bottom: 1px solid var(--line);
         }
-
         .rule-box h3 {
             font-family: var(--font-mono);
-            font-size: 0.62rem;
+            font-size: 0.58rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
-
         .rule-box.do h3 { color: var(--amber); }
         .rule-box.dont h3 { color: var(--concrete); }
-
-        .rule-box ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
+        .rule-box ul { list-style: none; display: flex; flex-direction: column; gap: 3px; }
         .rule-box li {
-            font-size: 0.76rem;
+            font-size: 0.71rem;
             color: var(--bone);
-            line-height: 1.35;
-            padding-left: 14px;
+            line-height: 1.32;
+            padding-left: 12px;
             position: relative;
         }
-
         .rule-box.do li::before { content: "+"; position: absolute; left: 0; color: var(--amber); font-family: var(--font-mono); font-weight: 700; }
         .rule-box.dont li::before { content: "×"; position: absolute; left: 0; color: var(--concrete); font-family: var(--font-mono); font-weight: 700; }
 
+        .split-projects {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid var(--line);
+            background: var(--bg-panel);
+        }
+        .split-projects div {
+            padding: 8px 12px;
+            border-right: 1px solid var(--line);
+            font-size: 0.68rem;
+            color: var(--muted);
+            line-height: 1.32;
+        }
+        .split-projects div:last-child { border-right: 0; }
+        .split-projects strong {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.58rem;
+            color: var(--bone);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 2px;
+        }
+
         .tokens-box {
-            padding: 12px 16px;
+            padding: 10px 14px;
             background: var(--bg-deep);
             display: flex;
             flex-direction: column;
@@ -350,16 +419,15 @@
             flex: 1;
             overflow: auto;
             font-family: var(--font-mono);
-            font-size: 0.65rem;
-            line-height: 1.5;
+            font-size: 0.61rem;
+            line-height: 1.45;
             color: var(--muted);
             background: var(--bg-panel);
             border: 1px solid var(--line);
-            padding: 10px 12px;
-            margin-top: 8px;
+            padding: 8px 10px;
+            margin-top: 6px;
         }
 
-        /* Footer */
         footer {
             background: var(--bg-deep);
             border-top: 1px solid var(--line-strong);
@@ -368,7 +436,7 @@
             justify-content: space-between;
             align-items: center;
             font-family: var(--font-mono);
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             letter-spacing: 0.12em;
             color: var(--concrete);
             text-transform: uppercase;
@@ -376,13 +444,13 @@
 
         #toast {
             position: fixed;
-            bottom: 44px;
+            bottom: 42px;
             right: 16px;
             background: var(--amber);
             color: var(--bg-deep);
             padding: 6px 12px;
             font-family: var(--font-mono);
-            font-size: 0.64rem;
+            font-size: 0.62rem;
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -390,15 +458,16 @@
             pointer-events: none;
             transition: opacity 0.15s linear;
         }
-
         #toast.show { opacity: 1; }
 
-        /* Fallback en pantallas muy pequeñas */
-        @media (max-width: 980px) {
+        @media (max-width: 1024px) {
             body { height: auto; overflow: auto; grid-template-rows: auto auto auto; }
             main { grid-template-columns: 1fr; }
             .col { border-right: 0; border-bottom: 1px solid var(--line-strong); }
-            .palette-grid { grid-template-rows: repeat(3, 120px); }
+            .palette-grid { grid-template-rows: repeat(3, 108px); }
+            .micro-strip { grid-template-columns: 1fr; }
+            .micro-item { border-right: 0; border-bottom: 1px solid var(--line); }
+            .micro-item:last-child { border-bottom: 0; }
             .prop-mini { display: none; }
         }
     </style>
@@ -408,7 +477,7 @@
     <header>
         <div class="brand-id">
             <h1>Marco Montero</h1>
-            <span>Brand Sheet // 2026</span>
+            <span>Brand Book Unificado // v3 • 2026</span>
         </div>
         <div class="header-actions">
             <div class="prop-mini" title="Proporción 60 / 30 / 10">
@@ -421,68 +490,93 @@
     </header>
 
     <main>
-        <!-- COLUMNA 1: PALETA -->
+        <!-- COLUMNA 1: PALETA + MICRO-ACENTOS -->
         <section class="col">
             <div class="panel-label">
                 <span>Paleta Oficial (60 / 30 / 10)</span>
-                <strong>Click para copiar</strong>
+                <strong>Click para copiar HEX</strong>
             </div>
-            <div class="palette-grid">
-                <div class="swatch" onclick="copyHex('#111417')">
-                    <div class="swatch-fill" data-hex="#111417" style="background:#111417;"></div>
-                    <div class="swatch-meta"><h3>Carbón Neblina</h3><p>Base principal (60%)</p></div>
+            <div class="palette-wrap">
+                <div class="palette-grid">
+                    <div class="swatch" onclick="copyHex('#111417')">
+                        <div class="swatch-fill" data-hex="#111417" style="background:#111417;"></div>
+                        <div class="swatch-meta"><h3>Carbón Neblina</h3><p>Base principal (60%)</p></div>
+                    </div>
+                    <div class="swatch" onclick="copyHex('#0B0D0F')">
+                        <div class="swatch-fill" data-hex="#0B0D0F" style="background:#0B0D0F;"></div>
+                        <div class="swatch-meta"><h3>Negro Profundo</h3><p>Nav, footer, contraste</p></div>
+                    </div>
+                    <div class="swatch" onclick="copyHex('#15191D')">
+                        <div class="swatch-fill" data-hex="#15191D" style="background:#15191D;"></div>
+                        <div class="swatch-meta"><h3>Grafito Panel</h3><p>Tarjetas y hover</p></div>
+                    </div>
+                    <div class="swatch" onclick="copyHex('#E8E4DC')">
+                        <div class="swatch-fill" data-hex="#E8E4DC" style="background:#E8E4DC;"></div>
+                        <div class="swatch-meta"><h3>Papel Hueso</h3><p>Texto y fondo EPK</p></div>
+                    </div>
+                    <div class="swatch" onclick="copyHex('#A3A8AD')">
+                        <div class="swatch-fill" data-hex="#A3A8AD" style="background:#A3A8AD;"></div>
+                        <div class="swatch-meta"><h3>Gris Lectura</h3><p>Cuerpo secundario</p></div>
+                    </div>
+                    <div class="swatch" onclick="copyHex('#6B7278')">
+                        <div class="swatch-fill" data-hex="#6B7278" style="background:#6B7278;"></div>
+                        <div class="swatch-meta"><h3>Gris Concreto</h3><p>Metadatos terciarios</p></div>
+                    </div>
+                    <div class="swatch" onclick="copyHex('#C88E4A')">
+                        <div class="swatch-fill" data-hex="#C88E4A" style="background:#C88E4A;"></div>
+                        <div class="swatch-meta"><h3>Ámbar Butterscotch</h3><p>Acento único (10%)</p></div>
+                    </div>
+                    <div class="swatch" onclick="copyHex('#1F3044')">
+                        <div class="swatch-fill" data-hex="#1F3044" style="background:#1F3044;"></div>
+                        <div class="swatch-meta"><h3>Azul Escenario</h3><p>Prensa y directos</p></div>
+                    </div>
+                    <div class="swatch" onclick="copyHex('#4A5D53')">
+                        <div class="swatch-fill" data-hex="#4A5D53" style="background:#4A5D53;"></div>
+                        <div class="swatch-meta"><h3>Verde Musgo</h3><p>Terciopelo y UI</p></div>
+                    </div>
                 </div>
-                <div class="swatch" onclick="copyHex('#0B0D0F')">
-                    <div class="swatch-fill" data-hex="#0B0D0F" style="background:#0B0D0F;"></div>
-                    <div class="swatch-meta"><h3>Negro Profundo</h3><p>Nav, footer, contraste</p></div>
-                </div>
-                <div class="swatch" onclick="copyHex('#15191D')">
-                    <div class="swatch-fill" data-hex="#15191D" style="background:#15191D;"></div>
-                    <div class="swatch-meta"><h3>Grafito Panel</h3><p>Tarjetas y hover</p></div>
-                </div>
-                <div class="swatch" onclick="copyHex('#E8E4DC')">
-                    <div class="swatch-fill" data-hex="#E8E4DC" style="background:#E8E4DC;"></div>
-                    <div class="swatch-meta"><h3>Papel Hueso</h3><p>Texto y fondo EPK</p></div>
-                </div>
-                <div class="swatch" onclick="copyHex('#A3A8AD')">
-                    <div class="swatch-fill" data-hex="#A3A8AD" style="background:#A3A8AD;"></div>
-                    <div class="swatch-meta"><h3>Gris Lectura</h3><p>Cuerpo secundario</p></div>
-                </div>
-                <div class="swatch" onclick="copyHex('#6B7278')">
-                    <div class="swatch-fill" data-hex="#6B7278" style="background:#6B7278;"></div>
-                    <div class="swatch-meta"><h3>Gris Concreto</h3><p>Metadatos terciarios</p></div>
-                </div>
-                <div class="swatch" onclick="copyHex('#C88E4A')">
-                    <div class="swatch-fill" data-hex="#C88E4A" style="background:#C88E4A;"></div>
-                    <div class="swatch-meta"><h3>Ámbar Butterscotch</h3><p>Acento único (10%)</p></div>
-                </div>
-                <div class="swatch" onclick="copyHex('#1F3044')">
-                    <div class="swatch-fill" data-hex="#1F3044" style="background:#1F3044;"></div>
-                    <div class="swatch-meta"><h3>Azul Escenario</h3><p>Prensa y directos</p></div>
-                </div>
-                <div class="swatch" onclick="copyHex('#4A5D53')">
-                    <div class="swatch-fill" data-hex="#4A5D53" style="background:#4A5D53;"></div>
-                    <div class="swatch-meta"><h3>Verde Musgo</h3><p>Terciopelo y exterior</p></div>
+
+                <!-- Micro-acentos del Estudio & Firma del Instrumento -->
+                <div class="micro-strip">
+                    <div class="micro-item" onclick="copyHex('#3E6B47')">
+                        <div class="micro-dot" style="background:#3E6B47;"></div>
+                        <div>
+                            <strong>Verde Strat</strong>
+                            <span>#3E6B47 · Firma</span>
+                        </div>
+                    </div>
+                    <div class="micro-item" onclick="copyHex('#8C5230')">
+                        <div class="micro-dot" style="background:#8C5230;"></div>
+                        <div>
+                            <strong>Madera Mesa</strong>
+                            <span>#8C5230 · Cálido</span>
+                        </div>
+                    </div>
+                    <div class="micro-item" onclick="copyHex('#A62B2B')">
+                        <div class="micro-dot" style="background:#A62B2B;"></div>
+                        <div>
+                            <strong>Rojo Interfaz</strong>
+                            <span>#A62B2B · REC</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- COLUMNA 2: TIPOGRAFÍA -->
+        <!-- COLUMNA 2: TIPOGRAFÍA + 4 PILARES -->
         <section class="col">
             <div class="panel-label">
-                <span>Sistema Tipográfico</span>
+                <span>Tipografía &amp; 4 Pilares Visuales</span>
                 <span>Google Fonts</span>
             </div>
-            <div class="type-stack">
+            <div class="mid-stack">
                 <div class="type-box">
                     <span class="t-role">Display // Archivo (700–800)</span>
-                    <div class="t-archivo">Marco<br>Montero</div>
-                    <span class="t-sub">MAYÚSCULAS · Tracking -0.025em · Interlineado 0.94</span>
+                    <div class="t-archivo">Marco Montero</div>
                 </div>
                 <div class="type-box">
                     <span class="t-role">Cuerpo // Inter (400–600)</span>
-                    <p class="t-inter">Compositor, guitarrista e ingeniero de sonido radicado en San Ramón, Costa Rica. Estructuras de rock progresivo con narrativa directa.</p>
-                    <span class="t-sub">Lectura limpia · Interlineado 1.55–1.7</span>
+                    <p class="t-inter">Compositor, guitarrista e ingeniero de sonido. Estructuras de rock progresivo con narrativa directa y oficio real.</p>
                 </div>
                 <div class="type-box">
                     <span class="t-role">Técnica / UI // Space Mono (400–700)</span>
@@ -490,43 +584,69 @@
                     <div class="badges-row">
                         <span class="badge">Video Oficial</span>
                         <span class="badge">Playthrough</span>
-                        <span class="badge">En Vivo</span>
+                        <span class="badge rec">● REC</span>
                     </div>
                 </div>
-                <div class="type-box">
-                    <div class="direction-mini">
-                        <div><strong>Solista</strong>Carbón + Papel Hueso + Ámbar Butterscotch.</div>
-                        <div><strong>Terciopelo</strong>Soporte hacia Verde Musgo + Azul Escenario.</div>
+
+                <!-- 4 Pilares -->
+                <div class="pillars-box">
+                    <div class="pillar">
+                        <span class="p-tag">MOOD2 + MOOD5</span>
+                        <h4>Escenario &amp; Oficio</h4>
+                        <p>Planos cerrados de manos, Cry Baby, amplificador y tarima real.</p>
+                    </div>
+                    <div class="pillar">
+                        <span class="p-tag">MOOD1 + MOOD3 + MOOD4</span>
+                        <h4>Atmósfera &amp; Narrativa</h4>
+                        <p>Simbolismo, concreto en montaña y calma desaturada para lanzamientos.</p>
+                    </div>
+                    <div class="pillar diurno">
+                        <span class="p-tag">MOOD6</span>
+                        <h4>Urbano / Diurno</h4>
+                        <p>Luz clara y mirada frontal para prensa, perfil y página de clases.</p>
+                    </div>
+                    <div class="pillar taller">
+                        <span class="p-tag">Estudio Real</span>
+                        <h4>El Taller</h4>
+                        <p>Mesa/Boogie, Focusrite, libreta de bocetos y rack de guitarras.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- COLUMNA 3: REGLAS + TOKENS -->
+        <!-- COLUMNA 3: REGLAS + FRONTERA + TOKENS -->
         <section class="col">
             <div class="panel-label">
-                <span>Reglas &amp; Tokens</span>
+                <span>Reglas, Frontera &amp; Tokens</span>
                 <span>Brutalismo Utilitario</span>
             </div>
             <div class="right-stack">
                 <div class="rule-box do">
                     <h3>Hacer (Sí)</h3>
                     <ul>
-                        <li>Bordes rectos (<code>0px</code>) y líneas de <code>1px</code>.</li>
-                        <li>Un solo acento fuerte: Ámbar Butterscotch.</li>
+                        <li>Bordes rectos (<code>0px</code>) y líneas continuas de <code>1px</code>.</li>
+                        <li>Acento fuerte único: Ámbar Butterscotch.</li>
                         <li>Logo grande junto al nombre sobre fondo limpio.</li>
-                        <li>Hover seco (<code>0.16s linear</code>) invirtiendo contraste.</li>
-                        <li>Foto desaturada (-15% a -30%) y sobria.</li>
+                        <li>Bocetos de la libreta en B/N como sellos o portadas.</li>
                     </ul>
                 </div>
                 <div class="rule-box dont">
                     <h3>Evitar (No)</h3>
                     <ul>
                         <li>Esquinas redondeadas, sombras o brillos neón.</li>
-                        <li>Mezclar azul eléctrico, rojos o degradados.</li>
-                        <li>Textos largos o numeraciones <code>[01]</code>, <code>[02]</code>.</li>
-                        <li>Etiquetas falsas encima de fotos principales.</li>
+                        <li>Verde Strat o Rojo Interfaz como bloques dominantes.</li>
+                        <li>Numeraciones <code>[01]</code>, <code>[02]</code> o etiquetas falsas sobre fotos.</li>
                     </ul>
+                </div>
+                <div class="split-projects">
+                    <div>
+                        <strong>Solista</strong>
+                        Carbón + Hueso + Ámbar. Tele butterscotch, blanca y clásica.
+                    </div>
+                    <div>
+                        <strong>Terciopelo</strong>
+                        Verde Musgo + Azul Escenario. Strat verde + libreta serpiente.
+                    </div>
                 </div>
                 <div class="tokens-box">
                     <span class="t-role">Variables CSS</span>
@@ -540,6 +660,9 @@
   --mm-amber: #C88E4A;
   --mm-stage-blue: #1F3044;
   --mm-moss: #4A5D53;
+  --mm-strat-green: #3E6B47;
+  --mm-mesa-wood: #8C5230;
+  --mm-rec-red: #A62B2B;
   --mm-line: rgba(232,228,220,0.22);
   --mm-line-strong: rgba(232,228,220,0.45);
 }</pre>
@@ -549,7 +672,7 @@
     </main>
 
     <footer>
-        <span>Borde estándar: rgba(232,228,220,0.22) · Fuerte: 0.45</span>
+        <span>Borde estándar: rgba(232,228,220,0.22) · Fuerte: 0.45 · Patina de alfombra solo como textura fotográfica</span>
         <span>San Ramón, Costa Rica</span>
     </footer>
 
