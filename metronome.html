@@ -11,7 +11,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -66,9 +66,7 @@
             letter-spacing: 0.08em;
         }
 
-        /* =========================================
-           NAVEGACIÓN UTILITARIA (56px)
-           ========================================= */
+        /* Navegación Utilitaria */
         nav {
             position: fixed;
             top: 0;
@@ -140,64 +138,48 @@
             font-weight: 700;
         }
 
-        .nav-status {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0 20px;
-            border-left: 1px solid var(--line);
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.12em;
-            color: var(--concrete);
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .nav-right {
+        .nav-social {
             display: flex;
             align-items: stretch;
         }
 
-        .lang-switch {
-            width: 56px;
-            background: transparent;
+        .nav-social a,
+        .nav-social .lang-switch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            color: var(--bone);
+            font-size: 0.95rem;
+            text-decoration: none;
             border: 0;
             border-left: 1px solid var(--line);
-            color: var(--amber);
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
+            background: transparent;
             cursor: pointer;
             transition: var(--snap);
         }
 
-        .lang-switch:hover {
+        .nav-social a:hover {
+            background: var(--bone);
+            color: var(--bg-deep);
+        }
+
+        .nav-social .lang-switch {
+            width: 56px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--amber);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .nav-social .lang-switch:hover {
             background: var(--amber);
             color: var(--bg-deep);
         }
 
-        .rec-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--concrete);
-            display: inline-block;
-            transition: var(--snap);
-        }
-
-        .rec-dot.playing {
-            background: var(--rec-red);
-        }
-
-        .rec-dot.flash {
-            background: var(--amber);
-        }
-
-        /* =========================================
-           LAYOUT PRINCIPAL
-           ========================================= */
+        /* Layout Principal */
         main {
             margin-top: 56px;
             flex: 1;
@@ -205,24 +187,33 @@
             flex-direction: column;
         }
 
-        /* Cabecera de herramienta */
         .tool-header {
             background: var(--bg-deep);
             border-bottom: 1px solid var(--line-strong);
             padding: 20px 28px;
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: center;
             flex-wrap: wrap;
             gap: 16px;
         }
 
-        .tool-header-left {
+        .tool-title-wrap {
             display: flex;
-            align-items: baseline;
-            gap: 16px;
-            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
         }
+
+        .rec-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--concrete);
+            display: inline-block;
+            transition: var(--snap);
+        }
+
+        .rec-dot.playing { background: var(--rec-red); }
+        .rec-dot.flash { background: var(--amber); }
 
         .tool-title {
             font-family: var(--font-display);
@@ -231,14 +222,6 @@
             text-transform: uppercase;
             line-height: 1;
             color: var(--bone);
-        }
-
-        .tool-sub {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.14em;
-            color: var(--amber);
-            text-transform: uppercase;
         }
 
         .shortcut-hint {
@@ -275,11 +258,8 @@
             margin-bottom: 16px;
         }
 
-        .panel-label .badge {
-            color: var(--amber);
-        }
+        .panel-label .badge { color: var(--amber); }
 
-        /* Panel de Tempo */
         .tempo-panel {
             padding: 28px;
             border-right: 1px solid var(--line-strong);
@@ -323,15 +303,12 @@
             color: var(--amber);
         }
 
-        /* Ocultar flechas nativas de input number */
         .bpm-input::-webkit-outer-spin-button,
         .bpm-input::-webkit-inner-spin-button {
             -webkit-appearance: none;
             margin: 0;
         }
-        .bpm-input[type=number] {
-            -moz-appearance: textfield;
-        }
+        .bpm-input[type=number] { -moz-appearance: textfield; }
 
         .bpm-unit-stack {
             display: flex;
@@ -435,7 +412,7 @@
             color: var(--concrete);
         }
 
-        /* Panel de Transporte (Play / Tap / Audio) */
+        /* Panel de Transporte */
         .transport-panel {
             background: var(--bg-panel);
             display: grid;
@@ -462,19 +439,9 @@
             transition: var(--snap);
         }
 
-        .play-btn:hover {
-            background: var(--bone);
-        }
-
-        .play-btn.is-playing {
-            background: var(--rec-red);
-            color: var(--bone);
-        }
-
-        .play-btn.is-playing:hover {
-            background: var(--bone);
-            color: var(--bg-deep);
-        }
+        .play-btn:hover { background: var(--bone); }
+        .play-btn.is-playing { background: var(--rec-red); color: var(--bone); }
+        .play-btn.is-playing:hover { background: var(--bone); color: var(--bg-deep); }
 
         .tap-row {
             display: grid;
@@ -501,14 +468,8 @@
             transition: var(--snap);
         }
 
-        .tap-btn:hover {
-            background: var(--stage-blue);
-        }
-
-        .tap-btn:active {
-            background: var(--amber);
-            color: var(--bg-deep);
-        }
+        .tap-btn:hover { background: var(--stage-blue); }
+        .tap-btn:active { background: var(--amber); color: var(--bg-deep); }
 
         .timbre-select {
             background: var(--bg-deep);
@@ -553,9 +514,7 @@
             text-align: right;
         }
 
-        /* =========================================
-           GRILLA DE CONFIGURACIÓN: COMPÁS & SUBDIVISIÓN
-           ========================================= */
+        /* Grilla de Configuración: Compás & Subdivisión */
         .config-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -575,7 +534,6 @@
         .sig-controls {
             display: flex;
             align-items: stretch;
-            gap: 0;
             border: 1px solid var(--line-strong);
             margin-bottom: 16px;
             background: var(--bg-deep);
@@ -635,7 +593,7 @@
             padding: 10px 16px;
             border-left: 1px solid var(--line);
             background: var(--stage-blue);
-            min-width: 130px;
+            min-width: 120px;
         }
 
         .sig-type-box span {
@@ -656,7 +614,7 @@
 
         .presets-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(7, 1fr);
             border-top: 1px solid var(--line);
             border-left: 1px solid var(--line);
         }
@@ -667,7 +625,7 @@
             border: 0;
             border-right: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
-            padding: 9px 6px;
+            padding: 10px 4px;
             font-family: var(--font-mono);
             font-size: 0.72rem;
             font-weight: 700;
@@ -675,17 +633,10 @@
             transition: var(--snap);
         }
 
-        .preset-btn:hover {
-            background: var(--bone);
-            color: var(--bg-deep);
-        }
+        .preset-btn:hover { background: var(--bone); color: var(--bg-deep); }
+        .preset-btn.active { background: var(--amber); color: var(--bg-deep); }
 
-        .preset-btn.active {
-            background: var(--amber);
-            color: var(--bg-deep);
-        }
-
-        /* Subdivisiones */
+        /* Subdivisiones 3x3 */
         .subdiv-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -699,44 +650,51 @@
             border: 0;
             border-right: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
-            padding: 16px 12px;
+            padding: 14px 12px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 4px;
+            gap: 6px;
             text-align: left;
             transition: var(--snap);
         }
 
-        .subdiv-btn:hover {
-            background: var(--bone);
-            color: var(--bg-deep);
-        }
+        .subdiv-btn:hover { background: var(--bone); color: var(--bg-deep); }
+        .subdiv-btn.active { background: var(--amber); color: var(--bg-deep); }
 
-        .subdiv-btn.active {
-            background: var(--amber);
-            color: var(--bg-deep);
+        .subdiv-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .subdiv-btn .ratio {
             font-family: var(--font-display);
-            font-size: 1.35rem;
+            font-size: 1.05rem;
             font-weight: 800;
             line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .subdiv-icon {
+            height: 24px;
+            width: auto;
+            display: block;
+            flex-shrink: 0;
         }
 
         .subdiv-btn .name {
             font-family: var(--font-mono);
-            font-size: 0.64rem;
+            font-size: 0.6rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             opacity: 0.85;
         }
 
-        /* =========================================
-           MATRIZ DE ACENTUACIÓN POR GOLPE
-           ========================================= */
+        /* Matriz de Acentuación por Golpe */
         .accent-section {
             padding: 28px;
             background: var(--bg-deep);
@@ -777,7 +735,6 @@
         .beat-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
-            gap: 0;
             border-top: 1px solid var(--line-strong);
             border-left: 1px solid var(--line-strong);
         }
@@ -798,9 +755,7 @@
             transition: background 0.08s linear, color 0.08s linear;
         }
 
-        .beat-cell:hover {
-            border-color: var(--bone);
-        }
+        .beat-cell:hover { border-color: var(--bone); }
 
         .beat-num {
             font-family: var(--font-mono);
@@ -815,7 +770,6 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            gap: 3px;
         }
 
         .beat-bar-fill {
@@ -831,35 +785,15 @@
             text-transform: uppercase;
         }
 
-        /* Niveles de acento */
-        .beat-cell[data-level="2"] {
-            background: var(--amber);
-            color: var(--bg-deep);
-        }
-        .beat-cell[data-level="2"] .beat-bar-fill {
-            height: 100%;
-            background: var(--bg-deep);
-        }
+        .beat-cell[data-level="2"] { background: var(--amber); color: var(--bg-deep); }
+        .beat-cell[data-level="2"] .beat-bar-fill { height: 100%; background: var(--bg-deep); }
 
-        .beat-cell[data-level="1"] {
-            background: var(--bg-panel);
-            color: var(--bone);
-        }
-        .beat-cell[data-level="1"] .beat-bar-fill {
-            height: 55%;
-            background: var(--bone);
-        }
+        .beat-cell[data-level="1"] { background: var(--bg-panel); color: var(--bone); }
+        .beat-cell[data-level="1"] .beat-bar-fill { height: 55%; background: var(--bone); }
 
-        .beat-cell[data-level="0"] {
-            background: var(--bg-deep);
-            color: var(--concrete);
-        }
-        .beat-cell[data-level="0"] .beat-bar-fill {
-            height: 8%;
-            background: var(--concrete);
-        }
+        .beat-cell[data-level="0"] { background: var(--bg-deep); color: var(--concrete); }
+        .beat-cell[data-level="0"] .beat-bar-fill { height: 8%; background: var(--concrete); }
 
-        /* Estado activo mientras suena */
         .beat-cell.is-current {
             outline: 3px solid var(--bone);
             outline-offset: -3px;
@@ -902,12 +836,8 @@
             transition: var(--snap);
         }
 
-        .btn-outline:hover {
-            background: var(--bone);
-            color: var(--bg-deep);
-        }
+        .btn-outline:hover { background: var(--bone); color: var(--bg-deep); }
 
-        /* Subdivisión visual en tiempo real */
         .subdiv-indicator {
             display: flex;
             align-items: center;
@@ -921,19 +851,10 @@
             background: var(--bg-panel);
         }
 
-        .subdiv-pip.active {
-            background: var(--amber);
-            border-color: var(--amber);
-        }
+        .subdiv-pip.active { background: var(--amber); border-color: var(--amber); }
+        .subdiv-pip.active-main { background: var(--bone); border-color: var(--bone); }
 
-        .subdiv-pip.active-main {
-            background: var(--bone);
-            border-color: var(--bone);
-        }
-
-        /* =========================================
-           FOOTER
-           ========================================= */
+        /* Footer */
         footer {
             padding: 20px 28px;
             background: var(--bg-deep);
@@ -950,68 +871,27 @@
             text-transform: uppercase;
         }
 
-        footer a {
-            color: var(--bone);
-            text-decoration: none;
-            transition: var(--snap);
-        }
+        footer a { color: var(--bone); text-decoration: none; transition: var(--snap); }
+        footer a:hover { color: var(--amber); }
 
-        footer a:hover {
-            color: var(--amber);
-        }
-
-        /* =========================================
-           RESPONSIVE
-           ========================================= */
+        /* Responsive */
         @media (max-width: 960px) {
-            .top-grid,
-            .config-grid {
-                grid-template-columns: 1fr;
-            }
-            .tempo-panel,
-            .config-panel:first-child {
+            .top-grid, .config-grid { grid-template-columns: 1fr; }
+            .tempo-panel, .config-panel:first-child {
                 border-right: 0;
                 border-bottom: 1px solid var(--line-strong);
             }
-            .nav-status {
-                display: none;
-            }
-            nav {
-                grid-template-columns: auto 1fr;
-            }
+            .nav-social a { display: none; }
         }
 
         @media (max-width: 600px) {
-            .nav-links a {
-                padding: 0 12px;
-                font-size: 0.64rem;
-            }
-            .tool-header,
-            .tempo-panel,
-            .config-panel,
-            .accent-section {
-                padding: 18px 16px;
-            }
-            .presets-grid {
-                grid-template-columns: repeat(5, 1fr);
-            }
-            .subdiv-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .sig-controls {
-                flex-wrap: wrap;
-            }
-            .sig-type-box {
-                width: 100%;
-                border-left: 0;
-                border-top: 1px solid var(--line);
-            }
-            .beat-cell {
-                min-height: 104px;
-            }
-            .shortcut-hint {
-                display: none;
-            }
+            .nav-links a { padding: 0 12px; font-size: 0.64rem; }
+            .tool-header, .tempo-panel, .config-panel, .accent-section { padding: 18px 16px; }
+            .presets-grid { grid-template-columns: repeat(4, 1fr); }
+            .sig-controls { flex-wrap: wrap; }
+            .sig-type-box { width: 100%; border-left: 0; border-top: 1px solid var(--line); }
+            .beat-cell { min-height: 104px; }
+            .shortcut-hint { display: none; }
         }
     </style>
 </head>
@@ -1023,23 +903,22 @@
             <span>MARCO MONTERO</span>
         </a>
         <div class="nav-links">
-            <a href="index.html" data-i18n="navBack">← Volver</a>
-            <a href="metronomo.html" class="active" data-i18n="navMetronome">Metrónomo</a>
             <a href="index.html#discografia" data-i18n="navMusic">Música</a>
             <a href="clases/" data-i18n="navLessons">Clases</a>
+            <a href="metronomo.html" class="active" data-i18n="navMetronome">Metrónomo</a>
         </div>
-        <div class="nav-right">
+        <div class="nav-social">
             <button type="button" id="langSwitch" class="lang-switch" aria-label="Switch language" title="Switch language">EN</button>
-            <div class="nav-status">
-                <span class="rec-dot" id="navRecDot"></span>
-                <span>TOOL // MM-METRONOME</span>
-            </div>
+            <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+            <a href="https://www.youtube.com/@MarcoMontero" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com/__marcomontero__/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         </div>
     </nav>
 
     <main>
         <div class="tool-header">
-            <div class="tool-header-left">
+            <div class="tool-title-wrap">
+                <span class="rec-dot" id="navRecDot"></span>
                 <h1 class="tool-title" data-i18n="title">Metrónomo</h1>
             </div>
             <div class="shortcut-hint" id="shortcutHint">
@@ -1052,7 +931,6 @@
             <div class="tempo-panel">
                 <div class="panel-label">
                     <span data-i18n="secTempo">Tempo</span>
-                    <span class="badge" id="msPerBeat">500 MS / PULSO</span>
                 </div>
 
                 <div class="tempo-readout-row">
@@ -1146,10 +1024,7 @@
                     <button type="button" class="preset-btn" data-sig="5/4">5/4</button>
                     <button type="button" class="preset-btn" data-sig="6/8">6/8</button>
                     <button type="button" class="preset-btn" data-sig="7/8">7/8</button>
-                    <button type="button" class="preset-btn" data-sig="9/8">9/8</button>
                     <button type="button" class="preset-btn" data-sig="12/8">12/8</button>
-                    <button type="button" class="preset-btn" data-sig="5/8">5/8</button>
-                    <button type="button" class="preset-btn" data-sig="11/8">11/8</button>
                 </div>
             </div>
 
@@ -1160,29 +1035,170 @@
                 </div>
 
                 <div class="subdiv-grid" id="subdivGrid">
-                    <button type="button" class="subdiv-btn active" data-sub="1" data-label="Negra">
-                        <span class="ratio">1x</span>
-                        <span class="name" data-i18n="sub1Name">Pulso / Negra</span>
+                    <!-- 1. Negra -->
+                    <button type="button" class="subdiv-btn active" data-sub="1">
+                        <div class="subdiv-top">
+                            <span class="ratio">1x</span>
+                            <svg class="subdiv-icon" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
+                                <ellipse cx="9" cy="21" rx="5.2" ry="3.7" transform="rotate(-22 9 21)"/>
+                                <rect x="12.6" y="3" width="2.2" height="17"/>
+                            </svg>
+                        </div>
+                        <span class="name" data-i18n="sub1Name">Negra</span>
                     </button>
-                    <button type="button" class="subdiv-btn" data-sub="2" data-label="Corcheas">
-                        <span class="ratio">2x</span>
+
+                    <!-- 2. Corcheas -->
+                    <button type="button" class="subdiv-btn" data-sub="2">
+                        <div class="subdiv-top">
+                            <span class="ratio">2x</span>
+                            <svg class="subdiv-icon" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true">
+                                <ellipse cx="8" cy="21" rx="4.6" ry="3.3" transform="rotate(-22 8 21)"/>
+                                <ellipse cx="26" cy="21" rx="4.6" ry="3.3" transform="rotate(-22 26 21)"/>
+                                <rect x="11.2" y="4" width="2" height="16"/>
+                                <rect x="29.2" y="4" width="2" height="16"/>
+                                <rect x="11.2" y="4" width="20" height="3.2"/>
+                            </svg>
+                        </div>
                         <span class="name" data-i18n="sub2Name">Corcheas</span>
                     </button>
-                    <button type="button" class="subdiv-btn" data-sub="3" data-label="Tresillo">
-                        <span class="ratio">3x</span>
+
+                    <!-- 3. Tresillo -->
+                    <button type="button" class="subdiv-btn" data-sub="3">
+                        <div class="subdiv-top">
+                            <span class="ratio">3x</span>
+                            <svg class="subdiv-icon" viewBox="0 0 46 32" fill="currentColor" aria-hidden="true">
+                                <text x="23" y="8" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700">3</text>
+                                <ellipse cx="7" cy="25" rx="4.2" ry="3" transform="rotate(-22 7 25)"/>
+                                <ellipse cx="21" cy="25" rx="4.2" ry="3" transform="rotate(-22 21 25)"/>
+                                <ellipse cx="35" cy="25" rx="4.2" ry="3" transform="rotate(-22 35 25)"/>
+                                <rect x="10" y="10" width="1.8" height="14"/>
+                                <rect x="24" y="10" width="1.8" height="14"/>
+                                <rect x="38" y="10" width="1.8" height="14"/>
+                                <rect x="10" y="10" width="29.8" height="2.8"/>
+                            </svg>
+                        </div>
                         <span class="name" data-i18n="sub3Name">Tresillo</span>
                     </button>
-                    <button type="button" class="subdiv-btn" data-sub="4" data-label="Semicorcheas">
-                        <span class="ratio">4x</span>
+
+                    <!-- 4. Semicorcheas -->
+                    <button type="button" class="subdiv-btn" data-sub="4">
+                        <div class="subdiv-top">
+                            <span class="ratio">4x</span>
+                            <svg class="subdiv-icon" viewBox="0 0 54 28" fill="currentColor" aria-hidden="true">
+                                <ellipse cx="6" cy="21" rx="3.8" ry="2.8" transform="rotate(-22 6 21)"/>
+                                <ellipse cx="18" cy="21" rx="3.8" ry="2.8" transform="rotate(-22 18 21)"/>
+                                <ellipse cx="30" cy="21" rx="3.8" ry="2.8" transform="rotate(-22 30 21)"/>
+                                <ellipse cx="42" cy="21" rx="3.8" ry="2.8" transform="rotate(-22 42 21)"/>
+                                <rect x="8.8" y="4" width="1.7" height="16"/>
+                                <rect x="20.8" y="4" width="1.7" height="16"/>
+                                <rect x="32.8" y="4" width="1.7" height="16"/>
+                                <rect x="44.8" y="4" width="1.7" height="16"/>
+                                <rect x="8.8" y="4" width="37.7" height="2.5"/>
+                                <rect x="8.8" y="8.2" width="37.7" height="2.5"/>
+                            </svg>
+                        </div>
                         <span class="name" data-i18n="sub4Name">Semicorcheas</span>
                     </button>
-                    <button type="button" class="subdiv-btn" data-sub="5" data-label="Quintillo">
-                        <span class="ratio">5x</span>
+
+                    <!-- 5. Quintillo -->
+                    <button type="button" class="subdiv-btn" data-sub="5">
+                        <div class="subdiv-top">
+                            <span class="ratio">5x</span>
+                            <svg class="subdiv-icon" viewBox="0 0 64 32" fill="currentColor" aria-hidden="true">
+                                <text x="32" y="8" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700">5</text>
+                                <ellipse cx="6" cy="25" rx="3.4" ry="2.5" transform="rotate(-22 6 25)"/>
+                                <ellipse cx="17" cy="25" rx="3.4" ry="2.5" transform="rotate(-22 17 25)"/>
+                                <ellipse cx="28" cy="25" rx="3.4" ry="2.5" transform="rotate(-22 28 25)"/>
+                                <ellipse cx="39" cy="25" rx="3.4" ry="2.5" transform="rotate(-22 39 25)"/>
+                                <ellipse cx="50" cy="25" rx="3.4" ry="2.5" transform="rotate(-22 50 25)"/>
+                                <rect x="8.4" y="10" width="1.5" height="14"/>
+                                <rect x="19.4" y="10" width="1.5" height="14"/>
+                                <rect x="30.4" y="10" width="1.5" height="14"/>
+                                <rect x="41.4" y="10" width="1.5" height="14"/>
+                                <rect x="52.4" y="10" width="1.5" height="14"/>
+                                <rect x="8.4" y="10" width="45.5" height="2.2"/>
+                                <rect x="8.4" y="13.6" width="45.5" height="2.2"/>
+                            </svg>
+                        </div>
                         <span class="name" data-i18n="sub5Name">Quintillo</span>
                     </button>
-                    <button type="button" class="subdiv-btn" data-sub="6" data-label="Sextillo">
-                        <span class="ratio">6x</span>
+
+                    <!-- 6. Sextillo -->
+                    <button type="button" class="subdiv-btn" data-sub="6">
+                        <div class="subdiv-top">
+                            <span class="ratio">6x</span>
+                            <svg class="subdiv-icon" viewBox="0 0 74 32" fill="currentColor" aria-hidden="true">
+                                <text x="37" y="8" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700">6</text>
+                                <ellipse cx="6" cy="25" rx="3.2" ry="2.4" transform="rotate(-22 6 25)"/>
+                                <ellipse cx="16.5" cy="25" rx="3.2" ry="2.4" transform="rotate(-22 16.5 25)"/>
+                                <ellipse cx="27" cy="25" rx="3.2" ry="2.4" transform="rotate(-22 27 25)"/>
+                                <ellipse cx="37.5" cy="25" rx="3.2" ry="2.4" transform="rotate(-22 37.5 25)"/>
+                                <ellipse cx="48" cy="25" rx="3.2" ry="2.4" transform="rotate(-22 48 25)"/>
+                                <ellipse cx="58.5" cy="25" rx="3.2" ry="2.4" transform="rotate(-22 58.5 25)"/>
+                                <rect x="8.2" y="10" width="1.4" height="14"/>
+                                <rect x="18.7" y="10" width="1.4" height="14"/>
+                                <rect x="29.2" y="10" width="1.4" height="14"/>
+                                <rect x="39.7" y="10" width="1.4" height="14"/>
+                                <rect x="50.2" y="10" width="1.4" height="14"/>
+                                <rect x="60.7" y="10" width="1.4" height="14"/>
+                                <rect x="8.2" y="10" width="53.9" height="2.1"/>
+                                <rect x="8.2" y="13.5" width="53.9" height="2.1"/>
+                            </svg>
+                        </div>
                         <span class="name" data-i18n="sub6Name">Sextillo</span>
+                    </button>
+
+                    <!-- 7. Swing (Triplet: note - rest - note) -->
+                    <button type="button" class="subdiv-btn" data-sub="swing">
+                        <div class="subdiv-top">
+                            <span class="ratio" data-i18n="subSwing">Swing</span>
+                            <svg class="subdiv-icon" viewBox="0 0 46 32" fill="currentColor" stroke="currentColor" aria-hidden="true">
+                                <text x="23" y="8" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" stroke="none">3</text>
+                                <ellipse cx="7" cy="25" rx="4.2" ry="3" transform="rotate(-22 7 25)" stroke="none"/>
+                                <rect x="10" y="11" width="1.8" height="13" stroke="none"/>
+                                <circle cx="21" cy="17" r="1.8" stroke="none"/>
+                                <path d="M21 17 Q24 18 25.5 15.5 L22 27" fill="none" stroke-width="1.6"/>
+                                <ellipse cx="35" cy="25" rx="4.2" ry="3" transform="rotate(-22 35 25)" stroke="none"/>
+                                <rect x="38" y="11" width="1.8" height="13" stroke="none"/>
+                                <rect x="10" y="11" width="29.8" height="2.4" stroke="none"/>
+                            </svg>
+                        </div>
+                        <span class="name" data-i18n="subSwingName">Corchea swing</span>
+                    </button>
+
+                    <!-- 8. Galopa (eighth + two sixteenths) -->
+                    <button type="button" class="subdiv-btn" data-sub="gallop">
+                        <div class="subdiv-top">
+                            <span class="ratio" data-i18n="subGallop">Galopa</span>
+                            <svg class="subdiv-icon" viewBox="0 0 48 28" fill="currentColor" aria-hidden="true">
+                                <ellipse cx="7" cy="21" rx="4.2" ry="3" transform="rotate(-22 7 21)"/>
+                                <ellipse cx="23" cy="21" rx="4" ry="2.9" transform="rotate(-22 23 21)"/>
+                                <ellipse cx="37" cy="21" rx="4" ry="2.9" transform="rotate(-22 37 21)"/>
+                                <rect x="10" y="4" width="1.8" height="16"/>
+                                <rect x="26" y="4" width="1.8" height="16"/>
+                                <rect x="40" y="4" width="1.8" height="16"/>
+                                <rect x="10" y="4" width="31.8" height="2.8"/>
+                                <rect x="26" y="8.5" width="15.8" height="2.6"/>
+                            </svg>
+                        </div>
+                        <span class="name" data-i18n="subGallopName">Corchea + 2 Semic.</span>
+                    </button>
+
+                    <!-- 9. Puntillo (dotted eighth + sixteenth) -->
+                    <button type="button" class="subdiv-btn" data-sub="dotted">
+                        <div class="subdiv-top">
+                            <span class="ratio" data-i18n="subDotted">Puntillo</span>
+                            <svg class="subdiv-icon" viewBox="0 0 44 28" fill="currentColor" aria-hidden="true">
+                                <ellipse cx="7" cy="21" rx="4.3" ry="3.1" transform="rotate(-22 7 21)"/>
+                                <circle cx="15.5" cy="21" r="1.9"/>
+                                <ellipse cx="31" cy="21" rx="4.2" ry="3" transform="rotate(-22 31 21)"/>
+                                <rect x="10.2" y="4" width="1.8" height="16"/>
+                                <rect x="34" y="4" width="1.8" height="16"/>
+                                <rect x="10.2" y="4" width="25.6" height="2.8"/>
+                                <rect x="28" y="8.5" width="7.8" height="2.6"/>
+                            </svg>
+                        </div>
+                        <span class="name" data-i18n="subDottedName">Puntillo + Semic.</span>
                     </button>
                 </div>
             </div>
@@ -1204,10 +1220,6 @@
             <div class="beat-grid" id="beatGrid"></div>
 
             <div class="accent-actions">
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button type="button" class="btn-outline" id="resetAccentBtn" data-i18n="btnResetAccent">Acentuar solo 1</button>
-                    <button type="button" class="btn-outline" id="allNormalBtn" data-i18n="btnAllNormal">Todos medios</button>
-                </div>
                 <span class="mono" style="font-size: 0.62rem; color: var(--concrete);">
                     <span data-i18n="currentBeatLbl">PULSO ACTUAL:</span> <strong id="currentBeatReadout" style="color: var(--amber);">—</strong>
                 </span>
@@ -1224,33 +1236,42 @@
         (function () {
             'use strict';
 
-            // Estado global del metrónomo
+            // Patrones exactos de subdivisión (offsets como fracción del pulso)
+            const SUBDIV_PATTERNS = {
+                '1':      [0],
+                '2':      [0, 0.5],
+                '3':      [0, 1 / 3, 2 / 3],
+                '4':      [0, 0.25, 0.5, 0.75],
+                '5':      [0, 0.2, 0.4, 0.6, 0.8],
+                '6':      [0, 1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6],
+                'swing':  [0, 2 / 3],
+                'gallop': [0, 0.5, 0.75],
+                'dotted': [0, 0.75]
+            };
+
             const state = {
                 lang: 'es',
                 bpm: 120,
                 numerator: 4,
                 denominator: 4,
-                subdivision: 1,
+                subdivisionKey: '1',
                 volume: 0.8,
-                gainBoost: 3.981, // +12 dB globales (+6 dB adicionales) en todo el espectro de volumen
+                gainBoost: 3.981, // +12 dB
                 timbre: 'daw',
                 accents: [2, 1, 1, 1], // 2 = Fuerte, 1 = Medio, 0 = Silencio
                 isPlaying: false,
-                currentBeat: 0,
-                currentSub: 0
+                currentBeat: 0
             };
 
             const i18n = {
                 es: {
                     pageTitle: 'Metrónomo — Marco Montero',
-                    navBack: '← Volver',
-                    navMetronome: 'Metrónomo',
                     navMusic: 'Música',
                     navLessons: 'Clases',
+                    navMetronome: 'Metrónomo',
                     title: 'Metrónomo',
                     shortcuts: '<span class="kbd">ESPACIO</span> Play/Stop &nbsp;·&nbsp; <span class="kbd">↑/↓</span> ±1 BPM &nbsp;·&nbsp; <span class="kbd">T</span> Tap',
                     secTempo: 'Tempo',
-                    msUnit: 'MS / PULSO',
                     play: 'Iniciar',
                     stop: 'Detener',
                     secSig: 'Compás & Métrica',
@@ -1265,31 +1286,43 @@
                     typeCompound: 'Compuesto',
                     typeOdd: 'Irregular',
                     secSubdiv: 'Subdivisión',
-                    subLabels: { 1: 'Negra', 2: 'Corcheas', 3: 'Tresillo', 4: 'Semicorcheas', 5: 'Quintillo', 6: 'Sextillo' },
-                    sub1Name: 'Pulso / Negra',
+                    subBadges: {
+                        '1': '1x • Negra',
+                        '2': '2x • Corcheas',
+                        '3': '3x • Tresillo',
+                        '4': '4x • Semicorcheas',
+                        '5': '5x • Quintillo',
+                        '6': '6x • Sextillo',
+                        'swing': 'Swing • 2:1',
+                        'gallop': 'Galopa',
+                        'dotted': 'Puntillo'
+                    },
+                    sub1Name: 'Negra',
                     sub2Name: 'Corcheas',
                     sub3Name: 'Tresillo',
                     sub4Name: 'Semicorcheas',
                     sub5Name: 'Quintillo',
                     sub6Name: 'Sextillo',
+                    subSwing: 'Swing',
+                    subSwingName: 'Corchea swing',
+                    subGallop: 'Galopa',
+                    subGallopName: 'Corchea + 2 Semic.',
+                    subDotted: 'Puntillo',
+                    subDottedName: 'Puntillo + Semic.',
                     secAccent: 'Acentuación por Golpe',
                     lvlStrong: 'Fuerte',
                     lvlNormal: 'Medio',
                     lvlMute: 'Silencio',
-                    btnResetAccent: 'Acentuar solo 1',
-                    btnAllNormal: 'Todos medios',
                     currentBeatLbl: 'PULSO ACTUAL:'
                 },
                 en: {
                     pageTitle: 'Metronome — Marco Montero',
-                    navBack: '← Back',
-                    navMetronome: 'Metronome',
                     navMusic: 'Music',
                     navLessons: 'Lessons',
+                    navMetronome: 'Metronome',
                     title: 'Metronome',
                     shortcuts: '<span class="kbd">SPACE</span> Play/Stop &nbsp;·&nbsp; <span class="kbd">↑/↓</span> ±1 BPM &nbsp;·&nbsp; <span class="kbd">T</span> Tap',
                     secTempo: 'Tempo',
-                    msUnit: 'MS / BEAT',
                     play: 'Start',
                     stop: 'Stop',
                     secSig: 'Time Signature',
@@ -1304,40 +1337,50 @@
                     typeCompound: 'Compound',
                     typeOdd: 'Odd Meter',
                     secSubdiv: 'Subdivision',
-                    subLabels: { 1: 'Quarter', 2: 'Eighths', 3: 'Triplets', 4: '16ths', 5: 'Quintuplets', 6: 'Sextuplets' },
-                    sub1Name: 'Beat / Quarter',
+                    subBadges: {
+                        '1': '1x • Quarter',
+                        '2': '2x • Eighths',
+                        '3': '3x • Triplet',
+                        '4': '4x • 16th Notes',
+                        '5': '5x • Quintuplet',
+                        '6': '6x • Sextuplet',
+                        'swing': 'Swing • 2:1',
+                        'gallop': 'Gallop',
+                        'dotted': 'Dotted'
+                    },
+                    sub1Name: 'Quarter',
                     sub2Name: 'Eighths',
-                    sub3Name: 'Triplets',
+                    sub3Name: 'Triplet',
                     sub4Name: '16th Notes',
-                    sub5Name: 'Quintuplets',
-                    sub6Name: 'Sextuplets',
+                    sub5Name: 'Quintuplet',
+                    sub6Name: 'Sextuplet',
+                    subSwing: 'Swing',
+                    subSwingName: 'Swing eighth',
+                    subGallop: 'Gallop',
+                    subGallopName: '8th + two 16ths',
+                    subDotted: 'Dotted',
+                    subDottedName: 'Dotted 8th + 16th',
                     secAccent: 'Beat Accent',
                     lvlStrong: 'Strong',
                     lvlNormal: 'Medium',
                     lvlMute: 'Mute',
-                    btnResetAccent: 'Accent 1 only',
-                    btnAllNormal: 'All medium',
                     currentBeatLbl: 'CURRENT BEAT:'
                 }
             };
 
-            // Motor Web Audio (Lookahead Scheduler)
             let audioCtx = null;
             let masterGain = null;
             let masterCompressor = null;
             let noiseBuffer = null;
-            let nextNoteTime = 0.0;
+            let nextBeatTime = 0.0;
             let timerID = null;
-            const lookahead = 25.0; // ms
-            const scheduleAheadTime = 0.1; // segundos
-
-            // Tap tempo
+            const lookahead = 25.0;
+            const scheduleAheadTime = 0.12;
             let tapTimes = [];
 
             // Referencias DOM
             const bpmInput = document.getElementById('bpmInput');
             const bpmSlider = document.getElementById('bpmSlider');
-            const msPerBeat = document.getElementById('msPerBeat');
             const tempoMarking = document.getElementById('tempoMarking');
             const playBtn = document.getElementById('playBtn');
             const playIcon = document.getElementById('playIcon');
@@ -1355,8 +1398,6 @@
             const subdivBadge = document.getElementById('subdivBadge');
             const subdivIndicator = document.getElementById('subdivIndicator');
             const beatGrid = document.getElementById('beatGrid');
-            const resetAccentBtn = document.getElementById('resetAccentBtn');
-            const allNormalBtn = document.getElementById('allNormalBtn');
             const currentBeatReadout = document.getElementById('currentBeatReadout');
             const navRecDot = document.getElementById('navRecDot');
             const langSwitch = document.getElementById('langSwitch');
@@ -1366,27 +1407,7 @@
                 return i18n[state.lang][key];
             }
 
-            function applyLanguage() {
-                document.documentElement.lang = state.lang;
-                document.title = t('pageTitle');
-                langSwitch.textContent = state.lang === 'es' ? 'EN' : 'ES';
-                shortcutHint.innerHTML = t('shortcuts');
-
-                document.querySelectorAll('[data-i18n]').forEach(el => {
-                    const key = el.getAttribute('data-i18n');
-                    if (i18n[state.lang][key] !== undefined) {
-                        el.textContent = i18n[state.lang][key];
-                    }
-                });
-
-                msPerBeat.textContent = `${Math.round(60000 / state.bpm)} ${t('msUnit')}`;
-                playText.textContent = state.isPlaying ? t('stop') : t('play');
-                compasType.textContent = getCompasType(state.numerator, state.denominator);
-                subdivBadge.textContent = `${state.subdivision}x • ${t('subLabels')[state.subdivision]}`;
-                renderBeatGrid();
-            }
-
-            // Poblar selector de numerador (1 a 16)
+            // Poblar numerador 1–16
             for (let i = 1; i <= 16; i++) {
                 const opt = document.createElement('option');
                 opt.value = i;
@@ -1395,7 +1416,6 @@
                 numSelect.appendChild(opt);
             }
 
-            // Clasificación de tempo
             function getTempoMarking(bpm) {
                 if (bpm < 60) return 'Largo';
                 if (bpm < 76) return 'Adagio';
@@ -1412,7 +1432,6 @@
                 state.bpm = clamped;
                 bpmInput.value = clamped;
                 bpmSlider.value = clamped;
-                msPerBeat.textContent = `${Math.round(60000 / clamped)} ${t('msUnit')}`;
                 tempoMarking.textContent = getTempoMarking(clamped);
             }
 
@@ -1422,15 +1441,9 @@
                 return t('typeSimple');
             }
 
-            function buildDefaultAccents(num, den) {
+            function buildDefaultAccents(num) {
                 const arr = new Array(num).fill(1);
                 arr[0] = 2;
-                // En compases compuestos típicos (6/8, 9/8, 12/8) acento secundario
-                if (den === 8 && num >= 6 && num % 3 === 0) {
-                    for (let i = 3; i < num; i += 3) {
-                        arr[i] = 1;
-                    }
-                }
                 return arr;
             }
 
@@ -1438,6 +1451,10 @@
                 if (level === 2) return t('lvlStrong');
                 if (level === 1) return t('lvlNormal');
                 return t('lvlMute');
+            }
+
+            function updateSubdivBadge() {
+                subdivBadge.textContent = t('subBadges')[state.subdivisionKey] || '';
             }
 
             function renderBeatGrid() {
@@ -1455,7 +1472,8 @@
                         <span class="beat-state-label">${getAccentLabel(level)}</span>
                     `;
                     cell.addEventListener('click', () => {
-                        const nextLevel = level === 2 ? 1 : (level === 1 ? 0 : 2);
+                        // Ciclo: Medio (1) -> Fuerte (2) -> Silencio (0) -> Medio (1)
+                        const nextLevel = level === 1 ? 2 : (level === 2 ? 0 : 1);
                         state.accents[i] = nextLevel;
                         renderBeatGrid();
                     });
@@ -1465,7 +1483,8 @@
 
             function renderSubdivIndicator() {
                 subdivIndicator.innerHTML = '';
-                for (let i = 0; i < state.subdivision; i++) {
+                const pattern = SUBDIV_PATTERNS[state.subdivisionKey] || [0];
+                for (let i = 0; i < pattern.length; i++) {
                     const pip = document.createElement('span');
                     pip.className = 'subdiv-pip';
                     subdivIndicator.appendChild(pip);
@@ -1487,14 +1506,32 @@
             function setSignature(num, den) {
                 state.numerator = Number(num);
                 state.denominator = Number(den);
-                state.accents = buildDefaultAccents(state.numerator, state.denominator);
+                state.accents = buildDefaultAccents(state.numerator);
                 state.currentBeat = 0;
-                state.currentSub = 0;
                 updateSignatureUI();
                 renderBeatGrid();
             }
 
-            // Inicialización segura del contexto de audio, bus master con compresión y buffer de ruido
+            function applyLanguage() {
+                document.documentElement.lang = state.lang;
+                document.title = t('pageTitle');
+                langSwitch.textContent = state.lang === 'es' ? 'EN' : 'ES';
+                shortcutHint.innerHTML = t('shortcuts');
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (i18n[state.lang][key] !== undefined) {
+                        el.textContent = i18n[state.lang][key];
+                    }
+                });
+
+                playText.textContent = state.isPlaying ? t('stop') : t('play');
+                compasType.textContent = getCompasType(state.numerator, state.denominator);
+                updateSubdivBadge();
+                renderBeatGrid();
+            }
+
+            // Motor Web Audio con Compresor Master y +12 dB gainBoost
             function initAudio() {
                 if (!audioCtx) {
                     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1503,20 +1540,19 @@
                     masterGain = audioCtx.createGain();
                     masterGain.gain.setValueAtTime(state.volume * state.gainBoost, audioCtx.currentTime);
 
-                    // Compresor en el bus master para controlar picos y dar consistencia/pegada a los transitorios
                     masterCompressor = audioCtx.createDynamicsCompressor();
                     masterCompressor.threshold.setValueAtTime(-12, audioCtx.currentTime);
-                    masterCompressor.knee.setValueAtTime(6, audioCtx.currentTime);
-                    masterCompressor.ratio.setValueAtTime(4, audioCtx.currentTime);
+                    masterCompressor.knee.setValueAtTime(10, audioCtx.currentTime);
+                    masterCompressor.ratio.setValueAtTime(6, audioCtx.currentTime);
                     masterCompressor.attack.setValueAtTime(0.002, audioCtx.currentTime);
-                    masterCompressor.release.setValueAtTime(0.06, audioCtx.currentTime);
+                    masterCompressor.release.setValueAtTime(0.08, audioCtx.currentTime);
 
                     masterGain.connect(masterCompressor);
                     masterCompressor.connect(audioCtx.destination);
                 }
                 if (!noiseBuffer) {
                     const sampleRate = audioCtx.sampleRate;
-                    const length = Math.ceil(sampleRate * 0.025); // 25ms
+                    const length = Math.ceil(sampleRate * 0.025);
                     noiseBuffer = audioCtx.createBuffer(1, length, sampleRate);
                     const data = noiseBuffer.getChannelData(0);
                     for (let i = 0; i < length; i++) {
@@ -1525,61 +1561,33 @@
                 }
             }
 
-            // Síntesis de sonido con Web Audio API (enrutado a masterGain -> masterCompressor -> destination)
             function playClick(time, level, isSub) {
                 if (!audioCtx || !masterGain || level === 0) return;
-
                 try {
                     const safeTime = Math.max(time, audioCtx.currentTime);
 
                     if (state.timbre === 'daw') {
-                        // Perfil dinámico y tonal según jerarquía del golpe (Acento / Pulso / Subdivisión)
                         let bodyStart, bodyEnd, bodyDur, bodyTriVol, bodySineVol;
                         let clickFreq, clickDur, clickVol;
                         let bpFreq, bpQ, noiseDur, noiseVol;
 
                         if (isSub) {
-                            bodyStart = 1850;
-                            bodyEnd = 980;
-                            bodyDur = 0.028;
-                            bodyTriVol = 0.22;
-                            bodySineVol = 0.18;
-                            clickFreq = 3200;
-                            clickDur = 0.009;
-                            clickVol = 0.12;
-                            bpFreq = 4600;
-                            bpQ = 3.8;
-                            noiseDur = 0.008;
-                            noiseVol = 0.14;
+                            bodyStart = 1850; bodyEnd = 980; bodyDur = 0.028;
+                            bodyTriVol = 0.22; bodySineVol = 0.18;
+                            clickFreq = 3200; clickDur = 0.009; clickVol = 0.12;
+                            bpFreq = 4600; bpQ = 3.8; noiseDur = 0.008; noiseVol = 0.14;
                         } else if (level === 2) {
-                            bodyStart = 2850;
-                            bodyEnd = 1380;
-                            bodyDur = 0.044;
-                            bodyTriVol = 0.56;
-                            bodySineVol = 0.50;
-                            clickFreq = 4900;
-                            clickDur = 0.012;
-                            clickVol = 0.34;
-                            bpFreq = 4400;
-                            bpQ = 3.4;
-                            noiseDur = 0.012;
-                            noiseVol = 0.40;
+                            bodyStart = 2850; bodyEnd = 1380; bodyDur = 0.044;
+                            bodyTriVol = 0.56; bodySineVol = 0.50;
+                            clickFreq = 4900; clickDur = 0.012; clickVol = 0.34;
+                            bpFreq = 4400; bpQ = 3.4; noiseDur = 0.012; noiseVol = 0.40;
                         } else {
-                            bodyStart = 1580;
-                            bodyEnd = 760;
-                            bodyDur = 0.036;
-                            bodyTriVol = 0.36;
-                            bodySineVol = 0.34;
-                            clickFreq = 2900;
-                            clickDur = 0.010;
-                            clickVol = 0.18;
-                            bpFreq = 2900;
-                            bpQ = 3.4;
-                            noiseDur = 0.010;
-                            noiseVol = 0.24;
+                            bodyStart = 1580; bodyEnd = 760; bodyDur = 0.036;
+                            bodyTriVol = 0.36; bodySineVol = 0.34;
+                            clickFreq = 2900; clickDur = 0.010; clickVol = 0.18;
+                            bpFreq = 2900; bpQ = 3.4; noiseDur = 0.010; noiseVol = 0.24;
                         }
 
-                        // 1. Capa de cuerpo resonante (Triangle + Sine con pitch envelope rápido)
                         const bodyTri = audioCtx.createOscillator();
                         const bodySine = audioCtx.createOscillator();
                         const bodyTriGain = audioCtx.createGain();
@@ -1587,10 +1595,8 @@
 
                         bodyTri.type = 'triangle';
                         bodySine.type = 'sine';
-
                         bodyTri.frequency.setValueAtTime(bodyStart, safeTime);
                         bodyTri.frequency.exponentialRampToValueAtTime(bodyEnd, safeTime + 0.012);
-
                         bodySine.frequency.setValueAtTime(bodyStart * 0.92, safeTime);
                         bodySine.frequency.exponentialRampToValueAtTime(bodyEnd * 0.92, safeTime + 0.014);
 
@@ -1612,7 +1618,6 @@
                         bodyTri.stop(safeTime + bodyDur + 0.006);
                         bodySine.stop(safeTime + bodyDur * 1.15 + 0.006);
 
-                        // 2. Capa de armónico/ataque corto (definición en la mezcla)
                         const clickOsc = audioCtx.createOscillator();
                         const clickGain = audioCtx.createGain();
                         clickOsc.type = 'sine';
@@ -1625,15 +1630,12 @@
 
                         clickOsc.connect(clickGain);
                         clickGain.connect(masterGain);
-
                         clickOsc.start(safeTime);
                         clickOsc.stop(safeTime + clickDur + 0.004);
 
-                        // 3. Capa de ruido blanco filtrado (bandpass ultra corto para el snap)
                         if (noiseBuffer) {
                             const noise = audioCtx.createBufferSource();
                             noise.buffer = noiseBuffer;
-
                             const filter = audioCtx.createBiquadFilter();
                             filter.type = 'bandpass';
                             filter.frequency.setValueAtTime(bpFreq, safeTime);
@@ -1647,26 +1649,21 @@
                             noise.connect(filter);
                             filter.connect(noiseGain);
                             noiseGain.connect(masterGain);
-
                             noise.start(safeTime);
                             noise.stop(safeTime + noiseDur + 0.004);
                         }
                     } else {
-                        // Timbre Beep clásico
                         const osc = audioCtx.createOscillator();
                         const gain = audioCtx.createGain();
                         osc.connect(gain);
                         gain.connect(masterGain);
-
                         osc.type = 'sine';
                         const freq = isSub ? 1000 : (level === 2 ? 1560 : 800);
                         const vol = isSub ? 0.35 : (level === 2 ? 0.88 : 0.60);
-
                         osc.frequency.setValueAtTime(freq, safeTime);
                         gain.gain.setValueAtTime(0.0001, safeTime);
                         gain.gain.linearRampToValueAtTime(vol, safeTime + 0.001);
                         gain.gain.exponentialRampToValueAtTime(0.0001, safeTime + 0.04);
-
                         osc.start(safeTime);
                         osc.stop(safeTime + 0.045);
                     }
@@ -1675,62 +1672,48 @@
                 }
             }
 
-            function scheduleVisual(beatIdx, subIdx, delayMs) {
+            function scheduleVisualEvent(beatIdx, subIdx, delayMs) {
                 setTimeout(() => {
                     if (!state.isPlaying) return;
 
-                    // Actualizar celda activa
                     if (subIdx === 0) {
                         const cells = beatGrid.querySelectorAll('.beat-cell');
                         cells.forEach(c => c.classList.remove('is-current'));
                         if (cells[beatIdx]) cells[beatIdx].classList.add('is-current');
                         currentBeatReadout.textContent = `${String(beatIdx + 1).padStart(2, '0')} / ${String(state.numerator).padStart(2, '0')}`;
-
                         navRecDot.classList.add('flash');
                         setTimeout(() => navRecDot.classList.remove('flash'), 70);
                     }
 
-                    // Actualizar indicador de subdivisión
                     const pips = subdivIndicator.querySelectorAll('.subdiv-pip');
-                    pips.forEach(p => {
-                        p.classList.remove('active', 'active-main');
-                    });
+                    pips.forEach(p => p.classList.remove('active', 'active-main'));
                     if (pips[subIdx]) {
                         pips[subIdx].classList.add(subIdx === 0 ? 'active-main' : 'active');
                     }
                 }, Math.max(0, delayMs));
             }
 
-            function nextNote() {
-                const secondsPerBeat = 60.0 / state.bpm;
-                nextNoteTime += secondsPerBeat / state.subdivision;
+            function scheduleBeat(beatIdx, beatStartTime, beatDurationSec) {
+                const accentLevel = state.accents[beatIdx] !== undefined ? state.accents[beatIdx] : 1;
+                const pattern = SUBDIV_PATTERNS[state.subdivisionKey] || [0];
 
-                state.currentSub++;
-                if (state.currentSub >= state.subdivision) {
-                    state.currentSub = 0;
-                    state.currentBeat++;
-                    if (state.currentBeat >= state.numerator) {
-                        state.currentBeat = 0;
+                pattern.forEach((offset, subIdx) => {
+                    const eventTime = beatStartTime + offset * beatDurationSec;
+                    const delayMs = (eventTime - audioCtx.currentTime) * 1000;
+                    if (accentLevel > 0) {
+                        playClick(eventTime, accentLevel, subIdx > 0);
                     }
-                }
+                    scheduleVisualEvent(beatIdx, subIdx, delayMs);
+                });
             }
 
             function scheduler() {
                 try {
-                    while (audioCtx && nextNoteTime < audioCtx.currentTime + scheduleAheadTime) {
-                        const beatIdx = state.currentBeat;
-                        const subIdx = state.currentSub;
-                        const accentLevel = state.accents[beatIdx] !== undefined ? state.accents[beatIdx] : 1;
-                        const isSub = subIdx > 0;
-
-                        if (accentLevel > 0) {
-                            playClick(nextNoteTime, accentLevel, isSub);
-                        }
-
-                        const delayMs = (nextNoteTime - audioCtx.currentTime) * 1000;
-                        scheduleVisual(beatIdx, subIdx, delayMs);
-
-                        nextNote();
+                    while (audioCtx && nextBeatTime < audioCtx.currentTime + scheduleAheadTime) {
+                        const secondsPerBeat = (60.0 / state.bpm) * (4 / state.denominator);
+                        scheduleBeat(state.currentBeat, nextBeatTime, secondsPerBeat);
+                        nextBeatTime += secondsPerBeat;
+                        state.currentBeat = (state.currentBeat + 1) % state.numerator;
                     }
                 } catch (err) {
                     console.error('Error en el scheduler:', err);
@@ -1752,11 +1735,9 @@
                 }
 
                 state.isPlaying = !state.isPlaying;
-
                 if (state.isPlaying) {
                     state.currentBeat = 0;
-                    state.currentSub = 0;
-                    nextNoteTime = audioCtx.currentTime + 0.05;
+                    nextBeatTime = audioCtx.currentTime + 0.05;
                     playBtn.classList.add('is-playing');
                     playIcon.className = 'fas fa-stop';
                     playText.textContent = t('stop');
@@ -1781,14 +1762,12 @@
                 }
                 tapTimes.push(now);
                 if (tapTimes.length > 6) tapTimes.shift();
-
                 if (tapTimes.length >= 2) {
                     let total = 0;
                     for (let i = 1; i < tapTimes.length; i++) {
                         total += tapTimes[i] - tapTimes[i - 1];
                     }
-                    const avgMs = total / (tapTimes.length - 1);
-                    setBpm(60000 / avgMs);
+                    setBpm(60000 / (total / (tapTimes.length - 1)));
                 }
             }
 
@@ -1801,10 +1780,7 @@
 
             playBtn.addEventListener('click', togglePlay);
             tapBtn.addEventListener('click', handleTap);
-
-            timbreSelect.addEventListener('change', (e) => {
-                state.timbre = e.target.value;
-            });
+            timbreSelect.addEventListener('change', (e) => { state.timbre = e.target.value; });
 
             volSlider.addEventListener('input', (e) => {
                 const v = Number(e.target.value);
@@ -1828,11 +1804,10 @@
             subdivGrid.addEventListener('click', (e) => {
                 const btn = e.target.closest('.subdiv-btn');
                 if (!btn) return;
-                state.subdivision = Number(btn.dataset.sub);
-                state.currentSub = 0;
+                state.subdivisionKey = btn.dataset.sub;
                 subdivGrid.querySelectorAll('.subdiv-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                subdivBadge.textContent = `${state.subdivision}x • ${t('subLabels')[state.subdivision]}`;
+                updateSubdivBadge();
                 renderSubdivIndicator();
             });
 
@@ -1841,17 +1816,6 @@
                 applyLanguage();
             });
 
-            resetAccentBtn.addEventListener('click', () => {
-                state.accents = buildDefaultAccents(state.numerator, state.denominator);
-                renderBeatGrid();
-            });
-
-            allNormalBtn.addEventListener('click', () => {
-                state.accents = new Array(state.numerator).fill(1);
-                renderBeatGrid();
-            });
-
-            // Atajos de teclado
             document.addEventListener('keydown', (e) => {
                 if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
                 if (e.code === 'Space') {
@@ -1871,6 +1835,7 @@
             // Inicialización
             setBpm(state.bpm);
             updateSignatureUI();
+            updateSubdivBadge();
             renderBeatGrid();
             renderSubdivIndicator();
         })();
