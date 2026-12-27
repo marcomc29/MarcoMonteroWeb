@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Afinador Cromático — Marco Montero</title>
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #111417;
+            --bg-deep: #0b0d0f;
+            --bg-panel: #15191d;
+
+            --amber: #C88E4A;
+            --bone: #E8E4DC;
+            --muted: #a3a8ad;
+            --concrete: #6B7278;
+            --rec-red: #A62B2B;
+            --stage-blue: #1F3044;
+            --tune-green: #2ECC71;
+
+            --line: rgba(232, 228, 220, 0.22);
+            --line-strong: rgba(232, 228, 220, 0.45);
+
+            --font-display: 'Archivo', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+
+            --snap: all 0.14s linear;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            font-size: 16px;
+            background: var(--bg);
+            color: var(--bone);
+            font-family: var(--font-body);
+            line-height: 1.35;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            height: 100dvh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= TOP NAV ================= */
+        nav {
+            flex-shrink: 0;
+            min-height: 52px;
+            background: var(--bg-deep);
+            border-bottom: 1px solid var(--line-strong);
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            padding-top: env(safe-area-inset-top);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: stretch;
+            min-width: 0;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            text-decoration: none;
+            color: var(--bone);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border-right: 1px solid var(--line);
+            transition: var(--snap);
+            white-space: nowrap;
+        }
+
+        .nav-brand:hover {
+            background: var(--bone);
+            color: var(--bg-deep);
+        }
+
+        .nav-tool-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 18px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--bone);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--concrete);
+            display: inline-block;
+            flex-shrink: 0;
+            transition: var(--snap);
+        }
+
+        .status-dot.active { background: var(--rec-red); }
+        .status-dot.in-tune { background: var(--tune-green); }
+
+        .nav-right {
+            display: flex;
+            align-items: stretch;
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            border-left: 1px solid var(--line);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            transition: var(--snap);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--amber);
+            color: var(--bg-deep);
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            background: transparent;
+            color: var(--amber);
+            border: 0;
+            border-left: 1px solid var(--line);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--snap);
+        }
+
+        .lang-switch:hover {
+            background: var(--amber);
+            color: var(--bg-deep);
+        }
+
+        /* ================= MAIN LAYOUT (DESKTOP 100dvh) ================= */
+        main {
+            flex: 1;
+            min-height: 0;
+            min-width: 0;
+            width: 100%;
+            display: grid;
+            grid-template-rows: 1fr auto auto auto;
+            background: var(--bg);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* ================= 1. MAIN PEDAL DISPLAY PANEL ================= */
+        .pedal-display {
+            min-height: 0;
+            background: var(--bg-deep);
+            border-bottom: 1px solid var(--line-strong);
+            padding: clamp(16px, 2.5vh, 30px) clamp(18px, 3vw, 40px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: clamp(12px, 2vh, 22px);
+            position: relative;
+        }
+
+        .display-top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mode-label {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--concrete);
+        }
+
+        .in-tune-badge {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border: 1px solid var(--line);
+            color: var(--concrete);
+            background: var(--bg-panel);
+            transition: var(--snap);
+        }
+
+        .in-tune-badge.locked {
+            background: var(--tune-green);
+            border-color: var(--tune-green);
+            color: var(--bg-deep);
+        }
+
+        .meter-mode-toggle {
+            display: flex;
+            border: 1px solid var(--line-strong);
+        }
+
+        .mode-btn {
+            background: var(--bg-panel);
+            color: var(--muted);
+            border: 0;
+            min-height: 36px;
+            padding: 0 14px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--snap);
+        }
+
+        .mode-btn + .mode-btn {
+            border-left: 1px solid var(--line-strong);
+        }
+
+        .mode-btn.active {
+            background: var(--amber);
+            color: var(--bg-deep);
+        }
+
+        /* 21-Segment Boss TU-3 LED Meter */
+        .led-meter-wrap {
+            width: 100%;
+            max-width: 920px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .led-scale {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--concrete);
+            letter-spacing: 0.08em;
+        }
+
+        .led-scale .scale-center {
+            color: var(--tune-green);
+        }
+
+        .led-meter {
+            display: grid;
+            grid-template-columns: repeat(21, minmax(0, 1fr));
+            gap: 6px;
+            width: 100%;
+            padding: 12px 10px;
+            background: var(--bg-panel);
+            border: 1px solid var(--line-strong);
+        }
+
+        .led-seg {
+            height: clamp(28px, 4.5vh, 46px);
+            background: rgba(232, 228, 220, 0.08);
+            border: 1px solid rgba(232, 228, 220, 0.12);
+            transition: background 0.05s linear, border-color 0.05s linear;
+        }
+
+        .led-seg.center-seg {
+            border-color: rgba(46, 204, 113, 0.35);
+        }
+
+        .led-seg.lit-green {
+            background: var(--tune-green);
+            border-color: var(--tune-green);
+        }
+
+        .led-seg.lit-amber {
+            background: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .led-seg.lit-red {
+            background: var(--rec-red);
+            border-color: var(--rec-red);
+        }
+
+        /* Center Note Readout */
+        .note-stage {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            width: 100%;
+            max-width: 680px;
+            gap: 20px;
+        }
+
+        .tune-arrow {
+            font-family: var(--font-mono);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            color: rgba(232, 228, 220, 0.12);
+            transition: color 0.08s linear;
+            user-select: none;
+        }
+
+        .tune-arrow.left { text-align: right; }
+        .tune-arrow.right { text-align: left; }
+
+        .tune-arrow.active-amber { color: var(--amber); }
+        .tune-arrow.active-red { color: var(--rec-red); }
+        .tune-arrow.active-green { color: var(--tune-green); }
+
+        .note-box {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            min-width: 180px;
+            line-height: 0.9;
+        }
+
+        .note-letter {
+            font-family: var(--font-display);
+            font-size: clamp(5.5rem, 13vh, 9.5rem);
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            color: var(--bone);
+            transition: color 0.08s linear;
+        }
+
+        .note-letter.is-in-tune {
+            color: var(--tune-green);
+        }
+
+        .note-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-left: 6px;
+        }
+
+        .note-acc {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 4.5vh, 3.4rem);
+            font-weight: 800;
+            color: var(--amber);
+            line-height: 1;
+            min-height: 1em;
+        }
+
+        .note-oct {
+            font-family: var(--font-mono);
+            font-size: clamp(1.6rem, 3.2vh, 2.4rem);
+            font-weight: 700;
+            color: var(--muted);
+            line-height: 1;
+        }
+
+        /* Frequency & Cents Readouts */
+        .readout-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(20px, 4vw, 48px);
+            font-family: var(--font-mono);
+        }
+
+        .readout-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .readout-val {
+            font-size: clamp(1.1rem, 2.2vh, 1.45rem);
+            font-weight: 700;
+            color: var(--bone);
+            letter-spacing: 0.04em;
+        }
+
+        .readout-lbl {
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: var(--concrete);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .status-msg {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            min-height: 1.2em;
+            text-align: center;
+        }
+
+        .status-msg.is-error {
+            color: var(--rec-red);
+        }
+
+        /* ================= 2. CONTROL STRIP ================= */
+        .control-strip {
+            display: grid;
+            grid-template-columns: auto auto minmax(0, 1fr);
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--line-strong);
+            align-items: stretch;
+        }
+
+        .ctrl-block {
+            padding: 12px 20px;
+            border-right: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .ctrl-block:last-child {
+            border-right: 0;
+        }
+
+        .ctrl-lbl {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--concrete);
+            white-space: nowrap;
+        }
+
+        .ref-stepper {
+            display: flex;
+            border: 1px solid var(--line-strong);
+            background: var(--bg-deep);
+        }
+
+        .step-btn {
+            background: var(--bg-panel);
+            color: var(--bone);
+            border: 0;
+            min-width: 38px;
+            min-height: 40px;
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--snap);
+        }
+
+        .step-btn:hover { background: var(--bone); color: var(--bg-deep); }
+        .step-btn:active { background: var(--amber); color: var(--bg-deep); }
+
+        .ref-val-btn {
+            background: var(--bg-deep);
+            color: var(--amber);
+            border: 0;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            min-width: 82px;
+            min-height: 40px;
+            padding: 0 10px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--snap);
+        }
+
+        .ref-val-btn:hover { background: rgba(232, 228, 220, 0.08); }
+
+        .drop-toggle {
+            display: flex;
+            border: 1px solid var(--line-strong);
+        }
+
+        .drop-btn {
+            background: var(--bg-deep);
+            color: var(--muted);
+            border: 0;
+            min-width: 52px;
+            min-height: 40px;
+            padding: 0 10px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: var(--snap);
+        }
+
+        .drop-btn + .drop-btn {
+            border-left: 1px solid var(--line);
+        }
+
+        .drop-btn:hover { color: var(--bone); }
+        .drop-btn.active {
+            background: var(--amber);
+            color: var(--bg-deep);
+        }
+
+        .level-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .level-track {
+            flex: 1;
+            height: 12px;
+            background: var(--bg-deep);
+            border: 1px solid var(--line-strong);
+            position: relative;
+            overflow: hidden;
+            min-width: 60px;
+        }
+
+        .level-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--amber);
+            transition: width 0.06s linear;
+        }
+
+        /* ================= 3. REFERENCE TONE GENERATOR ================= */
+        .tone-strip {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: stretch;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        .tone-label {
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-right: 1px solid var(--line);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--concrete);
+            white-space: nowrap;
+        }
+
+        .tone-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+
+        .tone-btn {
+            background: var(--bg-panel);
+            color: var(--bone);
+            border: 0;
+            border-right: 1px solid var(--line);
+            min-height: 52px;
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: var(--snap);
+        }
+
+        .tone-btn:last-child {
+            border-right: 0;
+        }
+
+        .tone-btn:hover {
+            background: var(--bone);
+            color: var(--bg-deep);
+        }
+
+        .tone-btn.active {
+            background: var(--amber);
+            color: var(--bg-deep);
+        }
+
+        .tone-name {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .tone-hz {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            opacity: 0.82;
+        }
+
+        /* ================= 4. BOTTOM FOOTSWITCH ================= */
+        .footswitch-bar {
+            padding: 12px 20px;
+            background: var(--bg-deep);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .footswitch-btn {
+            flex: 1;
+            min-height: 62px;
+            background: var(--amber);
+            color: var(--bg-deep);
+            border: 2px solid var(--amber);
+            font-family: var(--font-display);
+            font-size: clamp(1rem, 1.8vw, 1.25rem);
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--snap);
+        }
+
+        .footswitch-btn:hover {
+            background: var(--bone);
+            border-color: var(--bone);
+        }
+
+        .footswitch-btn.is-active {
+            background: var(--rec-red);
+            border-color: var(--rec-red);
+            color: var(--bone);
+        }
+
+        .footswitch-btn.is-active:hover {
+            background: var(--bone);
+            border-color: var(--bone);
+            color: var(--bg-deep);
+        }
+
+        .kb-hint {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--concrete);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* ================= iPHONE / MOBILE (<= 960px) ================= */
+        @media (max-width: 960px) {
+            body {
+                height: auto;
+                min-height: 100dvh;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+            nav {
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                min-height: 50px;
+            }
+
+            .nav-brand {
+                padding: 0 10px;
+                font-size: 0.68rem;
+            }
+
+            .nav-tool-label {
+                padding: 0 8px;
+                font-size: 0.68rem;
+                letter-spacing: 0.06em;
+            }
+
+            .nav-link {
+                padding: 0 8px;
+                font-size: 0.64rem;
+            }
+
+            .lang-switch {
+                width: 44px;
+                font-size: 0.68rem;
+            }
+
+            main {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .pedal-display {
+                padding: 16px 14px;
+                gap: 14px;
+            }
+
+            .mode-label {
+                display: none;
+            }
+
+            .led-meter {
+                gap: 3px;
+                padding: 8px 6px;
+            }
+
+            .led-seg {
+                height: 28px;
+            }
+
+            .note-stage {
+                gap: 8px;
+            }
+
+            .note-letter {
+                font-size: 4.8rem;
+            }
+
+            .note-acc {
+                font-size: 2rem;
+            }
+
+            .note-oct {
+                font-size: 1.5rem;
+            }
+
+            .control-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .ctrl-block {
+                padding: 12px 14px;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+                justify-content: space-between;
+            }
+
+            .ctrl-block:last-child {
+                border-bottom: 0;
+            }
+
+            .step-btn, .ref-val-btn, .drop-btn, .mode-btn {
+                min-height: 44px;
+            }
+
+            .tone-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .tone-label {
+                padding: 8px 14px;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .tone-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .tone-btn {
+                min-height: 50px;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .footswitch-bar {
+                padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+            }
+
+            .kb-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <a href="index.html" class="nav-brand" data-i18n="back">← Volver</a>
+            <div class="nav-tool-label">
+                <span class="status-dot" id="statusDot"></span>
+                <span data-i18n="title">Afinador</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="metronome.html" class="nav-link" data-i18n="navClick">Click</a>
+            <a href="808.html" class="nav-link">808</a>
+            <a href="backing.html" class="nav-link" data-i18n="navBacking">Backing</a>
+            <button type="button" id="langSwitch" class="lang-switch" aria-label="Switch language">EN</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 1. BOSS TU-3 INSPIRED PEDAL DISPLAY -->
+        <section class="pedal-display">
+            <div class="display-top-bar">
+                <span class="mode-label">CHROMATIC TUNER // TU-3 STYLE</span>
+                <span class="in-tune-badge" id="inTuneBadge" data-i18n="standby">En espera</span>
+                <div class="meter-mode-toggle" id="meterModeToggle">
+                    <button type="button" class="mode-btn active" data-mode="cent">CENT</button>
+                    <button type="button" class="mode-btn" data-mode="stream">STREAM</button>
+                </div>
+            </div>
+
+            <div class="led-meter-wrap">
+                <div class="led-scale">
+                    <span>-50 ct</span>
+                    <span>-25</span>
+                    <span class="scale-center">0</span>
+                    <span>+25</span>
+                    <span>+50 ct</span>
+                </div>
+                <div class="led-meter" id="ledMeter"></div>
+            </div>
+
+            <div class="note-stage">
+                <div class="tune-arrow left" id="arrowLeft">◀</div>
+                <div class="note-box">
+                    <span class="note-letter" id="noteLetter">—</span>
+                    <div class="note-meta">
+                        <span class="note-acc" id="noteAcc"></span>
+                        <span class="note-oct" id="noteOct"></span>
+                    </div>
+                </div>
+                <div class="tune-arrow right" id="arrowRight">▶</div>
+            </div>
+
+            <div class="readout-row">
+                <div class="readout-item">
+                    <span class="readout-val" id="freqReadout">— Hz</span>
+                    <span class="readout-lbl" data-i18n="lblFreq">Frecuencia</span>
+                </div>
+                <div class="readout-item">
+                    <span class="readout-val" id="centsReadout">0 ct</span>
+                    <span class="readout-lbl" data-i18n="lblCents">Desviación</span>
+                </div>
+            </div>
+
+            <div class="status-msg" id="statusMsg" data-i18n="msgReady">Presiona activar para usar el micrófono</div>
+        </section>
+
+        <!-- 2. CONTROL STRIP -->
+        <section class="control-strip">
+            <div class="ctrl-block">
+                <span class="ctrl-lbl">A4</span>
+                <div class="ref-stepper">
+                    <button type="button" class="step-btn" id="refDown" aria-label="Decrease A4">−</button>
+                    <button type="button" class="ref-val-btn" id="refReset" title="Reset to 440 Hz">440 Hz</button>
+                    <button type="button" class="step-btn" id="refUp" aria-label="Increase A4">+</button>
+                </div>
+            </div>
+
+            <div class="ctrl-block">
+                <span class="ctrl-lbl" data-i18n="lblDrop">Drop</span>
+                <div class="drop-toggle" id="dropToggle">
+                    <button type="button" class="drop-btn active" data-drop="0">STD</button>
+                    <button type="button" class="drop-btn" data-drop="-1">Eb</button>
+                    <button type="button" class="drop-btn" data-drop="-2">D</button>
+                    <button type="button" class="drop-btn" data-drop="-3">Db</button>
+                </div>
+            </div>
+
+            <div class="ctrl-block">
+                <div class="level-wrap">
+                    <span class="ctrl-lbl" data-i18n="lblInput">Entrada</span>
+                    <div class="level-track">
+                        <div class="level-fill" id="levelFill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. REFERENCE TONE GENERATOR -->
+        <section class="tone-strip">
+            <div class="tone-label" data-i18n="lblRefTone">Tono guía</div>
+            <div class="tone-grid" id="toneGrid"></div>
+        </section>
+
+        <!-- 4. BOTTOM FOOTSWITCH -->
+        <section class="footswitch-bar">
+            <button type="button" id="footswitchBtn" class="footswitch-btn" data-i18n="btnStart">Activar Afinador</button>
+            <span class="kb-hint" data-i18n="kbHint">Espacio: Activar / Silenciar</span>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+            const GUITAR_STRINGS = [
+                { label: 'E2', midi: 40 },
+                { label: 'A2', midi: 45 },
+                { label: 'D3', midi: 50 },
+                { label: 'G3', midi: 55 },
+                { label: 'B3', midi: 59 },
+                { label: 'E4', midi: 64 }
+            ];
+            const LED_COUNT = 21;
+            const CENTER_IDX = 10;
+
+            const state = {
+                lang: 'es',
+                a4: 440,
+                dropOffset: 0, // 0, -1, -2, -3 semitones
+                meterMode: 'cent', // 'cent' | 'stream'
+                isActive: false,
+                activeToneMidi: null,
+                smoothedFreq: null,
+                smoothedCents: 0,
+                streamPhase: 0,
+                lastFrameTime: 0
+            };
+
+            const i18n = {
+                es: {
+                    pageTitle: 'Afinador Cromático — Marco Montero',
+                    back: '← Volver',
+                    title: 'Afinador',
+                    navClick: 'Click',
+                    navBacking: 'Backing',
+                    standby: 'En espera',
+                    listening: 'Escuchando',
+                    inTune: 'Afinado',
+                    lblFreq: 'Frecuencia',
+                    lblCents: 'Desviación',
+                    lblDrop: 'Drop',
+                    lblInput: 'Entrada',
+                    lblRefTone: 'Tono guía',
+                    btnStart: 'Activar Afinador',
+                    btnStop: 'Mic Activo — Silenciar',
+                    kbHint: 'Espacio: Activar / Silenciar',
+                    msgReady: 'Presiona activar para usar el micrófono',
+                    msgActive: 'Toca una nota frente al micrófono',
+                    msgNoMic: 'No se pudo acceder al micrófono. Verifica los permisos del navegador.'
+                },
+                en: {
+                    pageTitle: 'Chromatic Tuner — Marco Montero',
+                    back: '← Back',
+                    title: 'Tuner',
+                    navClick: 'Click',
+                    navBacking: 'Backing',
+                    standby: 'Standby',
+                    listening: 'Listening',
+                    inTune: 'In Tune',
+                    lblFreq: 'Frequency',
+                    lblCents: 'Cents',
+                    lblDrop: 'Drop',
+                    lblInput: 'Input',
+                    lblRefTone: 'Ref Tone',
+                    btnStart: 'Activate Tuner',
+                    btnStop: 'Mic Active — Stop',
+                    kbHint: 'Space: Activate / Stop',
+                    msgReady: 'Press activate to enable microphone',
+                    msgActive: 'Play a single note into the microphone',
+                    msgNoMic: 'Could not access microphone. Please check browser permissions.'
+                }
+            };
+
+            function t(key) {
+                return i18n[state.lang][key];
+            }
+
+            // DOM
+            const statusDot = document.getElementById('statusDot');
+            const inTuneBadge = document.getElementById('inTuneBadge');
+            const meterModeToggle = document.getElementById('meterModeToggle');
+            const ledMeter = document.getElementById('ledMeter');
+            const arrowLeft = document.getElementById('arrowLeft');
+            const arrowRight = document.getElementById('arrowRight');
+            const noteLetter = document.getElementById('noteLetter');
+            const noteAcc = document.getElementById('noteAcc');
+            const noteOct = document.getElementById('noteOct');
+            const freqReadout = document.getElementById('freqReadout');
+            const centsReadout = document.getElementById('centsReadout');
+            const statusMsg = document.getElementById('statusMsg');
+            const refDown = document.getElementById('refDown');
+            const refUp = document.getElementById('refUp');
+            const refReset = document.getElementById('refReset');
+            const dropToggle = document.getElementById('dropToggle');
+            const levelFill = document.getElementById('levelFill');
+            const toneGrid = document.getElementById('toneGrid');
+            const footswitchBtn = document.getElementById('footswitchBtn');
+            const langSwitch = document.getElementById('langSwitch');
+
+            // Audio
+            let audioCtx = null;
+            let analyser = null;
+            let micStream = null;
+            let micSource = null;
+            let timeData = null;
+            let rafId = null;
+
+            // Reference tone nodes
+            let toneOsc1 = null;
+            let toneOsc2 = null;
+            let toneGain = null;
+
+            /* ================= BUILD 21-SEGMENT LED METER ================= */
+            const ledSegments = [];
+            for (let i = 0; i < LED_COUNT; i++) {
+                const seg = document.createElement('div');
+                seg.className = 'led-seg' + (i === CENTER_IDX ? ' center-seg' : '');
+                ledMeter.appendChild(seg);
+                ledSegments.push(seg);
+            }
+
+            function clearLeds() {
+                ledSegments.forEach(s => s.classList.remove('lit-green', 'lit-amber', 'lit-red'));
+                arrowLeft.className = 'tune-arrow left';
+                arrowRight.className = 'tune-arrow right';
+            }
+
+            function renderLeds(cents, dtSec) {
+                clearLeds();
+                const absCents = Math.abs(cents);
+                const isLocked = absCents <= 3;
+
+                if (state.meterMode === 'cent') {
+                    if (isLocked) {
+                        ledSegments[CENTER_IDX].classList.add('lit-green');
+                        arrowLeft.classList.add('active-green');
+                        arrowRight.classList.add('active-green');
+                    } else {
+                        const clamped = Math.max(-50, Math.min(50, cents));
+                        const targetIdx = Math.round(CENTER_IDX + (clamped / 50) * CENTER_IDX);
+                        const step = targetIdx < CENTER_IDX ? -1 : 1;
+
+                        for (let i = CENTER_IDX + step; step > 0 ? i <= targetIdx : i >= targetIdx; i += step) {
+                            const dist = Math.abs(i - CENTER_IDX);
+                            ledSegments[i].classList.add(dist >= 7 ? 'lit-red' : 'lit-amber');
+                        }
+
+                        if (clamped < 0) {
+                            arrowLeft.classList.add(absCents >= 25 ? 'active-red' : 'active-amber');
+                        } else {
+                            arrowRight.classList.add(absCents >= 25 ? 'active-red' : 'active-amber');
+                        }
+                    }
+                } else {
+                    // STREAM / strobe scrolling mode proportional to cents offset
+                    if (isLocked) {
+                        ledSegments[CENTER_IDX].classList.add('lit-green');
+                        arrowLeft.classList.add('active-green');
+                        arrowRight.classList.add('active-green');
+                    } else {
+                        const speed = (cents / 50) * 18; // LEDs per second
+                        state.streamPhase = (state.streamPhase + speed * dtSec + LED_COUNT * 10) % LED_COUNT;
+                        for (let i = 0; i < LED_COUNT; i++) {
+                            const pos = (i - Math.floor(state.streamPhase) + LED_COUNT) % LED_COUNT;
+                            if (pos % 4 === 0) {
+                                ledSegments[i].classList.add(absCents >= 25 ? 'lit-red' : 'lit-amber');
+                            }
+                        }
+                        if (cents < 0) {
+                            arrowLeft.classList.add(absCents >= 25 ? 'active-red' : 'active-amber');
+                        } else {
+                            arrowRight.classList.add(absCents >= 25 ? 'active-red' : 'active-amber');
+                        }
+                    }
+                }
+            }
+
+            /* ================= PITCH DETECTION (AUTOCORRELATION) ================= */
+            function autoCorrelate(buffer, sampleRate) {
+                const size = buffer.length;
+                let rms = 0;
+                for (let i = 0; i < size; i++) {
+                    const val = buffer[i];
+                    rms += val * val;
+                }
+                rms = Math.sqrt(rms / size);
+                const levelPct = Math.min(100, rms * 320);
+                levelFill.style.width = `${levelPct}%`;
+
+                // Noise gate
+                if (rms < 0.012) return -1;
+
+                // Trim silence at edges
+                let r1 = 0;
+                let r2 = size - 1;
+                const thres = 0.2;
+                for (let i = 0; i < size / 2; i++) {
+                    if (Math.abs(buffer[i]) < thres) { r1 = i; break; }
+                }
+                for (let i = 1; i < size / 2; i++) {
+                    if (Math.abs(buffer[size - i]) < thres) { r2 = size - i; break; }
+                }
+
+                const trimmed = buffer.slice(r1, r2);
+                const len = trimmed.length;
+                if (len < 32) return -1;
+
+                const c = new Float32Array(len);
+                for (let i = 0; i < len; i++) {
+                    let sum = 0;
+                    for (let j = 0; j < len - i; j++) {
+                        sum += trimmed[j] * trimmed[j + i];
+                    }
+                    c[i] = sum;
+                }
+
+                let d = 0;
+                while (d + 1 < len && c[d] > c[d + 1]) d++;
+
+                let maxVal = -1;
+                let maxPos = -1;
+                for (let i = d; i < len; i++) {
+                    if (c[i] > maxVal) {
+                        maxVal = c[i];
+                        maxPos = i;
+                    }
+                }
+
+                if (maxPos <= 0 || maxPos >= len - 1) return -1;
+
+                // Parabolic interpolation for sub-sample precision
+                const x1 = c[maxPos - 1];
+                const x2 = c[maxPos];
+                const x3 = c[maxPos + 1];
+                const a = (x1 + x3 - 2 * x2) / 2;
+                const b = (x3 - x1) / 2;
+                let t0 = maxPos;
+                if (a !== 0) t0 = maxPos - b / (2 * a);
+
+                const freq = sampleRate / t0;
+                if (freq < 35 || freq > 1800) return -1;
+                return freq;
+            }
+
+            function freqToNoteInfo(freq) {
+                const midiFloat = 69 + 12 * Math.log2(freq / state.a4);
+                const nearestMidi = Math.round(midiFloat);
+                const cents = (midiFloat - nearestMidi) * 100;
+
+                // Adjust displayed note name by dropOffset
+                const displayMidi = nearestMidi - state.dropOffset;
+                const noteIndex = ((displayMidi % 12) + 12) % 12;
+                const octave = Math.floor(displayMidi / 12) - 1;
+                const fullName = NOTE_NAMES[noteIndex];
+
+                return {
+                    letter: fullName[0],
+                    acc: fullName.length > 1 ? '#' : '',
+                    octave,
+                    cents,
+                    freq
+                };
+            }
+
+            function updateLoop(now) {
+                if (!state.isActive || !analyser) return;
+                const dtSec = state.lastFrameTime ? Math.min(0.1, (now - state.lastFrameTime) / 1000) : 0.016;
+                state.lastFrameTime = now;
+
+                analyser.getFloatTimeDomainData(timeData);
+                const freq = autoCorrelate(timeData, audioCtx.sampleRate);
+
+                if (freq > 0) {
+                    // Exponential moving average smoothing for steady TU-3 feel
+                    const alpha = 0.25;
+                    state.smoothedFreq = state.smoothedFreq === null
+                        ? freq
+                        : state.smoothedFreq + alpha * (freq - state.smoothedFreq);
+
+                    const info = freqToNoteInfo(state.smoothedFreq);
+                    state.smoothedCents = state.smoothedCents + alpha * (info.cents - state.smoothedCents);
+
+                    const isLocked = Math.abs(state.smoothedCents) <= 3;
+
+                    noteLetter.textContent = info.letter;
+                    noteLetter.classList.toggle('is-in-tune', isLocked);
+                    noteAcc.textContent = info.acc;
+                    noteOct.textContent = info.octave;
+
+                    freqReadout.textContent = `${state.smoothedFreq.toFixed(1)} Hz`;
+                    const roundedCents = Math.round(state.smoothedCents);
+                    centsReadout.textContent = roundedCents > 0 ? `+${roundedCents} ct` : `${roundedCents} ct`;
+
+                    inTuneBadge.textContent = isLocked ? t('inTune') : t('listening');
+                    inTuneBadge.classList.toggle('locked', isLocked);
+
+                    statusDot.classList.toggle('in-tune', isLocked);
+                    statusDot.classList.toggle('active', !isLocked);
+
+                    renderLeds(state.smoothedCents, dtSec);
+                } else {
+                    state.smoothedFreq = null;
+                    inTuneBadge.textContent = t('listening');
+                    inTuneBadge.classList.remove('locked');
+                    statusDot.classList.remove('in-tune');
+                    statusDot.classList.add('active');
+                    noteLetter.classList.remove('is-in-tune');
+                    clearLeds();
+                }
+
+                rafId = requestAnimationFrame(updateLoop);
+            }
+
+            /* ================= MIC CONTROL ================= */
+            async function toggleTuner() {
+                if (state.isActive) {
+                    stopTuner();
+                    return;
+                }
+
+                try {
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') await audioCtx.resume();
+
+                    micStream = await navigator.mediaDevices.getUserMedia({
+                        audio: {
+                            echoCancellation: false,
+                            noiseSuppression: false,
+                            autoGainControl: false
+                        }
+                    });
+
+                    analyser = audioCtx.createAnalyser();
+                    analyser.fftSize = 2048;
+                    timeData = new Float32Array(analyser.fftSize);
+
+                    micSource = audioCtx.createMediaStreamSource(micStream);
+                    micSource.connect(analyser);
+
+                    state.isActive = true;
+                    state.lastFrameTime = 0;
+                    footswitchBtn.classList.add('is-active');
+                    footswitchBtn.textContent = t('btnStop');
+                    statusDot.classList.add('active');
+                    inTuneBadge.textContent = t('listening');
+                    statusMsg.textContent = t('msgActive');
+                    statusMsg.classList.remove('is-error');
+
+                    rafId = requestAnimationFrame(updateLoop);
+                } catch (err) {
+                    statusMsg.textContent = t('msgNoMic');
+                    statusMsg.classList.add('is-error');
+                }
+            }
+
+            function stopTuner() {
+                state.isActive = false;
+                if (rafId) cancelAnimationFrame(rafId);
+                if (micSource) {
+                    micSource.disconnect();
+                    micSource = null;
+                }
+                if (micStream) {
+                    micStream.getTracks().forEach(track => track.stop());
+                    micStream = null;
+                }
+                state.smoothedFreq = null;
+                state.smoothedCents = 0;
+                levelFill.style.width = '0%';
+                clearLeds();
+                noteLetter.textContent = '—';
+                noteLetter.classList.remove('is-in-tune');
+                noteAcc.textContent = '';
+                noteOct.textContent = '';
+                freqReadout.textContent = '— Hz';
+                centsReadout.textContent = '0 ct';
+                inTuneBadge.textContent = t('standby');
+                inTuneBadge.classList.remove('locked');
+                statusDot.classList.remove('active', 'in-tune');
+                footswitchBtn.classList.remove('is-active');
+                footswitchBtn.textContent = t('btnStart');
+                statusMsg.textContent = t('msgReady');
+                statusMsg.classList.remove('is-error');
+            }
+
+            /* ================= REFERENCE TONE GENERATOR ================= */
+            function midiToFreq(midi) {
+                return state.a4 * Math.pow(2, (midi + state.dropOffset - 69) / 12);
+            }
+
+            function stopRefTone() {
+                if (toneOsc1) { try { toneOsc1.stop(); } catch (_) {} toneOsc1 = null; }
+                if (toneOsc2) { try { toneOsc2.stop(); } catch (_) {} toneOsc2 = null; }
+                if (toneGain) { toneGain.disconnect(); toneGain = null; }
+                state.activeToneMidi = null;
+                toneGrid.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+            }
+
+            async function toggleRefTone(midi) {
+                if (state.activeToneMidi === midi) {
+                    stopRefTone();
+                    return;
+                }
+                stopRefTone();
+
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') await audioCtx.resume();
+
+                const freq = midiToFreq(midi);
+                const now = audioCtx.currentTime;
+
+                toneOsc1 = audioCtx.createOscillator();
+                toneOsc2 = audioCtx.createOscillator();
+                toneGain = audioCtx.createGain();
+
+                toneOsc1.type = 'sine';
+                toneOsc2.type = 'triangle';
+                toneOsc1.frequency.setValueAtTime(freq, now);
+                toneOsc2.frequency.setValueAtTime(freq, now);
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1400, now);
+
+                toneGain.gain.setValueAtTime(0.0001, now);
+                toneGain.gain.linearRampToValueAtTime(0.22, now + 0.04);
+
+                toneOsc1.connect(filter);
+                toneOsc2.connect(filter);
+                filter.connect(toneGain);
+                toneGain.connect(audioCtx.destination);
+
+                toneOsc1.start(now);
+                toneOsc2.start(now);
+
+                state.activeToneMidi = midi;
+                renderToneButtons();
+            }
+
+            function renderToneButtons() {
+                toneGrid.innerHTML = '';
+                GUITAR_STRINGS.forEach(str => {
+                    const adjMidi = str.midi + state.dropOffset;
+                    const noteName = NOTE_NAMES[((adjMidi % 12) + 12) % 12] + (Math.floor(adjMidi / 12) - 1);
+                    const freq = midiToFreq(str.midi);
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'tone-btn' + (state.activeToneMidi === str.midi ? ' active' : '');
+                    btn.innerHTML = `<span class="tone-name">${noteName}</span><span class="tone-hz">${freq.toFixed(1)} Hz</span>`;
+                    btn.addEventListener('click', () => toggleRefTone(str.midi));
+                    toneGrid.appendChild(btn);
+                });
+            }
+
+            function setA4(val) {
+                state.a4 = Math.max(430, Math.min(450, Math.round(val)));
+                refReset.textContent = `${state.a4} Hz`;
+                renderToneButtons();
+                if (state.activeToneMidi !== null && toneOsc1 && toneOsc2 && audioCtx) {
+                    const f = midiToFreq(state.activeToneMidi);
+                    toneOsc1.frequency.setValueAtTime(f, audioCtx.currentTime);
+                    toneOsc2.frequency.setValueAtTime(f, audioCtx.currentTime);
+                }
+            }
+
+            function applyLanguage() {
+                document.documentElement.lang = state.lang;
+                document.title = t('pageTitle');
+                langSwitch.textContent = state.lang === 'es' ? 'EN' : 'ES';
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (i18n[state.lang][key] !== undefined) {
+                        el.textContent = i18n[state.lang][key];
+                    }
+                });
+
+                footswitchBtn.textContent = state.isActive ? t('btnStop') : t('btnStart');
+                inTuneBadge.textContent = state.isActive
+                    ? (Math.abs(state.smoothedCents) <= 3 && state.smoothedFreq ? t('inTune') : t('listening'))
+                    : t('standby');
+                statusMsg.textContent = state.isActive ? t('msgActive') : t('msgReady');
+            }
+
+            /* ================= EVENTS ================= */
+            footswitchBtn.addEventListener('click', toggleTuner);
+
+            meterModeToggle.addEventListener('click', (e) => {
+                const btn = e.target.closest('.mode-btn');
+                if (!btn) return;
+                state.meterMode = btn.dataset.mode;
+                meterModeToggle.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+
+            refDown.addEventListener('click', () => setA4(state.a4 - 1));
+            refUp.addEventListener('click', () => setA4(state.a4 + 1));
+            refReset.addEventListener('click', () => setA4(440));
+
+            dropToggle.addEventListener('click', (e) => {
+                const btn = e.target.closest('.drop-btn');
+                if (!btn) return;
+                state.dropOffset = Number(btn.dataset.drop);
+                dropToggle.querySelectorAll('.drop-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderToneButtons();
+                if (state.activeToneMidi !== null && toneOsc1 && toneOsc2 && audioCtx) {
+                    const f = midiToFreq(state.activeToneMidi);
+                    toneOsc1.frequency.setValueAtTime(f, audioCtx.currentTime);
+                    toneOsc2.frequency.setValueAtTime(f, audioCtx.currentTime);
+                }
+            });
+
+            langSwitch.addEventListener('click', () => {
+                state.lang = state.lang === 'es' ? 'en' : 'es';
+                applyLanguage();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    toggleTuner();
+                }
+            });
+
+            renderToneButtons();
+        })();
+    </script>
+</body>
+</html>
