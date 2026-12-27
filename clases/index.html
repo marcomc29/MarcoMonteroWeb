@@ -6,487 +6,668 @@
   <title>Clases de Música | Marco Montero — Guitarra, Composición y Producción</title>
   <meta name="description" content="Clases presenciales de guitarra eléctrica, composición y producción musical con Marco Montero en San Ramón, Alajuela, Costa Rica.">
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="apple-touch-icon" href="../logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
-      --bg-dark: #040608;
-      --bg-surface: #0c1218;
-      --bg-card: #101720;
-      --electric-blue: #1a85ff;
-      --electric-glow: rgba(26, 133, 255, 0.25);
-      --silver: #f3f5f8;
-      --muted: #9aa6b5;
-      --border-subtle: rgba(255, 255, 255, 0.1);
-      --border-accent: rgba(26, 133, 255, 0.4);
-      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --bg: #111417;             /* Carbón Neblina */
+      --bg-deep: #0b0d0f;
+      --bg-panel: #15191d;
+
+      --moss: #4A5D53;           /* Verde Musgo */
+      --stage-blue: #1F3044;     /* Azul Escenario */
+      --amber: #C88E4A;          /* Ámbar Butterscotch */
+      --bone: #E8E4DC;           /* Papel Hueso */
+      --muted: #a3a8ad;
+      --concrete: #6B7278;       /* Gris Concreto */
+
+      --line: rgba(232, 228, 220, 0.22);
+      --line-strong: rgba(232, 228, 220, 0.45);
+
+      --font-display: 'Archivo', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      --snap: all 0.16s linear;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+      border-radius: 0;
     }
 
     html {
       scroll-behavior: smooth;
+      font-size: 16px;
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--silver);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.55;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--bone);
+      line-height: 1.6;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .font-display {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 2px;
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
       text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
-    a {
-      color: var(--electric-blue);
-      text-decoration: none;
-      transition: var(--transition);
-    }
-
-    a:hover {
-      color: #60a5fa;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* NAV COMPACTO */
+    /* NAVEGACIÓN UTILITARIA */
     nav {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 100;
-      background: rgba(4, 6, 8, 0.9);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 14px 0;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      z-index: 1000;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
     }
 
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
+    .nav-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--silver);
-      font-family: 'Cinzel', serif;
+      padding: 0 22px;
+      text-decoration: none;
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 3px;
+      letter-spacing: 0.08em;
+      border-right: 1px solid var(--line);
+      transition: var(--snap);
     }
 
-    .brand img {
+    .nav-brand:hover {
+      background: var(--bone);
+      color: var(--bg-deep);
+    }
+
+    .nav-brand img {
       height: 24px;
       width: auto;
     }
 
-    .nav-menu {
+    .nav-brand:hover img {
+      filter: invert(1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+    }
+
+    .nav-links a {
       display: flex;
       align-items: center;
-      gap: 20px;
-    }
-
-    .nav-menu a {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
+      padding: 0 18px;
       color: var(--muted);
-    }
-
-    .nav-menu a:hover {
-      color: #fff;
-    }
-
-    .lang-pill {
-      font-family: 'Cinzel', serif;
-      font-size: 0.74rem !important;
-      font-weight: 600;
-      border: 1px solid var(--border-accent);
-      padding: 5px 10px;
-      color: var(--silver) !important;
-      background: rgba(26, 133, 255, 0.08);
-    }
-
-    .lang-pill:hover {
-      background: var(--electric-blue);
-      color: #fff !important;
-    }
-
-    .btn-nav {
-      border: 1px solid var(--border-accent);
-      padding: 6px 14px;
-      color: #fff !important;
-      background: rgba(26, 133, 255, 0.08);
-    }
-
-    .btn-nav:hover {
-      background: var(--electric-blue);
-    }
-
-    /* HERO COMPACTO */
-    .hero {
-      padding: 48px 0 40px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: radial-gradient(circle at 85% 20%, rgba(26, 133, 255, 0.09) 0%, transparent 55%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--electric-blue);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 2.5px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      border-right: 1px solid var(--line);
+      transition: var(--snap);
+      white-space: nowrap;
     }
 
-    .hero h1 {
-      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
-      line-height: 1.15;
-      color: #fff;
-      margin-bottom: 14px;
+    .nav-links a:hover {
+      background: var(--amber);
+      color: var(--bg-deep);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .nav-actions a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-left: 1px solid var(--line);
+      transition: var(--snap);
+      white-space: nowrap;
+    }
+
+    .lang-switch {
+      width: 56px;
+      color: var(--amber);
+    }
+
+    .lang-switch:hover {
+      background: var(--amber);
+      color: var(--bg-deep);
+    }
+
+    .btn-nav-home {
+      color: var(--bone);
+    }
+
+    .btn-nav-home:hover {
+      background: var(--bone);
+      color: var(--bg-deep);
+    }
+
+    /* HERO BRUTALISTA DIVIDIDO */
+    header {
+      margin-top: 56px;
+      border-bottom: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .hero-left {
+      padding: 48px 5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line-strong);
+      background: var(--bg);
+      gap: 28px;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--amber);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-title-block h1 {
+      font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 18px;
     }
 
     .hero-sub {
       color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 22px;
+      font-size: 0.98rem;
       max-width: 560px;
+      line-height: 1.65;
     }
 
-    .quick-pills {
+    .meta-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      width: fit-content;
     }
 
-    .pill {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      color: var(--silver);
+    .meta-chip {
+      padding: 9px 14px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bone);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+      background: var(--bg-panel);
     }
 
-    .pill i {
-      color: var(--electric-blue);
+    .meta-chip i {
+      color: var(--amber);
     }
 
-    .hero-cta-row {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      width: fit-content;
+    }
+
+    /* BOTONES UTILITARIOS */
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: var(--snap);
+      cursor: pointer;
     }
 
     .btn-primary {
-      background: var(--electric-blue);
-      color: #fff;
-      font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      padding: 12px 22px;
-      border: 1px solid var(--electric-blue);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      background: var(--amber);
+      color: var(--bg-deep);
+      border: 1px solid var(--amber);
     }
 
     .btn-primary:hover {
+      background: var(--bone);
+      border-color: var(--bone);
+      color: var(--bg-deep);
+    }
+
+    .btn-outline {
       background: transparent;
-      color: #fff;
-      box-shadow: 0 0 20px var(--electric-glow);
+      color: var(--bone);
+      border: 1px solid var(--line-strong);
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--silver);
-      font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      padding: 12px 22px;
-      border: 1px solid var(--border-subtle);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .hero-actions .btn-primary,
+    .hero-actions .btn-outline {
+      border-top: 0;
+      border-left: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--electric-blue);
-      color: #fff;
+    .btn-outline:hover {
+      background: var(--bone);
+      color: var(--bg-deep);
+      border-color: var(--bone);
     }
 
-    .hero-img-box {
-      height: 330px;
-      border: 1px solid var(--border-accent);
+    .hero-right {
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-photo {
+      flex: 1;
+      min-height: 360px;
       overflow: hidden;
       position: relative;
     }
 
-    .hero-img-box img {
+    .hero-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
+      filter: grayscale(35%) contrast(1.08);
       display: block;
     }
 
-    /* BENTO GRID PRINCIPAL */
-    .bento-section {
-      padding: 44px 0;
-      border-bottom: 1px solid var(--border-subtle);
+    /* SECCIONES */
+    section.band {
+      border-bottom: 1px solid var(--line-strong);
     }
 
-    .bento-grid {
+    .section-bar {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 20px;
+      grid-template-columns: 1fr auto;
+      align-items: stretch;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-deep);
     }
 
-    .bento-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 24px;
+    .section-title-wrap {
+      padding: 18px 28px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--bone);
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--concrete);
+      text-transform: uppercase;
+    }
+
+    /* BENTO: ÁREAS Y DOCENTE */
+    .program-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .areas-panel {
+      border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: var(--transition);
     }
 
-    .bento-card:hover {
-      border-color: var(--border-accent);
-    }
-
-    .card-label {
-      font-size: 0.72rem;
-      letter-spacing: 2.2px;
-      color: var(--electric-blue);
+    .panel-head {
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-panel);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--amber);
       text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 10px;
-      display: block;
     }
 
-    .bento-card h2 {
-      font-size: 1.15rem;
-      color: #fff;
-      margin-bottom: 14px;
-    }
-
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-12 { grid-column: span 12; }
-
-    .tags-grid {
+    .areas-subgrid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      flex: 1;
     }
 
     .service-chip {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 10px 12px;
-      font-size: 0.85rem;
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      transition: var(--snap);
+    }
+
+    .service-chip:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .service-chip.full-span {
+      grid-column: span 2;
+      border-right: 0;
+      border-bottom: 0;
+    }
+
+    .service-chip:hover {
+      background: var(--bg-panel);
     }
 
     .service-chip strong {
       display: block;
-      color: #fff;
-      font-size: 0.86rem;
-      margin-bottom: 2px;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 6px;
     }
 
     .service-chip span {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
       display: block;
     }
 
-    /* TARJETA DOCENTE */
+    /* DOCENTE */
+    .docente-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+    }
+
+    .docente-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      flex: 1;
+    }
+
     .docente-flex {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       align-items: flex-start;
-      margin-bottom: 12px;
     }
 
     .docente-avatar {
-      width: 84px;
-      height: 84px;
+      width: 96px;
+      height: 96px;
       object-fit: cover;
       object-position: center 15%;
-      border: 1px solid var(--border-accent);
+      border: 1px solid var(--line-strong);
       flex-shrink: 0;
+      filter: grayscale(25%) contrast(1.06);
+    }
+
+    .docente-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 8px;
+      line-height: 1;
     }
 
     .docente-bio {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.6;
+    }
+
+    .docente-bio strong {
+      color: var(--bone);
     }
 
     .docente-badge {
-      background: rgba(26, 133, 255, 0.08);
-      border-left: 2px solid var(--electric-blue);
-      padding: 8px 12px;
-      font-size: 0.78rem;
-      color: var(--silver);
+      padding: 14px 18px;
+      background: rgba(74, 93, 83, 0.22);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--amber);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bone);
     }
 
-    /* ENFOQUE 5 PILARES */
+    /* 5 PILARES */
     .focus-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
     }
 
     .focus-mini {
-      background: var(--bg-card);
-      padding: 14px;
-      border-top: 2px solid var(--electric-blue);
+      padding: 24px 20px;
+      border-right: 1px solid var(--line);
+      background: var(--bg);
+      transition: var(--snap);
+    }
+
+    .focus-mini:last-child {
+      border-right: 0;
+    }
+
+    .focus-mini:hover {
+      background: var(--bg-panel);
+    }
+
+    .focus-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--amber);
+      letter-spacing: 0.14em;
+      display: block;
+      margin-bottom: 8px;
     }
 
     .focus-mini strong {
       display: block;
-      font-size: 0.82rem;
-      color: #fff;
-      margin-bottom: 4px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 6px;
     }
 
     .focus-mini p {
-      font-size: 0.77rem;
+      font-size: 0.83rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    /* TARIFAS Y LINEAMIENTOS INTERACTIVOS */
-    .bottom-section {
-      padding: 44px 0 56px;
-    }
-
+    /* TARIFAS Y LINEAMIENTOS */
     .split-layout {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
-      gap: 28px;
-      align-items: start;
     }
 
-    .rates-stack {
+    .rates-panel {
+      border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 14px;
+      background: var(--bg);
     }
 
     .rate-row {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 16px 20px;
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      transition: var(--snap);
+    }
+
+    .rate-row:hover {
+      background: var(--bg-panel);
     }
 
     .rate-row.featured {
-      border-color: var(--electric-blue);
-      background: linear-gradient(90deg, rgba(26, 133, 255, 0.12) 0%, var(--bg-surface) 100%);
+      background: var(--stage-blue);
+    }
+
+    .rate-row.featured:hover {
+      background: var(--amber);
+      color: var(--bg-deep);
+    }
+
+    .rate-row.featured:hover .rate-info span,
+    .rate-row.featured:hover .rate-price,
+    .rate-row.featured:hover .rate-badge {
+      color: var(--bg-deep);
+    }
+
+    .rate-badge {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 4px;
     }
 
     .rate-info strong {
       display: block;
-      font-family: 'Cinzel', serif;
-      font-size: 0.9rem;
-      color: #fff;
-      letter-spacing: 1px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      line-height: 1.1;
     }
 
     .rate-info span {
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     .rate-price {
-      font-family: 'Cinzel', serif;
+      font-family: var(--font-mono);
       font-size: 1.35rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--bone);
       white-space: nowrap;
     }
 
     .schedule-note {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.82rem;
+      padding: 22px 26px;
+      background: var(--bg-panel);
+      font-size: 0.86rem;
       color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .schedule-note strong {
+      color: var(--bone);
     }
 
     /* ACORDEÓN DE POLÍTICAS */
-    .accordion {
+    .policies-panel {
+      background: var(--bg);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 14px;
     }
 
     details {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      transition: var(--snap);
+    }
+
+    details:last-child {
+      border-bottom: 0;
     }
 
     details[open] {
-      border-color: var(--border-accent);
+      background: var(--bg-panel);
     }
 
     summary {
-      padding: 14px 18px;
+      padding: 18px 26px;
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'Cinzel', serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 1.2px;
-      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--bone);
       user-select: none;
     }
 
@@ -496,11 +677,10 @@
 
     summary::after {
       content: "+";
-      color: var(--electric-blue);
-      font-family: 'Inter', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 400;
-      transition: transform 0.2s ease;
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
     }
 
     details[open] summary::after {
@@ -508,11 +688,15 @@
     }
 
     .details-body {
-      padding: 0 18px 16px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      padding-top: 12px;
+      padding: 14px 26px 22px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      line-height: 1.6;
+    }
+
+    .details-body strong {
+      color: var(--bone);
     }
 
     .details-body ul {
@@ -523,52 +707,91 @@
       margin-bottom: 6px;
     }
 
-    /* FOOTER COMPACTO */
+    /* FOOTER */
     footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 28px 0;
-      background: #020305;
-      font-size: 0.8rem;
-      color: var(--muted);
+      padding: 40px 5%;
+      background: var(--bg-deep);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
     }
 
-    .footer-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--concrete);
+      text-transform: uppercase;
+    }
+
+    .footer-logo {
+      max-width: 120px;
+      opacity: 0.85;
+      justify-self: center;
     }
 
     .footer-links {
       display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-size: 0.75rem;
+      letter-spacing: 0.1em;
     }
 
-    @media (max-width: 960px) {
-      .hero-grid, .split-layout {
+    .footer-links a {
+      color: var(--bone);
+      text-decoration: none;
+      transition: var(--snap);
+    }
+
+    .footer-links a:hover {
+      color: var(--amber);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      header, .program-grid, .split-layout {
         grid-template-columns: 1fr;
       }
-      .span-7, .span-5 {
-        grid-column: span 12;
+      .hero-left, .areas-panel, .rates-panel {
+        border-right: 0;
+        border-bottom: 1px solid var(--line-strong);
       }
       .focus-row {
         grid-template-columns: repeat(2, 1fr);
       }
+      .focus-mini {
+        border-bottom: 1px solid var(--line);
+      }
     }
 
-    @media (max-width: 600px) {
-      .nav-menu a:not(.btn-nav):not(.lang-pill) {
+    @media (max-width: 768px) {
+      .nav-links {
         display: none;
       }
-      .tags-grid, .focus-row {
+      nav {
+        grid-template-columns: 1fr auto;
+      }
+      .areas-subgrid, .focus-row {
         grid-template-columns: 1fr;
       }
-      .hero-img-box {
-        height: 260px;
+      .service-chip, .service-chip.full-span, .focus-mini {
+        grid-column: span 1;
+        border-right: 0;
+      }
+      .hero-photo {
+        min-height: 260px;
+      }
+      footer {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .footer-links {
+        justify-content: center;
       }
     }
   </style>
@@ -577,62 +800,77 @@
 
   <!-- NAVEGACIÓN -->
   <nav>
-    <div class="container nav-inner">
-      <a href="../" class="brand">
-        <img src="../logo.png" alt="Marco Montero">
-        <span>MARCO MONTERO</span>
-      </a>
-      <div class="nav-menu">
-        <a href="#programa">Programa</a>
-        <a href="#tarifas">Tarifas y Pautas</a>
-        <a href="lessons.html" class="lang-pill" title="English Version">EN</a>
-        <a href="../" class="btn-nav">← Sitio Principal</a>
-      </div>
+    <a href="../" class="nav-brand">
+      <img src="../logo.png" alt="Marco Montero">
+      <span>MARCO MONTERO</span>
+    </a>
+    <div class="nav-links">
+      <a href="#programa">Programa</a>
+      <a href="#tarifas">Tarifas y Pautas</a>
+      <a href="../metronome.html">Metrónomo</a>
+    </div>
+    <div class="nav-actions">
+      <a href="lessons.html" class="lang-switch" title="English Version">EN</a>
+      <a href="../" class="btn-nav-home">← Sitio Principal</a>
     </div>
   </nav>
 
-  <!-- VISTA 1: HERO COMPACTO -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="kicker"><i class="fas fa-sliders"></i> Formación Musical Presencial</span>
-        <h1>Guitarra, Composición y Producción</h1>
+  <!-- HERO DIVIDIDO -->
+  <header>
+    <div class="hero-left">
+      <div class="hero-meta-bar">
+        <span>Formación Musical Presencial</span>
+        <span>San Ramón, Costa Rica</span>
+      </div>
+
+      <div class="hero-title-block">
+        <h1>Guitarra,<br>Composición y<br>Producción</h1>
         <p class="hero-sub">
           Sesiones individuales en estudio privado diseñadas para desarrollar criterio técnico, lenguaje armónico, identidad compositiva y flujo real de grabación.
         </p>
+      </div>
 
-        <div class="quick-pills">
-          <span class="pill"><i class="fas fa-location-dot"></i> Estudio en San Ramón, Alajuela</span>
-          <span class="pill"><i class="fas fa-clock"></i> Lun – Vie • 1:00 p.m. a 7:00 p.m.</span>
-          <span class="pill"><i class="fas fa-language"></i> Español e Inglés</span>
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div class="meta-strip">
+          <span class="meta-chip"><i class="fas fa-location-dot"></i> Estudio en San Ramón, Alajuela</span>
+          <span class="meta-chip"><i class="fas fa-clock"></i> Lun – Vie • 1:00 p.m. a 7:00 p.m.</span>
+          <span class="meta-chip"><i class="fas fa-language"></i> Español e Inglés</span>
         </div>
 
-        <div class="hero-cta-row">
+        <div class="hero-actions">
           <a href="https://wa.me/50689515856" target="_blank" class="btn-primary">
-            <i class="fab fa-whatsapp"></i> AGENDAR POR WHATSAPP
+            <i class="fab fa-whatsapp"></i> Agendar por WhatsApp
           </a>
-          <a href="mailto:marcomc2994@gmail.com?subject=Consulta%20Clases%20de%20M%C3%BAsica%20-%20Marco%20Montero" class="btn-ghost">
-            <i class="fas fa-envelope"></i> MARCOMC2994@GMAIL.COM
+          <a href="mailto:marcomc2994@gmail.com?subject=Consulta%20Clases%20de%20M%C3%BAsica%20-%20Marco%20Montero" class="btn-outline">
+            <i class="fas fa-envelope"></i> marcomc2994@gmail.com
           </a>
         </div>
       </div>
+    </div>
 
-      <div class="hero-img-box">
+    <div class="hero-right">
+      <div class="hero-photo">
         <img src="../marco1.webp" alt="Marco Montero — Clases de Guitarra, Composición y Producción">
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- VISTA 2: BENTO GRID (ÁREAS + DOCENTE + METODOLOGÍA) -->
-  <section id="programa" class="bento-section">
-    <div class="container bento-grid">
+  <main>
 
-      <!-- ÁREAS DE ESTUDIO -->
-      <div class="bento-card span-7">
-        <div>
-          <span class="card-label">Currículo Personalizado</span>
-          <h2>Áreas de Estudio</h2>
-          <div class="tags-grid">
+    <!-- PROGRAMA: ÁREAS + DOCENTE + 5 PILARES -->
+    <section id="programa" class="band">
+      <div class="section-bar">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Programa</h2>
+          <span class="section-sub">Currículo personalizado &amp; metodología</span>
+        </div>
+      </div>
+
+      <div class="program-grid">
+        <!-- ÁREAS DE ESTUDIO -->
+        <div class="areas-panel">
+          <div class="panel-head">Áreas de Estudio</div>
+          <div class="areas-subgrid">
             <div class="service-chip">
               <strong>Guitarra Eléctrica y Acústica</strong>
               <span>Técnica, fraseo, improvisación y diseño de tono.</span>
@@ -649,73 +887,81 @@
               <strong>Teoría Musical Aplicada</strong>
               <span>Lectura, entrenamiento auditivo y análisis rítmico.</span>
             </div>
-            <div class="service-chip" style="grid-column: span 2;">
+            <div class="service-chip full-span">
               <strong>Fluidez y Desbloqueo Creativo</strong>
               <span>Estrategias prácticas para superar estancamientos técnicos o compositivos y terminar proyectos propios.</span>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- DOCENTE -->
-      <div class="bento-card span-5">
-        <div>
-          <span class="card-label">Docente</span>
-          <h2>Marco Montero</h2>
-          <div class="docente-flex">
-            <img src="../marco3.webp" alt="Marco Montero" class="docente-avatar">
-            <p class="docente-bio">
-              Compositor, guitarrista eléctrico, bajista y productor activo desde 2021. Solista y miembro de <strong>Terciopelo</strong>, con múltiples nominaciones a los <strong>Premios ACAM</strong> por discos como <em>New Adventures</em>, <em>Entre Mareas</em>, <em>Ecos de Anochecer</em> y <em>Renacer</em>.
-            </p>
-          </div>
-        </div>
-        <div class="docente-badge">
-          <i class="fas fa-award" style="color: var(--electric-blue); margin-right: 6px;"></i>
-          Graduado con honores en Ingeniería de Sonido — ULACIT (2025)
-        </div>
-      </div>
-
-      <!-- 5 PILARES DE METODOLOGÍA -->
-      <div class="bento-card span-12">
-        <span class="card-label">Metodología Integral</span>
-        <h2>5 Pilares de Trabajo</h2>
-        <div class="focus-row">
-          <div class="focus-mini">
-            <strong>01. Creación</strong>
-            <p>Improvisación consciente y desarrollo de material propio.</p>
-          </div>
-          <div class="focus-mini">
-            <strong>02. Instrumento y Tono</strong>
-            <p>Cadena de señal, ajuste básico, amplificación e impulsos (IR).</p>
-          </div>
-          <div class="focus-mini">
-            <strong>03. Teoría Aplicada</strong>
-            <p>Armonía y lectura llevadas directo a la guitarra y al DAW.</p>
-          </div>
-          <div class="focus-mini">
-            <strong>04. Método de Estudio</strong>
-            <p>Rutinas eficientes en casa con objetivos claros y medibles.</p>
-          </div>
-          <div class="focus-mini">
-            <strong>05. Grabación y Ensamble</strong>
-            <p>Precisión rítmica sobre pistas y maquetas multipista reales.</p>
+        <!-- DOCENTE -->
+        <div class="docente-panel">
+          <div class="panel-head">Docente</div>
+          <div class="docente-body">
+            <div>
+              <div class="docente-flex">
+                <img src="../marco3.webp" alt="Marco Montero" class="docente-avatar">
+                <div>
+                  <h3 class="docente-name">Marco Montero</h3>
+                  <p class="docente-bio">
+                    Compositor, guitarrista eléctrico, bajista y productor activo desde 2021. Solista y miembro de <strong>Terciopelo</strong>, con múltiples nominaciones a los <strong>Premios ACAM</strong> por discos como <em>New Adventures</em>, <em>Entre Mareas</em>, <em>Ecos de Anochecer</em> y <em>Renacer</em>.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="docente-badge">
+              <i class="fas fa-award" style="color: var(--amber); margin-right: 6px;"></i>
+              Graduado con honores en Ingeniería de Sonido — ULACIT (2025)
+            </div>
           </div>
         </div>
       </div>
 
-    </div>
-  </section>
+      <!-- 5 PILARES -->
+      <div class="panel-head" style="border-bottom: 1px solid var(--line);">5 Pilares de Trabajo</div>
+      <div class="focus-row">
+        <div class="focus-mini">
+          <span class="focus-num">01</span>
+          <strong>Creación</strong>
+          <p>Improvisación consciente y desarrollo de material propio.</p>
+        </div>
+        <div class="focus-mini">
+          <span class="focus-num">02</span>
+          <strong>Instrumento y Tono</strong>
+          <p>Cadena de señal, ajuste básico, amplificación e impulsos (IR).</p>
+        </div>
+        <div class="focus-mini">
+          <span class="focus-num">03</span>
+          <strong>Teoría Aplicada</strong>
+          <p>Armonía y lectura llevadas directo a la guitarra y al DAW.</p>
+        </div>
+        <div class="focus-mini">
+          <span class="focus-num">04</span>
+          <strong>Método de Estudio</strong>
+          <p>Rutinas eficientes en casa con objetivos claros y medibles.</p>
+        </div>
+        <div class="focus-mini">
+          <span class="focus-num">05</span>
+          <strong>Grabación y Ensamble</strong>
+          <p>Precisión rítmica sobre pistas y maquetas multipista reales.</p>
+        </div>
+      </div>
+    </section>
 
-  <!-- VISTA 3: TARIFAS Y LINEAMIENTOS INTERACTIVOS -->
-  <section id="tarifas" class="bottom-section">
-    <div class="container split-layout">
+    <!-- TARIFAS Y POLÍTICAS -->
+    <section id="tarifas" class="band">
+      <div class="section-bar">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Horarios y Tarifas</h2>
+          <span class="section-sub">Inversión, agenda &amp; acuerdos</span>
+        </div>
+      </div>
 
-      <!-- COLUMNA IZQUIERDA: TARIFAS Y HORARIOS -->
-      <div>
-        <span class="card-label">Inversión y Agenda</span>
-        <h2>Horarios y Tarifas</h2>
+      <div class="split-layout">
+        <!-- TARIFAS -->
+        <div class="rates-panel">
+          <div class="panel-head">Inversión y Agenda</div>
 
-        <div class="rates-stack">
           <div class="rate-row">
             <div class="rate-info">
               <strong>Sesión Individual</strong>
@@ -734,25 +980,23 @@
 
           <div class="rate-row featured">
             <div class="rate-info">
+              <span class="rate-badge">Recomendado</span>
               <strong>Mensualidad Regular</strong>
               <span>4 clases al mes en estudio (Horario fijo)</span>
             </div>
             <div class="rate-price">₡70,000</div>
           </div>
+
+          <div class="schedule-note">
+            <p style="margin-bottom: 8px;"><strong>Horario:</strong> Lunes a Viernes de 1:00 p.m. a 7:00 p.m. (Sábados sujetos a disponibilidad). Ubicación: <strong>San Ramón, Alajuela</strong>.</p>
+            <p><strong>Pagos:</strong> Se realizan entre el <strong>1 y el 5 de cada mes</strong> (sin cobro de matrícula).</p>
+          </div>
         </div>
 
-        <div class="schedule-note">
-          <p style="margin-bottom: 6px;"><strong style="color: #fff;">Horario:</strong> Lunes a Viernes de 1:00 p.m. a 7:00 p.m. (Sábados sujetos a disponibilidad). Ubicación: <strong>San Ramón, Alajuela</strong>.</p>
-          <p><strong style="color: #fff;">Pagos:</strong> Se realizan entre el <strong>1 y el 5 de cada mes</strong> (sin cobro de matrícula).</p>
-        </div>
-      </div>
+        <!-- POLÍTICAS -->
+        <div class="policies-panel">
+          <div class="panel-head">Políticas y Lineamientos</div>
 
-      <!-- COLUMNA DERECHA: ACORDEÓN DE POLÍTICAS -->
-      <div>
-        <span class="card-label">Acuerdos del Programa</span>
-        <h2>Políticas y Lineamientos</h2>
-
-        <div class="accordion">
           <details open>
             <summary>1. Duración de Sesiones y Puntualidad</summary>
             <div class="details-body">
@@ -787,26 +1031,25 @@
           <details>
             <summary>4. Muestras y Cierres de Semestre</summary>
             <div class="details-body">
-              <p>In julio y diciembre (sujeto a confirmación) se promueven espacios opcionales de muestra musical, sesiones de grabación en estudio o clínicas formativas junto a colegas músicos para brindar experiencia práctica real.</p>
+              <p>En julio y diciembre (sujeto a confirmación) se promueven espacios opcionales de muestra musical, sesiones de grabación en estudio o clínicas formativas junto a colegas músicos para brindar experiencia práctica real.</p>
             </div>
           </details>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+  </main>
 
-  <!-- FOOTER COMPACTO -->
+  <!-- FOOTER -->
   <footer>
-    <div class="container footer-flex">
-      <div>© 2026 Marco Montero • San Ramón, Alajuela, Costa Rica</div>
-      <div class="footer-links">
-        <a href="https://wa.me/50689515856" target="_blank">WhatsApp</a>
-        <a href="https://www.instagram.com/__marcomontero__/" target="_blank">Instagram</a>
-        <a href="https://www.youtube.com/@MarcoMontero" target="_blank">YouTube</a>
-        <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank">Spotify</a>
-        <a href="../">marcomontero.com</a>
-      </div>
+    <div class="footer-meta">© 2026 Marco Montero<br>San Ramón, Alajuela, Costa Rica</div>
+    <img src="../logo.png" alt="Marco Montero" class="footer-logo">
+    <div class="footer-links">
+      <a href="https://wa.me/50689515856" target="_blank">WhatsApp</a>
+      <a href="https://www.instagram.com/__marcomontero__/" target="_blank">Instagram</a>
+      <a href="https://www.youtube.com/@MarcoMontero" target="_blank">YouTube</a>
+      <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank">Spotify</a>
+      <a href="../">marcomontero.com</a>
     </div>
   </footer>
 
