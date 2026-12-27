@@ -217,14 +217,14 @@
         .controls-strip {
             flex-shrink: 0;
             display: grid;
-            grid-template-columns: auto auto auto auto auto auto minmax(0, 1fr) minmax(0, 1.35fr);
+            grid-template-columns: auto auto auto auto auto auto auto minmax(0, 1.35fr);
             background: var(--bg-panel);
             border-bottom: 1px solid var(--line-strong);
             align-items: stretch;
         }
 
         .ctrl-block {
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-right: 1px solid var(--line);
             display: flex;
             flex-direction: column;
@@ -239,7 +239,7 @@
 
         .ctrl-label {
             font-family: var(--font-mono);
-            font-size: 0.66rem;
+            font-size: 0.65rem;
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -259,10 +259,10 @@
             color: var(--bg-deep);
             border: 1px solid var(--amber);
             min-height: 48px;
-            min-width: 118px;
-            padding: 0 18px;
+            min-width: 112px;
+            padding: 0 16px;
             font-family: var(--font-display);
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -287,8 +287,8 @@
             color: var(--bg-deep);
         }
 
-        /* BPM Controls */
-        .bpm-controls {
+        /* BPM & Transpose Stepper Controls */
+        .stepper-controls {
             display: flex;
             align-items: center;
             gap: 0;
@@ -303,7 +303,7 @@
             min-width: 34px;
             min-height: 38px;
             font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             transition: var(--snap);
@@ -344,6 +344,31 @@
             -moz-appearance: textfield;
         }
 
+        .transpose-readout {
+            min-width: 56px;
+            min-height: 38px;
+            background: var(--bg-deep);
+            color: var(--bone);
+            border: 0;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            padding: 0 6px;
+            transition: var(--snap);
+        }
+
+        .transpose-readout.is-shifted {
+            color: var(--amber);
+        }
+
+        .transpose-readout:hover {
+            background: rgba(232, 228, 220, 0.08);
+        }
+
         /* Selects */
         .ctrl-select {
             background: var(--bg-deep);
@@ -352,7 +377,7 @@
             min-height: 38px;
             padding: 0 10px;
             font-family: var(--font-mono);
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 700;
             outline: none;
             cursor: pointer;
@@ -363,7 +388,8 @@
             border-color: var(--amber);
         }
 
-        .ctrl-select option {
+        .ctrl-select option,
+        .ctrl-select optgroup {
             background: var(--bg-deep);
             color: var(--bone);
         }
@@ -374,11 +400,11 @@
             color: var(--concrete);
             border: 1px solid var(--line-strong);
             min-height: 38px;
-            padding: 0 12px;
+            padding: 0 10px;
             font-family: var(--font-mono);
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             cursor: pointer;
             transition: var(--snap);
@@ -401,7 +427,7 @@
             -webkit-appearance: none;
             appearance: none;
             width: 100%;
-            min-width: 84px;
+            min-width: 76px;
             height: 8px;
             background: var(--bg-deep);
             border: 1px solid var(--line-strong);
@@ -469,18 +495,9 @@
             overflow-y: auto;
         }
 
-        .chord-grid.bars-4 {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-
-        .chord-grid.bars-8 {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-
-        .chord-grid.bars-12 {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-
+        .chord-grid.bars-4,
+        .chord-grid.bars-8,
+        .chord-grid.bars-12,
         .chord-grid.bars-16 {
             grid-template-columns: repeat(4, minmax(0, 1fr));
         }
@@ -639,12 +656,14 @@
                 min-height: 48px;
             }
 
-            .ctrl-block.blk-bpm {
+            .ctrl-block.blk-bpm,
+            .ctrl-block.blk-transpose,
+            .ctrl-block.blk-jazz {
                 grid-column: 1 / -1;
                 border-right: 0;
             }
 
-            .bpm-controls {
+            .stepper-controls {
                 width: 100%;
                 justify-content: space-between;
             }
@@ -654,7 +673,8 @@
                 min-height: 44px;
             }
 
-            .bpm-input {
+            .bpm-input,
+            .transpose-readout {
                 flex: 1.2;
                 min-height: 44px;
             }
@@ -662,11 +682,6 @@
             .ctrl-select,
             .toggle-btn {
                 min-height: 44px;
-            }
-
-            .ctrl-block.blk-jazz {
-                grid-column: 1 / -1;
-                border-right: 0;
             }
 
             .info-bar {
@@ -729,12 +744,19 @@
 
             <div class="ctrl-block blk-bpm">
                 <span class="ctrl-label">BPM</span>
-                <div class="bpm-controls">
-                    <button type="button" class="step-btn" data-step="-5">-5</button>
-                    <button type="button" class="step-btn" data-step="-1">-1</button>
-                    <input type="number" id="bpmInput" class="bpm-input" min="40" max="240" value="120" aria-label="BPM">
-                    <button type="button" class="step-btn" data-step="1">+1</button>
-                    <button type="button" class="step-btn" data-step="5">+5</button>
+                <div class="stepper-controls">
+                    <button type="button" class="step-btn" data-step="-1" aria-label="Decrease BPM">−</button>
+                    <input type="number" id="bpmInput" class="bpm-input" min="40" max="260" value="120" aria-label="BPM">
+                    <button type="button" class="step-btn" data-step="1" aria-label="Increase BPM">+</button>
+                </div>
+            </div>
+
+            <div class="ctrl-block blk-transpose">
+                <span class="ctrl-label" data-i18n="lblTranspose">Transpose</span>
+                <div class="stepper-controls">
+                    <button type="button" class="step-btn" id="trDownBtn" aria-label="Transpose down 1 semitone">−</button>
+                    <button type="button" class="transpose-readout" id="trReadout" title="Reset transpose (0 ST)">0 ST</button>
+                    <button type="button" class="step-btn" id="trUpBtn" aria-label="Transpose up 1 semitone">+</button>
                 </div>
             </div>
 
@@ -773,20 +795,10 @@
                 <input type="range" id="volSlider" min="0" max="100" value="80" aria-label="Master Volume">
             </div>
 
-            <div class="ctrl-block">
-                <label for="presetSelect" class="ctrl-label" data-i18n="lblPreset">Preset</label>
-                <select id="presetSelect" class="ctrl-select">
-                    <option value="jazz">II-V-I</option>
-                    <option value="blues">Blues 12</option>
-                    <option value="pop">Pop</option>
-                    <option value="minor" data-i18n="pMinor">Menor</option>
-                </select>
-            </div>
-
             <div class="ctrl-block blk-jazz">
-                <label for="jazzSelect" class="ctrl-label" data-i18n="lblJazz">Jazz (20)</label>
+                <label for="jazzSelect" class="ctrl-label" data-i18n="lblJazz">Progresiones conocidas</label>
                 <select id="jazzSelect" class="ctrl-select">
-                    <option value="" data-i18n="jazzPlaceholder">— Standard —</option>
+                    <option value="" data-i18n="jazzPlaceholder">— Progresiones conocidas —</option>
                 </select>
             </div>
         </section>
@@ -807,14 +819,7 @@
         (function () {
             'use strict';
 
-            /* ================= DATA: PRESETS & 20 JAZZ STANDARDS ================= */
-            const PRESETS = {
-                jazz:  { bars: 8,  bpm: 120, groove: 'swing', chords: ['Dm7', 'G7', 'Cmaj7', 'A7', 'Dm7', 'G7', 'Cmaj7', 'Cmaj7'] },
-                blues: { bars: 12, bpm: 120, groove: 'swing', chords: ['A7', 'D7', 'A7', 'A7', 'D7', 'D7', 'A7', 'A7', 'E7', 'D7', 'A7', 'E7'] },
-                pop:   { bars: 8,  bpm: 112, groove: 'pop',   chords: ['C', 'G', 'Am', 'F', 'C', 'G', 'Am', 'F'] },
-                minor: { bars: 8,  bpm: 108, groove: 'lofi',  chords: ['Am7', 'Dm7', 'G7', 'Cmaj7', 'Fmaj7', 'Bm7b5', 'E7', 'Am7'] }
-            };
-
+            /* ================= DATA: 40 KNOWN PROGRESSIONS ================= */
             const JAZZ_STANDARDS = [
                 {
                     id: 'autumn_leaves',
@@ -852,9 +857,18 @@
                     id: 'stella',
                     name: 'Stella by Starlight',
                     bars: 32,
-                    bpm: 130,
+                    bpm: 132,
                     groove: 'swing',
-                    chords: ['Em7b5', 'A7', 'Cm7', 'F7', 'Fm7', 'Bb7', 'Ebmaj7', 'Ab7', 'Bbmaj7', 'Em7b5', 'Fmaj7', 'Fm7', 'Am7', 'D7', 'Gm7', 'C7', 'G7', 'Cm7', 'Ab7', 'Bbmaj7', 'Em7b5', 'A7', 'Dm7', 'Bbm7', 'Fmaj7', 'Em7b5', 'Dm7', 'Bbm7', 'Am7', 'D7', 'Gm7', 'C7']
+                    chords: [
+                        'Em7b5', 'A7', 'Cm7', 'F7',
+                        'Fm7', 'Bb7', 'Ebmaj7', 'Ab7',
+                        'Bbmaj7', 'Em7b5', 'Am7', 'D7',
+                        'Gm7', 'Cm7', 'F7', 'Bbmaj7',
+                        'G7', 'Cm7', 'Ab7', 'Bbmaj7',
+                        'Em7b5', 'A7', 'Dm7b5', 'G7',
+                        'Cm7b5', 'F7', 'Bbmaj7', 'Bbmaj7',
+                        'Cm7', 'F7', 'Bbmaj7', 'Bbmaj7'
+                    ]
                 },
                 {
                     id: 'another_you',
@@ -978,7 +992,179 @@
                 }
             ];
 
-            /* ================= CHORD PARSER ================= */
+            const LOFI_PROGRESSIONS = [
+                {
+                    id: 'lofi_sunset_tape',
+                    name: 'Sunset Tape',
+                    bars: 8,
+                    bpm: 76,
+                    groove: 'lofi',
+                    chords: ['Fmaj7', 'Em7', 'Dm7', 'Cmaj7', 'Fmaj7', 'Em7', 'Dm7', 'G13']
+                },
+                {
+                    id: 'lofi_rainy_window',
+                    name: 'Rainy Window',
+                    bars: 8,
+                    bpm: 72,
+                    groove: 'lofi',
+                    chords: ['Am9', 'Dm9', 'G13', 'Cmaj7', 'Fmaj7', 'Bm7b5', 'E7', 'Am9']
+                },
+                {
+                    id: 'lofi_midnight_study',
+                    name: 'Midnight Study',
+                    bars: 8,
+                    bpm: 78,
+                    groove: 'lofi',
+                    chords: ['Ebmaj7', 'Dm7', 'Cm7', 'Bbmaj7', 'Abmaj7', 'Gm7', 'Fm7', 'Bb9']
+                },
+                {
+                    id: 'lofi_dusty_vinyl',
+                    name: 'Dusty Vinyl',
+                    bars: 8,
+                    bpm: 74,
+                    groove: 'lofi',
+                    chords: ['Dm9', 'G13', 'Cmaj9', 'Am7', 'Dm9', 'G13', 'Em7', 'A7']
+                },
+                {
+                    id: 'lofi_coffee_steam',
+                    name: 'Coffee Steam',
+                    bars: 8,
+                    bpm: 80,
+                    groove: 'lofi',
+                    chords: ['Gmaj7', 'F#m7', 'Em7', 'Dmaj7', 'Cmaj7', 'Bm7', 'Am7', 'D9']
+                },
+                {
+                    id: 'lofi_warm_cassette',
+                    name: 'Warm Cassette',
+                    bars: 8,
+                    bpm: 70,
+                    groove: 'lofi',
+                    chords: ['Bbmaj7', 'Am7', 'Gm7', 'Fmaj7', 'Ebmaj7', 'Dm7', 'Cm7', 'F9']
+                },
+                {
+                    id: 'lofi_neon_bedroom',
+                    name: 'Neon Bedroom',
+                    bars: 8,
+                    bpm: 82,
+                    groove: 'lofi',
+                    chords: ['F#m7', 'Bm7', 'Emaj7', 'A7', 'Dmaj7', 'G#m7b5', 'C#7', 'F#m7']
+                },
+                {
+                    id: 'lofi_tokyo_driftwood',
+                    name: 'Tokyo Driftwood',
+                    bars: 8,
+                    bpm: 75,
+                    groove: 'lofi',
+                    chords: ['Cm9', 'Fm9', 'Bb13', 'Ebmaj9', 'Abmaj7', 'Dm7b5', 'G7', 'Cm9']
+                },
+                {
+                    id: 'lofi_slow_blink',
+                    name: 'Slow Blink',
+                    bars: 8,
+                    bpm: 68,
+                    groove: 'lofi',
+                    chords: ['Dmaj9', 'C#m7', 'Bm7', 'Amaj7', 'Gmaj7', 'F#m7', 'Em7', 'A13']
+                },
+                {
+                    id: 'lofi_3am_chill',
+                    name: '3AM Chill',
+                    bars: 8,
+                    bpm: 84,
+                    groove: 'lofi',
+                    chords: ['Em9', 'Am9', 'D13', 'Gmaj7', 'Cmaj7', 'F#m7b5', 'B7', 'Em9']
+                }
+            ];
+
+            const JAPANESE_PROGRESSIONS = [
+                {
+                    id: 'jp_royal_road',
+                    name: 'Royal Road / Ōdō',
+                    bars: 8,
+                    bpm: 118,
+                    groove: 'pop',
+                    chords: ['Fmaj7', 'G7', 'Em7', 'Am7', 'Fmaj7', 'G7', 'Em7', 'Am7']
+                },
+                {
+                    id: 'jp_komuro',
+                    name: 'Komuro Progression',
+                    bars: 8,
+                    bpm: 124,
+                    groove: 'pop',
+                    chords: ['Am7', 'Fmaj7', 'G7', 'Cmaj7', 'Am7', 'Fmaj7', 'G7', 'Cmaj7']
+                },
+                {
+                    id: 'jp_marunouchi',
+                    name: 'Marunouchi / Just the 2',
+                    bars: 8,
+                    bpm: 102,
+                    groove: 'funk',
+                    chords: ['Fmaj7', 'E7', 'Am7', 'C7', 'Fmaj7', 'E7', 'Am7', 'Gm7']
+                },
+                {
+                    id: 'jp_city_pop_drive',
+                    name: 'City Pop Drive',
+                    bars: 8,
+                    bpm: 110,
+                    groove: 'funk',
+                    chords: ['Bbmaj7', 'A7', 'Dm7', 'Cm7', 'F7', 'Bbmaj7', 'Em7b5', 'A7']
+                },
+                {
+                    id: 'jp_shibuya_night',
+                    name: 'Shibuya Night',
+                    bars: 8,
+                    bpm: 116,
+                    groove: 'pop',
+                    chords: ['Abmaj7', 'G7', 'Cm7', 'Bbm7', 'Eb7', 'Abmaj7', 'G7', 'Cm7']
+                },
+                {
+                    id: 'jp_anime_opening',
+                    name: 'Anime Opening',
+                    bars: 8,
+                    bpm: 138,
+                    groove: 'rock',
+                    chords: ['Dmaj7', 'E7', 'C#m7', 'F#m7', 'Bm7', 'E7', 'Amaj7', 'A7']
+                },
+                {
+                    id: 'jp_ghibli_waltz',
+                    name: 'Ghibli Waltz',
+                    bars: 8,
+                    bpm: 96,
+                    groove: 'pop',
+                    chords: ['Fmaj7', 'G/F', 'Em7', 'Am7', 'Dm7', 'G7', 'Cmaj7', 'C7']
+                },
+                {
+                    id: 'jp_canon',
+                    name: 'J-Pop Canon',
+                    bars: 8,
+                    bpm: 112,
+                    groove: 'pop',
+                    chords: ['Cmaj7', 'G/B', 'Am7', 'Em7', 'Fmaj7', 'C/E', 'Dm7', 'G7']
+                },
+                {
+                    id: 'jp_ballad_sakura',
+                    name: 'Ballad in Sakura',
+                    bars: 8,
+                    bpm: 78,
+                    groove: 'pop',
+                    chords: ['Ebmaj7', 'F7', 'Dm7', 'Gm7', 'Cm7', 'F7', 'Bbmaj7', 'Bb7']
+                },
+                {
+                    id: 'jp_plastic_love',
+                    name: 'Plastic Love Groove',
+                    bars: 8,
+                    bpm: 108,
+                    groove: 'funk',
+                    chords: ['Gmaj7', 'F#7', 'Bm7', 'Am7', 'D7', 'Gmaj7', 'F#7', 'Bm7']
+                }
+            ];
+
+            const ALL_KNOWN_PROGRESSIONS = [
+                ...JAZZ_STANDARDS,
+                ...LOFI_PROGRESSIONS,
+                ...JAPANESE_PROGRESSIONS
+            ];
+
+            /* ================= CHORD PARSER & TRANSPOSER ================= */
             const NOTE_TO_SEMI = {
                 'C': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3,
                 'E': 4, 'Fb': 4, 'E#': 5, 'F': 5, 'F#': 6, 'Gb': 6,
@@ -987,6 +1173,29 @@
             };
 
             const SEMI_TO_NAME = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+            /**
+             * Transposes a chord symbol (including slash bass notes like G/B -> Ab/C)
+             * by the given number of semitones.
+             */
+            function transposeChordSymbol(raw, semitones) {
+                const str = (raw || '').trim();
+                if (!str || semitones === 0) return str;
+                const match = str.match(/^([A-G][#b]?)(.*?)(?:\/([A-G][#b]?))?$/);
+                if (!match) return str;
+
+                const rootSemi = NOTE_TO_SEMI[match[1]];
+                if (rootSemi === undefined) return str;
+                const newRoot = SEMI_TO_NAME[((rootSemi + semitones) % 12 + 12) % 12];
+                const quality = match[2];
+
+                let newBass = '';
+                if (match[3] && NOTE_TO_SEMI[match[3]] !== undefined) {
+                    const bassSemi = NOTE_TO_SEMI[match[3]];
+                    newBass = '/' + SEMI_TO_NAME[((bassSemi + semitones) % 12 + 12) % 12];
+                }
+                return `${newRoot}${quality}${newBass}`;
+            }
 
             function parseChord(raw) {
                 const str = (raw || '').trim();
@@ -1002,7 +1211,7 @@
                 if (NOTE_TO_SEMI[rootName] === undefined) return null;
                 const root = NOTE_TO_SEMI[rootName];
 
-                let intervals = [0, 4, 7]; // major triad default
+                let intervals = [0, 4, 7];
 
                 if (quality === '' || quality === 'maj') {
                     intervals = [0, 4, 7];
@@ -1032,6 +1241,10 @@
                     intervals = [0, 4, 7, 11, 14];
                 } else if (quality === 'm9') {
                     intervals = [0, 3, 7, 10, 14];
+                } else if (quality === '13') {
+                    intervals = [0, 4, 7, 10, 21];
+                } else if (quality === 'add9') {
+                    intervals = [0, 4, 7, 14];
                 } else if (quality === 'sus4') {
                     intervals = [0, 5, 7];
                 } else if (quality === 'sus2') {
@@ -1040,10 +1253,9 @@
                     return null;
                 }
 
-                // MIDI notes around octave 3-4 for warm piano voicing
                 const midiNotes = [];
                 const bassSemi = (bassName && NOTE_TO_SEMI[bassName] !== undefined) ? NOTE_TO_SEMI[bassName] : root;
-                midiNotes.push(48 + bassSemi); // C3..B3 bass note
+                midiNotes.push(48 + bassSemi);
 
                 intervals.forEach((iv, idx) => {
                     if (idx === 0) return;
@@ -1080,20 +1292,21 @@
                 lang: 'es',
                 bpm: 120,
                 bars: 8,
+                transposeOffset: 0,
                 groove: 'swing',
                 clickOn: true,
                 volume: 0.8,
+                gainBoost: 3.981, // +12 dB
                 isPlaying: false,
-                currentStep: 0, // 0 .. (bars * 16 - 1)
+                currentStep: 0,
                 chords: new Array(32).fill('Cmaj7')
             };
 
-            // Initialize default II-V-I
-            PRESETS.jazz.chords.forEach((c, i) => {
-                for (let k = i; k < 32; k += PRESETS.jazz.chords.length) {
-                    state.chords[k] = c;
-                }
-            });
+            // Default II-V-I progression
+            const DEFAULT_CHORDS = ['Dm7', 'G7', 'Cmaj7', 'A7', 'Dm7', 'G7', 'Cmaj7', 'Cmaj7'];
+            for (let i = 0; i < 32; i++) {
+                state.chords[i] = DEFAULT_CHORDS[i % DEFAULT_CHORDS.length];
+            }
 
             const i18n = {
                 es: {
@@ -1103,16 +1316,18 @@
                     navMetro: 'Metrónomo',
                     play: 'Iniciar',
                     stop: 'Detener',
+                    lblTranspose: 'Transpose',
                     lblBars: 'Compases',
                     lblGroove: 'Ritmo',
                     gOff: 'Off',
                     clickOn: 'Click: ON',
                     clickOff: 'Click: OFF',
                     lblVol: 'Vol',
-                    lblPreset: 'Preset',
-                    pMinor: 'Menor',
-                    lblJazz: 'Jazz (20)',
-                    jazzPlaceholder: '— Standard —',
+                    lblJazz: 'Progresiones conocidas',
+                    jazzPlaceholder: '— Progresiones conocidas —',
+                    grpJazz: 'Jazz Standards (20)',
+                    grpLofi: 'Lo-Fi Beats (10)',
+                    grpJapanese: 'Música Japonesa (10)',
                     readyMsg: 'Listo · Edita cualquier acorde en vivo',
                     kbHint: 'Espacio: Iniciar/Detener',
                     invalidChord: 'Acorde no válido'
@@ -1124,16 +1339,18 @@
                     navMetro: 'Metronome',
                     play: 'Start',
                     stop: 'Stop',
+                    lblTranspose: 'Transpose',
                     lblBars: 'Bars',
                     lblGroove: 'Groove',
                     gOff: 'Off',
                     clickOn: 'Click: ON',
                     clickOff: 'Click: OFF',
                     lblVol: 'Vol',
-                    lblPreset: 'Preset',
-                    pMinor: 'Minor',
-                    lblJazz: 'Jazz (20)',
-                    jazzPlaceholder: '— Standard —',
+                    lblJazz: 'Known progressions',
+                    jazzPlaceholder: '— Known progressions —',
+                    grpJazz: 'Jazz Standards (20)',
+                    grpLofi: 'Lo-Fi Beats (10)',
+                    grpJapanese: 'Japanese Music (10)',
                     readyMsg: 'Ready · Edit any chord live',
                     kbHint: 'Space: Start/Stop',
                     invalidChord: 'Invalid chord'
@@ -1147,12 +1364,14 @@
             /* ================= DOM REFERENCES ================= */
             const playBtn = document.getElementById('playBtn');
             const bpmInput = document.getElementById('bpmInput');
+            const trDownBtn = document.getElementById('trDownBtn');
+            const trReadout = document.getElementById('trReadout');
+            const trUpBtn = document.getElementById('trUpBtn');
             const barsSelect = document.getElementById('barsSelect');
             const grooveSelect = document.getElementById('grooveSelect');
             const clickToggle = document.getElementById('clickToggle');
             const volSlider = document.getElementById('volSlider');
             const volVal = document.getElementById('volVal');
-            const presetSelect = document.getElementById('presetSelect');
             const jazzSelect = document.getElementById('jazzSelect');
             const chordGrid = document.getElementById('chordGrid');
             const barBadge = document.getElementById('barBadge');
@@ -1176,7 +1395,7 @@
                     audioCtx = new AudioContextClass();
 
                     masterGain = audioCtx.createGain();
-                    masterGain.gain.setValueAtTime(state.volume, audioCtx.currentTime);
+                    masterGain.gain.setValueAtTime(state.volume * state.gainBoost, audioCtx.currentTime);
 
                     masterCompressor = audioCtx.createDynamicsCompressor();
                     masterCompressor.threshold.setValueAtTime(-12, audioCtx.currentTime);
@@ -1202,7 +1421,7 @@
             function playPianoChord(midiNotes, time, durationSec) {
                 if (!audioCtx || !masterGain || !midiNotes || !midiNotes.length) return;
                 const safeTime = Math.max(time, audioCtx.currentTime);
-                const noteGainLevel = 0.14 / Math.max(1, Math.sqrt(midiNotes.length));
+                const noteGainLevel = 0.08 / Math.max(1, Math.sqrt(midiNotes.length));
 
                 midiNotes.forEach(midi => {
                     const freq = midiToFreq(midi);
@@ -1249,7 +1468,7 @@
                 osc.frequency.exponentialRampToValueAtTime(isDownbeat ? 1200 : 820, safeTime + 0.015);
 
                 gain.gain.setValueAtTime(0.0001, safeTime);
-                gain.gain.linearRampToValueAtTime(isDownbeat ? 0.38 : 0.22, safeTime + 0.001);
+                gain.gain.linearRampToValueAtTime(isDownbeat ? 0.22 : 0.12, safeTime + 0.001);
                 gain.gain.exponentialRampToValueAtTime(0.0001, safeTime + 0.036);
 
                 osc.connect(gain);
@@ -1266,7 +1485,7 @@
                 osc.frequency.setValueAtTime(145, safeTime);
                 osc.frequency.exponentialRampToValueAtTime(44, safeTime + 0.08);
                 gain.gain.setValueAtTime(0.0001, safeTime);
-                gain.gain.linearRampToValueAtTime(0.65, safeTime + 0.002);
+                gain.gain.linearRampToValueAtTime(0.32, safeTime + 0.002);
                 gain.gain.exponentialRampToValueAtTime(0.0001, safeTime + 0.26);
                 osc.connect(gain);
                 gain.connect(masterGain);
@@ -1285,7 +1504,7 @@
                 bp.Q.setValueAtTime(0.9, safeTime);
                 const ng = audioCtx.createGain();
                 ng.gain.setValueAtTime(0.0001, safeTime);
-                ng.gain.linearRampToValueAtTime(0.32, safeTime + 0.002);
+                ng.gain.linearRampToValueAtTime(0.18, safeTime + 0.002);
                 ng.gain.exponentialRampToValueAtTime(0.0001, safeTime + 0.14);
                 noise.connect(bp);
                 bp.connect(ng);
@@ -1304,7 +1523,7 @@
                 hp.frequency.setValueAtTime(7000, safeTime);
                 const hg = audioCtx.createGain();
                 hg.gain.setValueAtTime(0.0001, safeTime);
-                hg.gain.linearRampToValueAtTime(0.14, safeTime + 0.001);
+                hg.gain.linearRampToValueAtTime(0.08, safeTime + 0.001);
                 hg.gain.exponentialRampToValueAtTime(0.0001, safeTime + 0.045);
                 noise.connect(hp);
                 hp.connect(hg);
@@ -1341,7 +1560,6 @@
                 const stepInBar = globalStep % 16;
                 const sixteenthSec = (60.0 / state.bpm) * 0.25;
 
-                // Trigger piano chord at start of bar (beat 1)
                 if (stepInBar === 0) {
                     const parsed = parseChord(state.chords[barIdx]);
                     if (parsed) {
@@ -1349,7 +1567,6 @@
                     }
                 }
 
-                // Trigger DAW click on quarter notes
                 if (stepInBar % 4 === 0) {
                     const beatIdx = stepInBar / 4;
                     playDawClick(time, beatIdx === 0);
@@ -1357,7 +1574,6 @@
                     scheduleVisual(barIdx, beatIdx, delayMs);
                 }
 
-                // Trigger canned drums
                 const g = GROOVES[state.groove] || GROOVES.off;
                 if (g.k[stepInBar]) playKick(time);
                 if (g.s[stepInBar]) playSnare(time);
@@ -1402,6 +1618,35 @@
             }
 
             /* ================= UI BUILDERS ================= */
+            function updateTransposeUI() {
+                const off = state.transposeOffset;
+                trReadout.textContent = off > 0 ? `+${off} ST` : `${off} ST`;
+                trReadout.classList.toggle('is-shifted', off !== 0);
+            }
+
+            function applyTransposeDelta(delta) {
+                if (!delta) return;
+                state.transposeOffset += delta;
+                for (let i = 0; i < state.chords.length; i++) {
+                    state.chords[i] = transposeChordSymbol(state.chords[i], delta);
+                }
+                updateTransposeUI();
+
+                // Update inputs & parsed chord tones live without losing playback
+                const cells = chordGrid.querySelectorAll('.bar-cell');
+                cells.forEach((cell, i) => {
+                    const input = cell.querySelector('.chord-input');
+                    const notesEl = cell.querySelector('.chord-notes');
+                    if (input) input.value = state.chords[i] || '';
+                    updateCellValidation(cell, notesEl, state.chords[i] || '');
+                });
+            }
+
+            function resetTranspose() {
+                if (state.transposeOffset === 0) return;
+                applyTransposeDelta(-state.transposeOffset);
+            }
+
             function updateCellValidation(cell, notesEl, symbol) {
                 const parsed = parseChord(symbol);
                 if (parsed) {
@@ -1452,52 +1697,53 @@
             }
 
             function setBpm(val) {
-                const clamped = Math.max(40, Math.min(240, Math.round(Number(val) || 120)));
+                const clamped = Math.max(40, Math.min(260, Math.round(Number(val) || 120)));
                 state.bpm = clamped;
                 bpmInput.value = clamped;
             }
 
             function populateJazzStandards() {
                 jazzSelect.innerHTML = `<option value="">${t('jazzPlaceholder')}</option>`;
-                JAZZ_STANDARDS.forEach(std => {
-                    const opt = document.createElement('option');
-                    opt.value = std.id;
-                    opt.textContent = std.name;
-                    jazzSelect.appendChild(opt);
+
+                const groups = [
+                    { labelKey: 'grpJazz', items: JAZZ_STANDARDS },
+                    { labelKey: 'grpLofi', items: LOFI_PROGRESSIONS },
+                    { labelKey: 'grpJapanese', items: JAPANESE_PROGRESSIONS }
+                ];
+
+                groups.forEach(group => {
+                    const optgroup = document.createElement('optgroup');
+                    optgroup.dataset.i18nLabel = group.labelKey;
+                    optgroup.label = t(group.labelKey);
+
+                    group.items.forEach(std => {
+                        const opt = document.createElement('option');
+                        opt.value = std.id;
+                        opt.textContent = std.name;
+                        optgroup.appendChild(opt);
+                    });
+
+                    jazzSelect.appendChild(optgroup);
                 });
             }
 
-            function applyPreset(name) {
-                const preset = PRESETS[name];
-                if (!preset) return;
-                state.bars = preset.bars;
-                barsSelect.value = String(preset.bars);
-                setBpm(preset.bpm);
-                state.groove = preset.groove;
-                grooveSelect.value = preset.groove;
-                for (let i = 0; i < 32; i++) {
-                    state.chords[i] = preset.chords[i % preset.chords.length];
-                }
-                jazzSelect.value = '';
-                state.currentStep = 0;
-                renderChordGrid();
-                nowPlayingLabel.textContent = t('readyMsg');
-            }
-
             function applyJazzStandard(id) {
-                const std = JAZZ_STANDARDS.find(s => s.id === id);
+                const std = ALL_KNOWN_PROGRESSIONS.find(s => s.id === id);
                 if (!std) return;
                 state.bars = std.bars;
                 barsSelect.value = String(std.bars);
                 setBpm(std.bpm);
                 state.groove = std.groove;
                 grooveSelect.value = std.groove;
+                state.transposeOffset = 0;
+                updateTransposeUI();
                 for (let i = 0; i < 32; i++) {
                     state.chords[i] = std.chords[i % std.chords.length] || '';
                 }
                 state.currentStep = 0;
                 renderChordGrid();
                 nowPlayingLabel.textContent = `${std.name} · ${std.bars} Bars · ${std.bpm} BPM`;
+                jazzSelect.value = '';
             }
 
             function applyLanguage() {
@@ -1519,6 +1765,13 @@
                     jazzSelect.options[0].textContent = t('jazzPlaceholder');
                 }
 
+                jazzSelect.querySelectorAll('optgroup').forEach(og => {
+                    const key = og.dataset.i18nLabel;
+                    if (key && i18n[state.lang][key] !== undefined) {
+                        og.label = i18n[state.lang][key];
+                    }
+                });
+
                 chordGrid.querySelectorAll('.bar-cell').forEach((cell, idx) => {
                     const notesEl = cell.querySelector('.chord-notes');
                     updateCellValidation(cell, notesEl, state.chords[idx] || '');
@@ -1528,9 +1781,13 @@
             /* ================= EVENTS ================= */
             playBtn.addEventListener('click', togglePlay);
             bpmInput.addEventListener('change', (e) => setBpm(e.target.value));
-            document.querySelectorAll('.step-btn').forEach(btn => {
+            document.querySelectorAll('[data-step]').forEach(btn => {
                 btn.addEventListener('click', () => setBpm(state.bpm + Number(btn.dataset.step)));
             });
+
+            trDownBtn.addEventListener('click', () => applyTransposeDelta(-1));
+            trUpBtn.addEventListener('click', () => applyTransposeDelta(1));
+            trReadout.addEventListener('click', resetTranspose);
 
             barsSelect.addEventListener('change', (e) => {
                 state.bars = Number(e.target.value);
@@ -1553,12 +1810,8 @@
                 state.volume = v / 100;
                 volVal.textContent = `${v}%`;
                 if (masterGain && audioCtx) {
-                    masterGain.gain.setValueAtTime(state.volume, audioCtx.currentTime);
+                    masterGain.gain.setValueAtTime(state.volume * state.gainBoost, audioCtx.currentTime);
                 }
-            });
-
-            presetSelect.addEventListener('change', (e) => {
-                applyPreset(e.target.value);
             });
 
             jazzSelect.addEventListener('change', (e) => {
@@ -1580,6 +1833,7 @@
 
             /* ================= INIT ================= */
             setBpm(state.bpm);
+            updateTransposeUI();
             populateJazzStandards();
             renderChordGrid();
         })();
