@@ -3,490 +3,671 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Music Lessons | Marco Montero — Guitar, Composition & Production</title>
-  <meta name="description" content="In-person electric guitar, music composition, and audio production lessons with Marco Montero in San Ramón, Alajuela, Costa Rica.">
+  <title>Music Lessons | Marco Montero — Guitar, Composition &amp; Production</title>
+  <meta name="description" content="In-person electric guitar, composition, and music production lessons with Marco Montero in San Ramón, Alajuela, Costa Rica.">
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="apple-touch-icon" href="../logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
-      --bg-dark: #040608;
-      --bg-surface: #0c1218;
-      --bg-card: #101720;
-      --electric-blue: #1a85ff;
-      --electric-glow: rgba(26, 133, 255, 0.25);
-      --silver: #f3f5f8;
-      --muted: #9aa6b5;
-      --border-subtle: rgba(255, 255, 255, 0.1);
-      --border-accent: rgba(26, 133, 255, 0.4);
-      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --bg: #111417;             /* Fog Charcoal */
+      --bg-deep: #0b0d0f;
+      --bg-panel: #15191d;
+
+      --moss: #4A5D53;           /* Moss Green */
+      --stage-blue: #1F3044;     /* Stage Blue */
+      --amber: #C88E4A;          /* Butterscotch Amber */
+      --bone: #E8E4DC;           /* Bone Paper */
+      --muted: #a3a8ad;
+      --concrete: #6B7278;       /* Concrete Gray */
+
+      --line: rgba(232, 228, 220, 0.22);
+      --line-strong: rgba(232, 228, 220, 0.45);
+
+      --font-display: 'Archivo', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      --snap: all 0.16s linear;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+      border-radius: 0;
     }
 
     html {
       scroll-behavior: smooth;
+      font-size: 16px;
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--silver);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.55;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--bone);
+      line-height: 1.6;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .font-display {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 2px;
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
       text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
-    a {
-      color: var(--electric-blue);
-      text-decoration: none;
-      transition: var(--transition);
-    }
-
-    a:hover {
-      color: #60a5fa;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* COMPACT NAV */
+    /* UTILITARIAN NAVIGATION */
     nav {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 100;
-      background: rgba(4, 6, 8, 0.9);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 14px 0;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      z-index: 1000;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
     }
 
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
+    .nav-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--silver);
-      font-family: 'Cinzel', serif;
+      padding: 0 22px;
+      text-decoration: none;
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 3px;
+      letter-spacing: 0.08em;
+      border-right: 1px solid var(--line);
+      transition: var(--snap);
     }
 
-    .brand img {
+    .nav-brand:hover {
+      background: var(--bone);
+      color: var(--bg-deep);
+    }
+
+    .nav-brand img {
       height: 24px;
       width: auto;
     }
 
-    .nav-menu {
+    .nav-brand:hover img {
+      filter: invert(1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+    }
+
+    .nav-links a {
       display: flex;
       align-items: center;
-      gap: 20px;
-    }
-
-    .nav-menu a {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
+      padding: 0 18px;
       color: var(--muted);
-    }
-
-    .nav-menu a:hover {
-      color: #fff;
-    }
-
-    .lang-pill {
-      font-family: 'Cinzel', serif;
-      font-size: 0.74rem !important;
-      font-weight: 600;
-      border: 1px solid var(--border-accent);
-      padding: 5px 10px;
-      color: var(--silver) !important;
-      background: rgba(26, 133, 255, 0.08);
-    }
-
-    .lang-pill:hover {
-      background: var(--electric-blue);
-      color: #fff !important;
-    }
-
-    .btn-nav {
-      border: 1px solid var(--border-accent);
-      padding: 6px 14px;
-      color: #fff !important;
-      background: rgba(26, 133, 255, 0.08);
-    }
-
-    .btn-nav:hover {
-      background: var(--electric-blue);
-    }
-
-    /* COMPACT HERO */
-    .hero {
-      padding: 48px 0 40px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: radial-gradient(circle at 85% 20%, rgba(26, 133, 255, 0.09) 0%, transparent 55%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--electric-blue);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 2.5px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      border-right: 1px solid var(--line);
+      transition: var(--snap);
+      white-space: nowrap;
     }
 
-    .hero h1 {
-      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
-      line-height: 1.15;
-      color: #fff;
-      margin-bottom: 14px;
+    .nav-links a:hover {
+      background: var(--amber);
+      color: var(--bg-deep);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .nav-actions a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-left: 1px solid var(--line);
+      transition: var(--snap);
+      white-space: nowrap;
+    }
+
+    .lang-switch {
+      width: 56px;
+      color: var(--amber);
+    }
+
+    .lang-switch:hover {
+      background: var(--amber);
+      color: var(--bg-deep);
+    }
+
+    .btn-nav-home {
+      color: var(--bone);
+    }
+
+    .btn-nav-home:hover {
+      background: var(--bone);
+      color: var(--bg-deep);
+    }
+
+    /* SPLIT BRUTALIST HERO */
+    header {
+      margin-top: 56px;
+      border-bottom: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .hero-left {
+      padding: 48px 5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line-strong);
+      background: var(--bg);
+      gap: 28px;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--amber);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-title-block h1 {
+      font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 18px;
     }
 
     .hero-sub {
       color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 22px;
+      font-size: 0.98rem;
       max-width: 560px;
+      line-height: 1.65;
     }
 
-    .quick-pills {
+    .meta-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      width: fit-content;
     }
 
-    .pill {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      color: var(--silver);
+    .meta-chip {
+      padding: 9px 14px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bone);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+      background: var(--bg-panel);
     }
 
-    .pill i {
-      color: var(--electric-blue);
+    .meta-chip i {
+      color: var(--amber);
     }
 
-    .hero-cta-row {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      width: fit-content;
+    }
+
+    /* UTILITARIAN BUTTONS */
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: var(--snap);
+      cursor: pointer;
     }
 
     .btn-primary {
-      background: var(--electric-blue);
-      color: #fff;
-      font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      padding: 12px 22px;
-      border: 1px solid var(--electric-blue);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      background: var(--amber);
+      color: var(--bg-deep);
+      border: 1px solid var(--amber);
     }
 
     .btn-primary:hover {
+      background: var(--bone);
+      border-color: var(--bone);
+      color: var(--bg-deep);
+    }
+
+    .btn-outline {
       background: transparent;
-      color: #fff;
-      box-shadow: 0 0 20px var(--electric-glow);
+      color: var(--bone);
+      border: 1px solid var(--line-strong);
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--silver);
-      font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      padding: 12px 22px;
-      border: 1px solid var(--border-subtle);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .hero-actions .btn-primary,
+    .hero-actions .btn-outline {
+      border-top: 0;
+      border-left: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--electric-blue);
-      color: #fff;
+    .btn-outline:hover {
+      background: var(--bone);
+      color: var(--bg-deep);
+      border-color: var(--bone);
     }
 
-    .hero-img-box {
-      height: 330px;
-      border: 1px solid var(--border-accent);
+    .hero-right {
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-photo {
+      flex: 1;
+      min-height: 360px;
       overflow: hidden;
       position: relative;
     }
 
-    .hero-img-box img {
+    .hero-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
+      filter: grayscale(35%) contrast(1.08);
       display: block;
     }
 
-    /* MAIN BENTO GRID */
-    .bento-section {
-      padding: 44px 0;
-      border-bottom: 1px solid var(--border-subtle);
+    /* SECTIONS */
+    section.band {
+      border-bottom: 1px solid var(--line-strong);
     }
 
-    .bento-grid {
+    .section-bar {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 20px;
+      grid-template-columns: 1fr auto;
+      align-items: stretch;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-deep);
     }
 
-    .bento-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 24px;
+    .section-title-wrap {
+      padding: 18px 28px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--bone);
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--concrete);
+      text-transform: uppercase;
+    }
+
+    /* BENTO: AREAS & INSTRUCTOR */
+    .program-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .areas-panel {
+      border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: var(--transition);
     }
 
-    .bento-card:hover {
-      border-color: var(--border-accent);
-    }
-
-    .card-label {
-      font-size: 0.72rem;
-      letter-spacing: 2.2px;
-      color: var(--electric-blue);
+    .panel-head {
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-panel);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--amber);
       text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 10px;
-      display: block;
     }
 
-    .bento-card h2 {
-      font-size: 1.15rem;
-      color: #fff;
-      margin-bottom: 14px;
-    }
-
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-12 { grid-column: span 12; }
-
-    .tags-grid {
+    .areas-subgrid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      flex: 1;
     }
 
     .service-chip {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 10px 12px;
-      font-size: 0.85rem;
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      transition: var(--snap);
+    }
+
+    .service-chip:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .service-chip.full-span {
+      grid-column: span 2;
+      border-right: 0;
+      border-bottom: 0;
+    }
+
+    .service-chip:hover {
+      background: var(--bg-panel);
     }
 
     .service-chip strong {
       display: block;
-      color: #fff;
-      font-size: 0.86rem;
-      margin-bottom: 2px;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 6px;
     }
 
     .service-chip span {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
       display: block;
     }
 
-    /* INSTRUCTOR CARD */
+    /* INSTRUCTOR */
+    .docente-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+    }
+
+    .docente-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      flex: 1;
+    }
+
     .docente-flex {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       align-items: flex-start;
-      margin-bottom: 12px;
     }
 
     .docente-avatar {
-      width: 84px;
-      height: 84px;
+      width: 96px;
+      height: 96px;
       object-fit: cover;
       object-position: center 15%;
-      border: 1px solid var(--border-accent);
+      border: 1px solid var(--line-strong);
       flex-shrink: 0;
+      filter: grayscale(25%) contrast(1.06);
+    }
+
+    .docente-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 8px;
+      line-height: 1;
     }
 
     .docente-bio {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.6;
+    }
+
+    .docente-bio strong {
+      color: var(--bone);
     }
 
     .docente-badge {
-      background: rgba(26, 133, 255, 0.08);
-      border-left: 2px solid var(--electric-blue);
-      padding: 8px 12px;
-      font-size: 0.78rem;
-      color: var(--silver);
+      padding: 14px 18px;
+      background: rgba(74, 93, 83, 0.22);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--amber);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bone);
     }
 
-    /* 5-PILLAR METHODOLOGY */
+    /* 5 PILLARS */
     .focus-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
     }
 
     .focus-mini {
-      background: var(--bg-card);
-      padding: 14px;
-      border-top: 2px solid var(--electric-blue);
+      padding: 24px 20px;
+      border-right: 1px solid var(--line);
+      background: var(--bg);
+      transition: var(--snap);
+    }
+
+    .focus-mini:last-child {
+      border-right: 0;
+    }
+
+    .focus-mini:hover {
+      background: var(--bg-panel);
+    }
+
+    .focus-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--amber);
+      letter-spacing: 0.14em;
+      display: block;
+      margin-bottom: 8px;
     }
 
     .focus-mini strong {
       display: block;
-      font-size: 0.82rem;
-      color: #fff;
-      margin-bottom: 4px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 6px;
     }
 
     .focus-mini p {
-      font-size: 0.77rem;
+      font-size: 0.83rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    /* RATES & INTERACTIVE GUIDELINES */
-    .bottom-section {
-      padding: 44px 0 56px;
-    }
-
+    /* RATES & POLICIES */
     .split-layout {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
-      gap: 28px;
-      align-items: start;
     }
 
-    .rates-stack {
+    .rates-panel {
+      border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 14px;
+      background: var(--bg);
     }
 
     .rate-row {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 16px 20px;
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      transition: var(--snap);
+    }
+
+    .rate-row:hover {
+      background: var(--bg-panel);
     }
 
     .rate-row.featured {
-      border-color: var(--electric-blue);
-      background: linear-gradient(90deg, rgba(26, 133, 255, 0.12) 0%, var(--bg-surface) 100%);
+      background: var(--stage-blue);
+    }
+
+    .rate-row.featured:hover {
+      background: var(--amber);
+      color: var(--bg-deep);
+    }
+
+    .rate-row.featured:hover .rate-info span,
+    .rate-row.featured:hover .rate-price,
+    .rate-row.featured:hover .rate-badge {
+      color: var(--bg-deep);
+    }
+
+    .rate-badge {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 4px;
     }
 
     .rate-info strong {
       display: block;
-      font-family: 'Cinzel', serif;
-      font-size: 0.9rem;
-      color: #fff;
-      letter-spacing: 1px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      line-height: 1.1;
     }
 
     .rate-info span {
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     .rate-price {
-      font-family: 'Cinzel', serif;
+      font-family: var(--font-mono);
       font-size: 1.35rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--bone);
       white-space: nowrap;
     }
 
     .schedule-note {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.82rem;
+      padding: 22px 26px;
+      background: var(--bg-panel);
+      font-size: 0.86rem;
       color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
     }
 
-    /* POLICY ACCORDION */
-    .accordion {
+    .schedule-note strong {
+      color: var(--bone);
+    }
+
+    /* POLICIES ACCORDION */
+    .policies-panel {
+      background: var(--bg);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 14px;
     }
 
     details {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      transition: var(--snap);
+    }
+
+    details:last-child {
+      border-bottom: 0;
     }
 
     details[open] {
-      border-color: var(--border-accent);
+      background: var(--bg-panel);
     }
 
     summary {
-      padding: 14px 18px;
+      padding: 18px 26px;
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'Cinzel', serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 1.2px;
-      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--bone);
       user-select: none;
     }
 
@@ -496,11 +677,10 @@
 
     summary::after {
       content: "+";
-      color: var(--electric-blue);
-      font-family: 'Inter', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 400;
-      transition: transform 0.2s ease;
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
     }
 
     details[open] summary::after {
@@ -508,11 +688,15 @@
     }
 
     .details-body {
-      padding: 0 18px 16px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      padding-top: 12px;
+      padding: 14px 26px 22px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      line-height: 1.6;
+    }
+
+    .details-body strong {
+      color: var(--bone);
     }
 
     .details-body ul {
@@ -523,52 +707,91 @@
       margin-bottom: 6px;
     }
 
-    /* COMPACT FOOTER */
+    /* FOOTER */
     footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 28px 0;
-      background: #020305;
-      font-size: 0.8rem;
-      color: var(--muted);
+      padding: 40px 5%;
+      background: var(--bg-deep);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
     }
 
-    .footer-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--concrete);
+      text-transform: uppercase;
+    }
+
+    .footer-logo {
+      max-width: 120px;
+      opacity: 0.85;
+      justify-self: center;
     }
 
     .footer-links {
       display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-size: 0.75rem;
+      letter-spacing: 0.1em;
     }
 
-    @media (max-width: 960px) {
-      .hero-grid, .split-layout {
+    .footer-links a {
+      color: var(--bone);
+      text-decoration: none;
+      transition: var(--snap);
+    }
+
+    .footer-links a:hover {
+      color: var(--amber);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      header, .program-grid, .split-layout {
         grid-template-columns: 1fr;
       }
-      .span-7, .span-5 {
-        grid-column: span 12;
+      .hero-left, .areas-panel, .rates-panel {
+        border-right: 0;
+        border-bottom: 1px solid var(--line-strong);
       }
       .focus-row {
         grid-template-columns: repeat(2, 1fr);
       }
+      .focus-mini {
+        border-bottom: 1px solid var(--line);
+      }
     }
 
-    @media (max-width: 600px) {
-      .nav-menu a:not(.btn-nav):not(.lang-pill) {
+    @media (max-width: 768px) {
+      .nav-links {
         display: none;
       }
-      .tags-grid, .focus-row {
+      nav {
+        grid-template-columns: 1fr auto;
+      }
+      .areas-subgrid, .focus-row {
         grid-template-columns: 1fr;
       }
-      .hero-img-box {
-        height: 260px;
+      .service-chip, .service-chip.full-span, .focus-mini {
+        grid-column: span 1;
+        border-right: 0;
+      }
+      .hero-photo {
+        min-height: 260px;
+      }
+      footer {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .footer-links {
+        justify-content: center;
       }
     }
   </style>
@@ -577,236 +800,256 @@
 
   <!-- NAVIGATION -->
   <nav>
-    <div class="container nav-inner">
-      <a href="../en.html" class="brand">
-        <img src="../logo.png" alt="Marco Montero">
-        <span>MARCO MONTERO</span>
-      </a>
-      <div class="nav-menu">
-        <a href="#program">Program</a>
-        <a href="#rates">Rates & Policies</a>
-        <a href="index.html" class="lang-pill" title="Versión en Español">ES</a>
-        <a href="../en.html" class="btn-nav">← Main Site</a>
-      </div>
+    <a href="../en.html" class="nav-brand">
+      <img src="../logo.png" alt="Marco Montero">
+      <span>MARCO MONTERO</span>
+    </a>
+    <div class="nav-links">
+      <a href="#program">Program</a>
+      <a href="#rates">Rates &amp; Policies</a>
+      <a href="../metronome.html">Metronome</a>
+    </div>
+    <div class="nav-actions">
+      <a href="index.html" class="lang-switch" title="Versión en español">ES</a>
+      <a href="../en.html" class="btn-nav-home">← Main Site</a>
     </div>
   </nav>
 
-  <!-- VIEW 1: COMPACT HERO -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="kicker"><i class="fas fa-sliders"></i> In-Person Music Instruction</span>
-        <h1>Guitar, Composition & Production</h1>
-        <p class="hero-sub">
-          One-on-one studio sessions designed to develop technical precision, harmonic fluency, creative identity, and real-world recording workflows.
-        </p>
+  <!-- SPLIT HERO -->
+  <header>
+    <div class="hero-left">
+      <div class="hero-meta-bar">
+        <span>In-Person Music Training</span>
+        <span>San Ramón, Costa Rica</span>
+      </div>
 
-        <div class="quick-pills">
-          <span class="pill"><i class="fas fa-location-dot"></i> Private Studio in San Ramón, Alajuela</span>
-          <span class="pill"><i class="fas fa-clock"></i> Mon – Fri • 1:00 p.m. to 7:00 p.m.</span>
-          <span class="pill"><i class="fas fa-language"></i> English & Spanish</span>
+      <div class="hero-title-block">
+        <h1>Guitar,<br>Composition &amp;<br>Production</h1>
+        <p class="hero-sub">
+          One-on-one sessions in a private studio designed to build technical command, harmonic vocabulary, compositional identity, and real-world recording workflow.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div class="meta-strip">
+          <span class="meta-chip"><i class="fas fa-location-dot"></i> Studio in San Ramón, Alajuela</span>
+          <span class="meta-chip"><i class="fas fa-clock"></i> Mon – Fri • 1:00 p.m. to 7:00 p.m.</span>
+          <span class="meta-chip"><i class="fas fa-language"></i> English &amp; Spanish</span>
         </div>
 
-        <div class="hero-cta-row">
+        <div class="hero-actions">
           <a href="https://wa.me/50689515856" target="_blank" class="btn-primary">
-            <i class="fab fa-whatsapp"></i> BOOK VIA WHATSAPP
+            <i class="fab fa-whatsapp"></i> Book via WhatsApp
           </a>
-          <a href="mailto:marcomc2994@gmail.com?subject=Music%20Lessons%20Inquiry%20-%20Marco%20Montero" class="btn-ghost">
-            <i class="fas fa-envelope"></i> MARCOMC2994@GMAIL.COM
+          <a href="mailto:marcomc2994@gmail.com?subject=Music%20Lessons%20Inquiry%20-%20Marco%20Montero" class="btn-outline">
+            <i class="fas fa-envelope"></i> marcomc2994@gmail.com
           </a>
         </div>
       </div>
+    </div>
 
-      <div class="hero-img-box">
+    <div class="hero-right">
+      <div class="hero-photo">
         <img src="../marco1.webp" alt="Marco Montero — Guitar, Composition & Production Lessons">
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- VIEW 2: BENTO GRID (AREAS + INSTRUCTOR + METHODOLOGY) -->
-  <section id="program" class="bento-section">
-    <div class="container bento-grid">
+  <main>
 
-      <!-- AREAS OF STUDY -->
-      <div class="bento-card span-7">
-        <div>
-          <span class="card-label">Tailored Curriculum</span>
-          <h2>Areas of Study</h2>
-          <div class="tags-grid">
+    <!-- PROGRAM: AREAS + INSTRUCTOR + 5 PILLARS -->
+    <section id="program" class="band">
+      <div class="section-bar">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Program</h2>
+          <span class="section-sub">Custom curriculum &amp; methodology</span>
+        </div>
+      </div>
+
+      <div class="program-grid">
+        <!-- STUDY AREAS -->
+        <div class="areas-panel">
+          <div class="panel-head">Study Areas</div>
+          <div class="areas-subgrid">
             <div class="service-chip">
-              <strong>Electric & Acoustic Guitar</strong>
+              <strong>Electric &amp; Acoustic Guitar</strong>
               <span>Technique, phrasing, improvisation, and tone design.</span>
             </div>
             <div class="service-chip">
-              <strong>Composition & Arranging</strong>
+              <strong>Composition &amp; Arranging</strong>
               <span>Song structures, modern harmony, and odd time signatures.</span>
             </div>
             <div class="service-chip">
-              <strong>Music Production & Audio (DAW)</strong>
-              <span>Cubase workflows, guitar tracking, editing, and mixing.</span>
+              <strong>Production &amp; Audio (DAW)</strong>
+              <span>Recording in Cubase, editing, mixing, and sonic decision-making.</span>
             </div>
             <div class="service-chip">
               <strong>Applied Music Theory</strong>
-              <span>Sight-reading, ear training, and rhythmic analysis.</span>
+              <span>Reading, ear training, and rhythmic analysis.</span>
             </div>
-            <div class="service-chip" style="grid-column: span 2;">
-              <strong>Fluency & Creative Breakthroughs</strong>
-              <span>Practical strategies to overcome technical plateaus or writer's block and finish original projects.</span>
+            <div class="service-chip full-span">
+              <strong>Fluency &amp; Creative Breakthroughs</strong>
+              <span>Practical strategies to overcome technical or writing plateaus and finish original projects.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSTRUCTOR -->
+        <div class="docente-panel">
+          <div class="panel-head">Instructor</div>
+          <div class="docente-body">
+            <div>
+              <div class="docente-flex">
+                <img src="../marco3.webp" alt="Marco Montero" class="docente-avatar">
+                <div>
+                  <h3 class="docente-name">Marco Montero</h3>
+                  <p class="docente-bio">
+                    Composer, electric guitarist, bassist, and producer active since 2021. Solo artist and member of <strong>Terciopelo</strong>, with multiple <strong>ACAM Awards</strong> nominations for releases including <em>New Adventures</em>, <em>Entre Mareas</em>, <em>Ecos de Anochecer</em>, and <em>Renacer</em>.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="docente-badge">
+              <i class="fas fa-award" style="color: var(--amber); margin-right: 6px;"></i>
+              Graduated with honors in Sound Engineering — ULACIT (2025)
             </div>
           </div>
         </div>
       </div>
 
-      <!-- INSTRUCTOR -->
-      <div class="bento-card span-5">
-        <div>
-          <span class="card-label">Instructor</span>
-          <h2>Marco Montero</h2>
-          <div class="docente-flex">
-            <img src="../marco3.webp" alt="Marco Montero" class="docente-avatar">
-            <p class="docente-bio">
-              Composer, electric guitarist, bassist, and producer active since 2021. Solo artist and member of progressive instrumental band <strong>Terciopelo</strong>, with multiple <strong>ACAM Awards</strong> nominations for releases including <em>New Adventures</em>, <em>Entre Mareas</em>, <em>Ecos de Anochecer</em>, and <em>Renacer</em>.
-            </p>
-          </div>
+      <!-- 5 PILLARS -->
+      <div class="panel-head" style="border-bottom: 1px solid var(--line);">5 Working Pillars</div>
+      <div class="focus-row">
+        <div class="focus-mini">
+          <span class="focus-num">01</span>
+          <strong>Creation</strong>
+          <p>Intentional improvisation and developing original material.</p>
         </div>
-        <div class="docente-badge">
-          <i class="fas fa-award" style="color: var(--electric-blue); margin-right: 6px;"></i>
-          Graduated with Honors in Sound Engineering — ULACIT (2025)
+        <div class="focus-mini">
+          <span class="focus-num">02</span>
+          <strong>Instrument &amp; Tone</strong>
+          <p>Signal chain, basic setup, amplification, and impulse responses (IR).</p>
+        </div>
+        <div class="focus-mini">
+          <span class="focus-num">03</span>
+          <strong>Applied Theory</strong>
+          <p>Harmony and reading brought straight to the guitar and DAW.</p>
+        </div>
+        <div class="focus-mini">
+          <span class="focus-num">04</span>
+          <strong>Practice Method</strong>
+          <p>Efficient home routines with clear, measurable goals.</p>
+        </div>
+        <div class="focus-mini">
+          <span class="focus-num">05</span>
+          <strong>Recording &amp; Tightness</strong>
+          <p>Rhythmic precision over backing tracks and real multitrack sessions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RATES & POLICIES -->
+    <section id="rates" class="band">
+      <div class="section-bar">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Schedule &amp; Rates</h2>
+          <span class="section-sub">Investment, availability &amp; guidelines</span>
         </div>
       </div>
 
-      <!-- 5 METHODOLOGY PILLARS -->
-      <div class="bento-card span-12">
-        <span class="card-label">Comprehensive Approach</span>
-        <h2>5 Pillars of Instruction</h2>
-        <div class="focus-row">
-          <div class="focus-mini">
-            <strong>01. Creation</strong>
-            <p>Intentional improvisation and original material development.</p>
-          </div>
-          <div class="focus-mini">
-            <strong>02. Instrument & Tone</strong>
-            <p>Signal chain, basic setup, amplification, and impulse responses (IRs).</p>
-          </div>
-          <div class="focus-mini">
-            <strong>03. Applied Theory</strong>
-            <p>Harmony and rhythmic reading applied directly to guitar and DAW.</p>
-          </div>
-          <div class="focus-mini">
-            <strong>04. Practice Methods</strong>
-            <p>Structured home practice routines with clear, measurable goals.</p>
-          </div>
-          <div class="focus-mini">
-            <strong>05. Recording & Ensemble</strong>
-            <p>Rhythmic precision over backing tracks and real multitrack sessions.</p>
-          </div>
-        </div>
-      </div>
+      <div class="split-layout">
+        <!-- RATES -->
+        <div class="rates-panel">
+          <div class="panel-head">Investment &amp; Schedule</div>
 
-    </div>
-  </section>
-
-  <!-- VIEW 3: RATES & INTERACTIVE GUIDELINES -->
-  <section id="rates" class="bottom-section">
-    <div class="container split-layout">
-
-      <!-- LEFT COLUMN: RATES & SCHEDULE -->
-      <div>
-        <span class="card-label">Tuition & Schedule</span>
-        <h2>Schedule & Rates</h2>
-
-        <div class="rates-stack">
           <div class="rate-row">
             <div class="rate-info">
               <strong>Single Session</strong>
-              <span>1 standalone lesson or focused production consultation</span>
+              <span>1 standalone lesson or targeted consultation</span>
             </div>
             <div class="rate-price">₡23,000</div>
           </div>
 
           <div class="rate-row">
             <div class="rate-info">
-              <strong>Bi-Weekly Plan</strong>
-              <span>2 sessions per month (every two weeks)</span>
+              <strong>Biweekly Plan</strong>
+              <span>2 sessions per month (every 15 days)</span>
             </div>
             <div class="rate-price">₡40,000</div>
           </div>
 
           <div class="rate-row featured">
             <div class="rate-info">
-              <strong>Monthly Plan</strong>
-              <span>4 in-studio lessons per month (fixed weekly slot)</span>
+              <span class="rate-badge">Recommended</span>
+              <strong>Regular Monthly Plan</strong>
+              <span>4 in-studio lessons per month (fixed time slot)</span>
             </div>
             <div class="rate-price">₡70,000</div>
           </div>
+
+          <div class="schedule-note">
+            <p style="margin-bottom: 8px;"><strong>Hours:</strong> Monday to Friday, 1:00 p.m. to 7:00 p.m. (Saturdays subject to availability). Location: <strong>San Ramón, Alajuela</strong>.</p>
+            <p><strong>Payments:</strong> Due between the <strong>1st and 5th of each month</strong> (no enrollment fee).</p>
+          </div>
         </div>
 
-        <div class="schedule-note">
-          <p style="margin-bottom: 6px;"><strong style="color: #fff;">Schedule:</strong> Monday to Friday, 1:00 p.m. to 7:00 p.m. (Saturdays subject to availability). Location: <strong>San Ramón, Alajuela</strong>.</p>
-          <p><strong style="color: #fff;">Billing:</strong> Monthly tuition is due between the <strong>1st and 5th of each month</strong> (no registration fee).</p>
-        </div>
-      </div>
+        <!-- POLICIES -->
+        <div class="policies-panel">
+          <div class="panel-head">Policies &amp; Guidelines</div>
 
-      <!-- RIGHT COLUMN: ACCORDION POLICIES -->
-      <div>
-        <span class="card-label">Program Guidelines</span>
-        <h2>Policies & Terms</h2>
-
-        <div class="accordion">
           <details open>
-            <summary>1. Session Length & Punctuality</summary>
+            <summary>1. Session Length &amp; Punctuality</summary>
             <div class="details-body">
               <ul>
-                <li><strong>Duration:</strong> 1 hour for standard lessons, or 1 hour 30 minutes for extended production or repertoire sessions.</li>
-                <li><strong>Punctuality:</strong> Arrivals more than 20 minutes late without prior notice will result in session cancellation without make-up or refund.</li>
+                <li><strong>Duration:</strong> 1 hour for regular sessions, or 1 hour 30 minutes for extended production or repertoire sessions.</li>
+                <li><strong>Punctuality:</strong> Arriving more than 20 minutes late without prior notice results in lesson cancellation with no make-up or refund.</li>
               </ul>
             </div>
           </details>
 
           <details>
-            <summary>2. Cancellations & Temporary Pauses</summary>
+            <summary>2. Cancellations &amp; Temporary Pauses</summary>
             <div class="details-body">
               <ul>
-                <li><strong>By the instructor:</strong> The session will be rescheduled at a mutually convenient time.</li>
-                <li><strong>By the student:</strong> With at least <strong>24 hours' notice</strong>, the session may be rescheduled within the same month. Cancellations under 24 hours are non-refundable and cannot be rescheduled (except in documented emergencies).</li>
-                <li><strong>Pauses:</strong> If a student requests an extended pause (travel, vacation, or personal reasons), a <strong>50% monthly retainer</strong> applies to hold their fixed weekly time slot.</li>
+                <li><strong>By the instructor:</strong> Rescheduled by mutual agreement based on availability.</li>
+                <li><strong>By the student:</strong> With at least <strong>24 hours' notice</strong>, the session is rescheduled within the same month. Shorter notice does not qualify for a make-up (except force majeure).</li>
+                <li><strong>Pauses:</strong> If an open-ended pause is requested (travel, vacation, or personal reasons), <strong>50% of the monthly fee</strong> is required to hold your fixed time slot.</li>
               </ul>
             </div>
           </details>
 
           <details>
-            <summary>3. Holidays & 5-Week Months</summary>
+            <summary>3. Holidays &amp; 5-Week Months</summary>
             <div class="details-body">
               <ul>
-                <li><strong>Holidays:</strong> No regular lessons take place on Costa Rican mandatory paid holidays, Holy Week (Semana Santa), or the final week of December (unless agreed upon in advance for a make-up session).</li>
-                <li><strong>5-week months:</strong> When a calendar month includes a 5th occurrence of your scheduled day, you may choose: (a) an additional lesson for ₡10,000 extra, (b) taking that week off while keeping the 4 monthly lessons, or (c) using it as a make-up session if needed.</li>
+                <li><strong>Holidays:</strong> No lessons are held on Costa Rica's mandatory paid holidays, Easter Week, or the final week of December (unless previously arranged for a make-up).</li>
+                <li><strong>5-week months:</strong> When a month includes a 5th occurrence of your assigned day, you can choose between: (a) an extra lesson for ₡10,000, (b) taking that week off while keeping the 4 monthly lessons, or (c) using it as a make-up slot.</li>
               </ul>
             </div>
           </details>
 
           <details>
-            <summary>4. End-of-Semester Showcases</summary>
+            <summary>4. Showcases &amp; Semester Wrap-Ups</summary>
             <div class="details-body">
-              <p>In July and December (subject to confirmation), optional showcase performances, studio recording sessions, or workshops with fellow musicians are organized to provide real-world live and studio experience.</p>
+              <p>In July and December (subject to confirmation), optional student showcases, studio recording sessions, or workshops with fellow musicians are encouraged to provide real-world practical experience.</p>
             </div>
           </details>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+  </main>
 
-  <!-- COMPACT FOOTER -->
+  <!-- FOOTER -->
   <footer>
-    <div class="container footer-flex">
-      <div>© 2026 Marco Montero • San Ramón, Alajuela, Costa Rica</div>
-      <div class="footer-links">
-        <a href="https://wa.me/50689515856" target="_blank">WhatsApp</a>
-        <a href="https://www.instagram.com/__marcomontero__/" target="_blank">Instagram</a>
-        <a href="https://www.youtube.com/@MarcoMontero" target="_blank">YouTube</a>
-        <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank">Spotify</a>
-        <a href="../en.html">marcomontero.com</a>
-      </div>
+    <div class="footer-meta">© 2026 Marco Montero<br>San Ramón, Alajuela, Costa Rica</div>
+    <img src="../logo.png" alt="Marco Montero" class="footer-logo">
+    <div class="footer-links">
+      <a href="https://wa.me/50689515856" target="_blank">WhatsApp</a>
+      <a href="https://www.instagram.com/__marcomontero__/" target="_blank">Instagram</a>
+      <a href="https://www.youtube.com/@MarcoMontero" target="_blank">YouTube</a>
+      <a href="https://open.spotify.com/artist/5z6pLdbisZAeXJwXrj8w8S" target="_blank">Spotify</a>
+      <a href="../en.html">marcomontero.com</a>
     </div>
   </footer>
 
