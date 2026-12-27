@@ -1439,30 +1439,6 @@
                 return t('lvlMute');
             }
 
-            function getCompasType(num, den) {
-                if (den === 8 && num >= 6 && num % 3 === 0) return 'Compuesto';
-                if ([5, 7, 11, 13].includes(num)) return 'Irregular';
-                return 'Simple';
-            }
-
-            function buildDefaultAccents(num, den) {
-                const arr = new Array(num).fill(1);
-                arr[0] = 2;
-                // En compases compuestos típicos (6/8, 9/8, 12/8) acento secundario
-                if (den === 8 && num >= 6 && num % 3 === 0) {
-                    for (let i = 3; i < num; i += 3) {
-                        arr[i] = 1;
-                    }
-                }
-                return arr;
-            }
-
-            function getAccentLabel(level) {
-                if (level === 2) return 'Fuerte';
-                if (level === 1) return 'Medio';
-                return 'Silencio';
-            }
-
             function renderBeatGrid() {
                 beatGrid.innerHTML = '';
                 for (let i = 0; i < state.numerator; i++) {
