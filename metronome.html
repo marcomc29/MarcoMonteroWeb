@@ -1051,7 +1051,7 @@
         <section class="top-grid">
             <div class="tempo-panel">
                 <div class="panel-label">
-                    <span data-i18n="secTempo">01 // Tempo</span>
+                    <span data-i18n="secTempo">Tempo</span>
                     <span class="badge" id="msPerBeat">500 MS / PULSO</span>
                 </div>
 
@@ -1114,7 +1114,7 @@
         <section class="config-grid">
             <div class="config-panel">
                 <div class="panel-label">
-                    <span data-i18n="secSig">02 // Compás &amp; Métrica</span>
+                    <span data-i18n="secSig">Compás &amp; Métrica</span>
                     <span class="badge" id="sigBadge">4/4</span>
                 </div>
 
@@ -1155,7 +1155,7 @@
 
             <div class="config-panel">
                 <div class="panel-label">
-                    <span data-i18n="secSubdiv">03 // Subdivisión</span>
+                    <span data-i18n="secSubdiv">Subdivisión</span>
                     <span class="badge" id="subdivBadge">1x • Negra</span>
                 </div>
 
@@ -1191,7 +1191,7 @@
         <!-- MATRIZ DE ACENTUACIÓN -->
         <section class="accent-section">
             <div class="panel-label" style="margin-bottom: 0;">
-                <span data-i18n="secAccent">04 // Acentuación por Golpe (Haz clic en cada pulso para cambiar intensidad)</span>
+                <span data-i18n="secAccent">Acentuación por Golpe</span>
                 <div class="subdiv-indicator" id="subdivIndicator"></div>
             </div>
 
@@ -1232,6 +1232,7 @@
                 denominator: 4,
                 subdivision: 1,
                 volume: 0.8,
+                gainBoost: 3.981, // +12 dB globales (+6 dB adicionales) en todo el espectro de volumen
                 timbre: 'daw',
                 accents: [2, 1, 1, 1], // 2 = Fuerte, 1 = Medio, 0 = Silencio
                 isPlaying: false,
@@ -1248,11 +1249,11 @@
                     navLessons: 'Clases',
                     title: 'Metrónomo',
                     shortcuts: '<span class="kbd">ESPACIO</span> Play/Stop &nbsp;·&nbsp; <span class="kbd">↑/↓</span> ±1 BPM &nbsp;·&nbsp; <span class="kbd">T</span> Tap',
-                    secTempo: '01 // Tempo',
+                    secTempo: 'Tempo',
                     msUnit: 'MS / PULSO',
                     play: 'Iniciar',
                     stop: 'Detener',
-                    secSig: '02 // Compás & Métrica',
+                    secSig: 'Compás & Métrica',
                     lblNum: 'Pulsos (Numerador)',
                     lblDen: 'Figura (Denominador)',
                     den2: '2 (Blanca)',
@@ -1263,7 +1264,7 @@
                     typeSimple: 'Simple',
                     typeCompound: 'Compuesto',
                     typeOdd: 'Irregular',
-                    secSubdiv: '03 // Subdivisión',
+                    secSubdiv: 'Subdivisión',
                     subLabels: { 1: 'Negra', 2: 'Corcheas', 3: 'Tresillo', 4: 'Semicorcheas', 5: 'Quintillo', 6: 'Sextillo' },
                     sub1Name: 'Pulso / Negra',
                     sub2Name: 'Corcheas',
@@ -1271,7 +1272,7 @@
                     sub4Name: 'Semicorcheas',
                     sub5Name: 'Quintillo',
                     sub6Name: 'Sextillo',
-                    secAccent: '04 // Acentuación por Golpe (Haz clic en cada pulso para cambiar intensidad)',
+                    secAccent: 'Acentuación por Golpe',
                     lvlStrong: 'Fuerte',
                     lvlNormal: 'Medio',
                     lvlMute: 'Silencio',
@@ -1287,11 +1288,11 @@
                     navLessons: 'Lessons',
                     title: 'Metronome',
                     shortcuts: '<span class="kbd">SPACE</span> Play/Stop &nbsp;·&nbsp; <span class="kbd">↑/↓</span> ±1 BPM &nbsp;·&nbsp; <span class="kbd">T</span> Tap',
-                    secTempo: '01 // Tempo',
+                    secTempo: 'Tempo',
                     msUnit: 'MS / BEAT',
                     play: 'Start',
                     stop: 'Stop',
-                    secSig: '02 // Time Signature',
+                    secSig: 'Time Signature',
                     lblNum: 'Beats (Numerator)',
                     lblDen: 'Note Value (Denominator)',
                     den2: '2 (Half)',
@@ -1302,7 +1303,7 @@
                     typeSimple: 'Simple',
                     typeCompound: 'Compound',
                     typeOdd: 'Odd Meter',
-                    secSubdiv: '03 // Subdivision',
+                    secSubdiv: 'Subdivision',
                     subLabels: { 1: 'Quarter', 2: 'Eighths', 3: 'Triplets', 4: '16ths', 5: 'Quintuplets', 6: 'Sextuplets' },
                     sub1Name: 'Beat / Quarter',
                     sub2Name: 'Eighths',
@@ -1310,7 +1311,7 @@
                     sub4Name: '16th Notes',
                     sub5Name: 'Quintuplets',
                     sub6Name: 'Sextuplets',
-                    secAccent: '04 // Beat Accent (Click any beat to cycle intensity)',
+                    secAccent: 'Beat Accent',
                     lvlStrong: 'Strong',
                     lvlNormal: 'Medium',
                     lvlMute: 'Mute',
@@ -1500,7 +1501,7 @@
                     audioCtx = new AudioContextClass();
 
                     masterGain = audioCtx.createGain();
-                    masterGain.gain.setValueAtTime(state.volume, audioCtx.currentTime);
+                    masterGain.gain.setValueAtTime(state.volume * state.gainBoost, audioCtx.currentTime);
 
                     // Compresor en el bus master para controlar picos y dar consistencia/pegada a los transitorios
                     masterCompressor = audioCtx.createDynamicsCompressor();
@@ -1810,7 +1811,7 @@
                 state.volume = v / 100;
                 volVal.textContent = `${v}%`;
                 if (masterGain && audioCtx) {
-                    masterGain.gain.setValueAtTime(state.volume, audioCtx.currentTime);
+                    masterGain.gain.setValueAtTime(state.volume * state.gainBoost, audioCtx.currentTime);
                 }
             });
 
