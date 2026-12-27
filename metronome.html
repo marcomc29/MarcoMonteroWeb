@@ -142,6 +142,28 @@
             flex-shrink: 0;
         }
 
+        .nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 14px;
+            text-decoration: none;
+            color: var(--bone);
+            border-left: 1px solid var(--line);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: var(--snap);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--bone);
+            color: var(--bg-deep);
+        }
+
         .beat-badge {
             display: flex;
             align-items: center;
@@ -842,6 +864,12 @@
                 letter-spacing: 0.1em;
             }
 
+            .nav-link {
+                padding: 0 8px;
+                font-size: 0.65rem;
+                letter-spacing: 0.04em;
+            }
+
             .beat-badge {
                 padding: 0 8px;
                 min-width: 62px;
@@ -1012,6 +1040,8 @@
             </div>
         </div>
         <div class="nav-right">
+            <a href="808.html" class="nav-link">808</a>
+            <a href="backing.html" class="nav-link">Backing Track</a>
             <span class="beat-badge" id="beatBadge">— / 04</span>
             <button type="button" id="langSwitch" class="lang-switch" aria-label="Switch language">EN</button>
         </div>
