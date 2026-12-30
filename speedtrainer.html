@@ -162,22 +162,6 @@
             color: var(--bg-deep);
         }
 
-        .bar-badge {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 14px;
-            border-left: 1px solid var(--line);
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: var(--amber);
-            background: var(--bg);
-            min-width: 112px;
-            white-space: nowrap;
-        }
-
         .lang-switch {
             display: flex;
             align-items: center;
@@ -215,7 +199,258 @@
             padding-bottom: env(safe-area-inset-bottom);
         }
 
-        /* ================= HERO READOUT & PROGRESS ================= */
+        /* ================= PARAMETERS GRID (TOP) ================= */
+        .params-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.85fr) minmax(0, 1.1fr);
+            background: var(--bg);
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        .param-panel {
+            padding: clamp(12px, 1.8vh, 18px) clamp(16px, 2vw, 24px);
+            border-right: 1px solid var(--line-strong);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .param-panel:last-child {
+            border-right: 0;
+        }
+
+        .panel-label {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--concrete);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-label strong {
+            color: var(--amber);
+        }
+
+        .tempo-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .bpm-input {
+            font-family: var(--font-display);
+            font-size: clamp(2.6rem, 4.2vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1;
+            color: var(--bone);
+            background: var(--bg-deep);
+            border: 1px solid var(--line-strong);
+            width: 118px;
+            min-height: 58px;
+            text-align: center;
+            outline: none;
+            transition: var(--snap);
+        }
+
+        .bpm-input:focus {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .bpm-unit {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--amber);
+            text-transform: uppercase;
+        }
+
+        .bpm-input::-webkit-outer-spin-button,
+        .bpm-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .bpm-input[type=number] { -moz-appearance: textfield; }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: var(--bg-deep);
+            border: 1px solid var(--line-strong);
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 24px;
+            background: var(--amber);
+            border: 1px solid var(--bg-deep);
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 24px;
+            background: var(--amber);
+            border: 1px solid var(--bg-deep);
+            border-radius: 0;
+            cursor: pointer;
+        }
+
+        .ramp-fields {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .field-box {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .field-box label {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .num-input, .ctrl-select {
+            width: 100%;
+            min-height: 44px;
+            background: var(--bg-deep);
+            color: var(--bone);
+            border: 1px solid var(--line-strong);
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 0 6px;
+            outline: none;
+        }
+
+        .num-input:focus, .ctrl-select:focus {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .ctrl-select option {
+            background: var(--bg-deep);
+            color: var(--bone);
+        }
+
+        .behavior-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border: 1px solid var(--line-strong);
+        }
+
+        .mode-btn {
+            background: var(--bg-deep);
+            color: var(--muted);
+            border: 0;
+            min-height: 40px;
+            padding: 0 10px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--snap);
+        }
+
+        .mode-btn + .mode-btn {
+            border-left: 1px solid var(--line-strong);
+        }
+
+        .mode-btn.active {
+            background: var(--amber);
+            color: var(--bg-deep);
+        }
+
+        .select-pair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .vol-timbre-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .vol-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .vol-val {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--bone);
+            min-width: 36px;
+            text-align: right;
+        }
+
+        .timbre-toggle {
+            display: flex;
+            border: 1px solid var(--line-strong);
+            flex-shrink: 0;
+        }
+
+        .timbre-btn {
+            background: var(--bg-deep);
+            color: var(--muted);
+            border: 0;
+            min-height: 40px;
+            padding: 0 12px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--snap);
+        }
+
+        .timbre-btn + .timbre-btn {
+            border-left: 1px solid var(--line-strong);
+        }
+
+        .timbre-btn.active {
+            background: var(--amber);
+            color: var(--bg-deep);
+        }
+
+        /* ================= HERO READOUT & PROGRESS (BOTTOM) ================= */
         .hero-section {
             min-height: 0;
             background: var(--bg-deep);
@@ -251,18 +486,6 @@
             color: var(--tune-green);
         }
 
-        .stage-counter {
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--bone);
-            padding: 4px 10px;
-            border: 1px solid var(--line-strong);
-            background: var(--bg-panel);
-        }
-
         .hero-badges {
             display: flex;
             align-items: center;
@@ -270,6 +493,7 @@
             flex-wrap: wrap;
         }
 
+        /* Butterscotch on loop bar badge; strat green on count-in */
         .bar-counter-badge {
             font-family: var(--font-mono);
             font-size: 0.76rem;
@@ -283,70 +507,53 @@
         }
 
         .bar-counter-badge.is-countin {
-            background: var(--bone);
-            border-color: var(--bone);
+            background: var(--tune-green);
+            border-color: var(--tune-green);
             color: var(--bg-deep);
         }
 
-        /* ================= BAR TRACKING STRIP ================= */
-        .bar-track-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .bar-track-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: var(--font-mono);
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--concrete);
-        }
-
-        .bar-blocks {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(38px, 1fr));
-            gap: 4px;
-            width: 100%;
-        }
-
-        .bar-block {
-            min-height: 36px;
-            background: var(--bg-panel);
-            border: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .stage-counter {
             font-family: var(--font-mono);
             font-size: 0.76rem;
             font-weight: 700;
-            color: var(--concrete);
-            transition: background 0.08s linear, color 0.08s linear, border-color 0.08s linear;
-            user-select: none;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--bone);
+            padding: 4px 10px;
+            border: 1px solid var(--line-strong);
+            background: var(--bg-panel);
         }
 
-        .bar-block.is-done {
-            background: rgba(232, 228, 220, 0.14);
-            border-color: var(--bone);
+        /* ================= COUNT-IN BANNER (STRAT GREEN) ================= */
+        .countin-overlay {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px;
+            background: rgba(46, 204, 113, 0.12);
+            border: 1px solid rgba(46, 204, 113, 0.45);
+            border-left: 4px solid var(--tune-green);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--tune-green);
+        }
+
+        .countin-overlay.is-visible {
+            display: flex;
+        }
+
+        .countin-beat-num {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
             color: var(--bone);
         }
 
-        .bar-block.is-active {
-            background: var(--amber);
-            border-color: var(--amber);
-            color: var(--bg-deep);
-        }
-
-        .bar-block.is-countin {
-            background: var(--stage-blue);
-            border-color: var(--bone);
-            color: var(--bone);
-        }
-
+        /* ================= HERO NUMBERS & TRANSPORT ================= */
         .hero-numbers {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
@@ -504,12 +711,18 @@
         }
 
         .stage-block.is-done {
-            background: rgba(200, 142, 74, 0.2);
-            border-color: rgba(200, 142, 74, 0.65);
+            background: rgba(200, 142, 74, 0.18);
+            border-color: rgba(200, 142, 74, 0.55);
             color: var(--amber);
         }
 
         .stage-block.is-active {
+            background: var(--tune-green);
+            border-color: var(--tune-green);
+            color: var(--bg-deep);
+        }
+
+        .stage-block.is-active.is-paused {
             background: var(--amber);
             border-color: var(--amber);
             color: var(--bg-deep);
@@ -519,6 +732,150 @@
             background: var(--tune-green);
             border-color: var(--tune-green);
             color: var(--bg-deep);
+        }
+
+        /* ================= PENTAGRAM BAR TRACKING STRIP ================= */
+        .bar-track-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .bar-track-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--concrete);
+        }
+
+        .bar-blocks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+            gap: 0;
+            width: 100%;
+            border-left: 1px solid var(--line-strong);
+            border-right: 1px solid var(--line-strong);
+        }
+
+        .bar-block {
+            position: relative;
+            min-height: 54px;
+            background-color: var(--bg-panel);
+            background-image:
+                linear-gradient(to bottom,
+                    transparent 0%,
+                    transparent 20%,
+                    rgba(232, 228, 220, 0.28) 20%,
+                    rgba(232, 228, 220, 0.28) 22%,
+                    transparent 22%,
+                    transparent 35%,
+                    rgba(232, 228, 220, 0.28) 35%,
+                    rgba(232, 228, 220, 0.28) 37%,
+                    transparent 37%,
+                    transparent 50%,
+                    rgba(232, 228, 220, 0.28) 50%,
+                    rgba(232, 228, 220, 0.28) 52%,
+                    transparent 52%,
+                    transparent 65%,
+                    rgba(232, 228, 220, 0.28) 65%,
+                    rgba(232, 228, 220, 0.28) 67%,
+                    transparent 67%,
+                    transparent 80%,
+                    rgba(232, 228, 220, 0.28) 80%,
+                    rgba(232, 228, 220, 0.28) 82%,
+                    transparent 82%
+                );
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            border-right: 1px solid var(--line-strong);
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: 4px 6px;
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            color: var(--concrete);
+            transition: background-color 0.08s linear, color 0.08s linear, border-color 0.08s linear;
+            user-select: none;
+        }
+
+        .bar-block:last-child {
+            border-right: 0;
+        }
+
+        .bar-block .bar-num {
+            position: relative;
+            z-index: 2;
+        }
+
+        .bar-block.has-repeat-start::before {
+            content: '||:';
+            position: absolute;
+            left: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            color: var(--amber);
+            z-index: 2;
+        }
+
+        .bar-block.has-repeat-end::after {
+            content: ':||';
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            color: var(--amber);
+            z-index: 2;
+        }
+
+        .bar-block.is-done {
+            background-color: rgba(232, 228, 220, 0.08);
+            color: var(--bone);
+        }
+
+        .bar-block.is-active {
+            background-color: rgba(46, 204, 113, 0.22);
+            border-top-color: var(--tune-green);
+            border-bottom-color: var(--tune-green);
+            color: var(--tune-green);
+        }
+
+        .bar-block.is-active.has-repeat-start::before,
+        .bar-block.is-active.has-repeat-end::after {
+            color: var(--tune-green);
+        }
+
+        .bar-block.is-active.is-paused {
+            background-color: rgba(200, 142, 74, 0.22);
+            border-top-color: var(--amber);
+            border-bottom-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .bar-block.is-active.is-paused.has-repeat-start::before,
+        .bar-block.is-active.is-paused.has-repeat-end::after {
+            color: var(--amber);
+        }
+
+        .bar-block.is-countin {
+            background-color: rgba(46, 204, 113, 0.16);
+            border-top-color: var(--tune-green);
+            border-bottom-color: var(--tune-green);
+            color: var(--tune-green);
         }
 
         /* ================= BEAT INDICATOR ROW ================= */
@@ -574,259 +931,6 @@
             white-space: nowrap;
         }
 
-        /* ================= PARAMETERS GRID ================= */
-        .params-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.85fr) minmax(0, 1.1fr);
-            background: var(--bg);
-            border-bottom: 1px solid var(--line-strong);
-        }
-
-        .param-panel {
-            padding: clamp(12px, 1.8vh, 18px) clamp(16px, 2vw, 24px);
-            border-right: 1px solid var(--line-strong);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .param-panel:last-child {
-            border-right: 0;
-        }
-
-        .panel-label {
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--concrete);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .panel-label strong {
-            color: var(--amber);
-        }
-
-        .tempo-row {
-            display: flex;
-            align-items: baseline;
-            justify-content: center;
-            gap: 8px;
-            flex: 1;
-        }
-
-        .bpm-input {
-            font-family: var(--font-display);
-            font-size: clamp(2.6rem, 4.2vw, 3.4rem);
-            font-weight: 800;
-            line-height: 1;
-            color: var(--bone);
-            background: var(--bg-deep);
-            border: 1px solid var(--line-strong);
-            width: 118px;
-            min-height: 58px;
-            text-align: center;
-            outline: none;
-            transition: var(--snap);
-        }
-
-        .bpm-input:focus {
-            border-color: var(--amber);
-            color: var(--amber);
-        }
-
-        .bpm-unit {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            color: var(--amber);
-            text-transform: uppercase;
-        }
-
-        .bpm-input::-webkit-outer-spin-button,
-        .bpm-input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-
-        .bpm-input[type=number] { -moz-appearance: textfield; }
-
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 8px;
-            background: var(--bg-deep);
-            border: 1px solid var(--line-strong);
-            outline: none;
-            cursor: pointer;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 18px;
-            height: 24px;
-            background: var(--amber);
-            border: 1px solid var(--bg-deep);
-            cursor: pointer;
-        }
-
-        input[type="range"]::-moz-range-thumb {
-            width: 18px;
-            height: 24px;
-            background: var(--amber);
-            border: 1px solid var(--bg-deep);
-            border-radius: 0;
-            cursor: pointer;
-        }
-
-        /* Ramp Numeric Fields */
-        .ramp-fields {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 8px;
-        }
-
-        .field-box {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            min-width: 0;
-        }
-
-        .field-box label {
-            font-family: var(--font-mono);
-            font-size: 0.64rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .num-input, .ctrl-select {
-            width: 100%;
-            min-height: 44px;
-            background: var(--bg-deep);
-            color: var(--bone);
-            border: 1px solid var(--line-strong);
-            font-family: var(--font-mono);
-            font-size: 0.88rem;
-            font-weight: 700;
-            text-align: center;
-            padding: 0 6px;
-            outline: none;
-        }
-
-        .num-input:focus, .ctrl-select:focus {
-            border-color: var(--amber);
-            color: var(--amber);
-        }
-
-        .ctrl-select option {
-            background: var(--bg-deep);
-            color: var(--bone);
-        }
-
-        .behavior-row {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            border: 1px solid var(--line-strong);
-        }
-
-        .mode-btn {
-            background: var(--bg-deep);
-            color: var(--muted);
-            border: 0;
-            min-height: 40px;
-            padding: 0 10px;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: var(--snap);
-        }
-
-        .mode-btn + .mode-btn {
-            border-left: 1px solid var(--line-strong);
-        }
-
-        .mode-btn.active {
-            background: var(--amber);
-            color: var(--bg-deep);
-        }
-
-        /* Signature, Subdivision & Audio Controls */
-        .select-pair {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-        }
-
-        .vol-timbre-row {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .vol-wrap {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-        }
-
-        .vol-val {
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            font-weight: 700;
-            color: var(--bone);
-            min-width: 36px;
-            text-align: right;
-        }
-
-        .timbre-toggle {
-            display: flex;
-            border: 1px solid var(--line-strong);
-            flex-shrink: 0;
-        }
-
-        .timbre-btn {
-            background: var(--bg-deep);
-            color: var(--muted);
-            border: 0;
-            min-height: 40px;
-            padding: 0 12px;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: var(--snap);
-        }
-
-        .timbre-btn + .timbre-btn {
-            border-left: 1px solid var(--line-strong);
-        }
-
-        .timbre-btn.active {
-            background: var(--amber);
-            color: var(--bg-deep);
-        }
-
         /* ================= iPHONE / MOBILE (<= 960px) ================= */
         @media (max-width: 960px) {
             body {
@@ -858,12 +962,6 @@
                 display: none;
             }
 
-            .bar-badge {
-                padding: 0 8px;
-                min-width: 78px;
-                font-size: 0.66rem;
-            }
-
             .lang-switch {
                 width: 46px;
                 font-size: 0.68rem;
@@ -872,6 +970,29 @@
             main {
                 display: flex;
                 flex-direction: column;
+            }
+
+            .params-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .param-panel {
+                border-right: 0;
+                border-bottom: 1px solid var(--line-strong);
+                padding: 14px;
+                gap: 12px;
+            }
+
+            .param-panel:last-child {
+                border-bottom: 0;
+            }
+
+            .ramp-fields {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .mode-btn, .timbre-btn, .num-input, .ctrl-select {
+                min-height: 44px;
             }
 
             .hero-section {
@@ -911,40 +1032,16 @@
             }
 
             .bar-blocks {
-                grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
-                gap: 4px;
+                grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
             }
 
             .bar-block {
-                min-height: 34px;
-                font-size: 0.72rem;
+                min-height: 46px;
+                font-size: 0.62rem;
             }
 
             .kb-hint {
                 display: none;
-            }
-
-            .params-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .param-panel {
-                border-right: 0;
-                border-bottom: 1px solid var(--line-strong);
-                padding: 14px;
-                gap: 12px;
-            }
-
-            .param-panel:last-child {
-                border-bottom: 0;
-            }
-
-            .ramp-fields {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-
-            .mode-btn, .timbre-btn, .step-btn, .num-input, .ctrl-select {
-                min-height: 44px;
             }
         }
     </style>
@@ -964,7 +1061,6 @@
             <a href="808.html" class="nav-link">808</a>
             <a href="backing.html" class="nav-link">BACKING</a>
             <a href="tuner.html" class="nav-link">TUNER</a>
-            <span class="bar-badge" id="navBadge">C 1/4 · R 1/2</span>
             <button type="button" id="langSwitch" class="lang-switch" aria-label="Switch language">EN</button>
         </div>
     </nav>
@@ -1068,6 +1164,11 @@
                 </div>
             </div>
 
+            <div class="countin-overlay" id="countinOverlay">
+                <span data-i18n="countinBanner">Conteo de entrada</span>
+                <span class="countin-beat-num" id="countinBeatNum">1 / 4</span>
+            </div>
+
             <div class="hero-numbers">
                 <div class="big-stat">
                     <span class="big-stat-label" data-i18n="lblCurrSpeed">Velocidad Actual</span>
@@ -1151,11 +1252,11 @@
                     statusReady: 'Listo para entrenar',
                     statusPlaying: 'Entrenando',
                     statusCountIn: 'Conteo',
+                    countinBanner: 'Conteo de entrada',
                     statusHold: 'Meta alcanzada · Manteniendo velocidad',
                     statusDone: '¡Entrenamiento completado!',
                     lblCurrSpeed: 'Velocidad Actual',
                     lblEffBpm: 'BPM Efectivo',
-                    secBaseTempo: 'Tempo Base (100%)',
                     secRamp: 'Configuración de Rampa',
                     lblFrom: 'Desde %',
                     lblTo: 'Hasta %',
@@ -1187,11 +1288,11 @@
                     statusReady: 'Ready to train',
                     statusPlaying: 'Training',
                     statusCountIn: 'Count-in',
+                    countinBanner: 'Count-in',
                     statusHold: 'Target reached · Holding speed',
                     statusDone: 'Training complete!',
                     lblCurrSpeed: 'Current Speed',
                     lblEffBpm: 'Effective BPM',
-                    secBaseTempo: 'Base Tempo (100%)',
                     secRamp: 'Ramp Settings',
                     lblFrom: 'From %',
                     lblTo: 'To %',
@@ -1222,10 +1323,11 @@
 
             /* ================= DOM ================= */
             const statusDot = document.getElementById('statusDot');
-            const navBadge = document.getElementById('navBadge');
             const heroStatus = document.getElementById('heroStatus');
             const barCounterBadge = document.getElementById('barCounterBadge');
             const stageCounter = document.getElementById('stageCounter');
+            const countinOverlay = document.getElementById('countinOverlay');
+            const countinBeatNum = document.getElementById('countinBeatNum');
             const repInlineLabel = document.getElementById('repInlineLabel');
             const barBlocks = document.getElementById('barBlocks');
             const currPctDisplay = document.getElementById('currPctDisplay');
@@ -1255,7 +1357,7 @@
             const timbreToggle = document.getElementById('timbreToggle');
             const langSwitch = document.getElementById('langSwitch');
 
-            /* ================= STAGE COMPUTATION ================= */
+            /* ================= HELPERS ================= */
             function buildStages() {
                 const start = state.fromPct;
                 const end = Math.max(start, state.toPct);
@@ -1281,24 +1383,28 @@
                 }
             }
 
-            function getCurrentPct() {
-                return state.stages[state.stageIdx] || state.fromPct;
+            function getCurrentPct(idx) {
+                const i = idx !== undefined ? idx : state.stageIdx;
+                return state.stages[i] || state.fromPct;
             }
 
-            function getEffectiveBpm() {
-                return Math.max(20, Math.round(state.baseBpm * (getCurrentPct() / 100)));
+            function getEffectiveBpm(idx) {
+                return Math.max(20, Math.round(state.baseBpm * (getCurrentPct(idx) / 100)));
             }
 
-            function renderStageBlocks() {
+            function renderStageBlocks(visualStageIdx) {
                 stageBlocks.innerHTML = '';
                 state.stages.forEach((pct, idx) => {
                     const block = document.createElement('div');
                     block.className = 'stage-block';
                     block.textContent = `${pct}%`;
-                    if (idx < state.stageIdx) {
+                    if (idx < visualStageIdx) {
                         block.classList.add('is-done');
-                    } else if (idx === state.stageIdx) {
+                    } else if (idx === visualStageIdx) {
                         block.classList.add(state.targetReached ? 'is-target-reached' : 'is-active');
+                        if (!state.isPlaying && !state.targetReached) {
+                            block.classList.add('is-paused');
+                        }
                     }
                     stageBlocks.appendChild(block);
                 });
@@ -1307,10 +1413,13 @@
             function renderBarBlocks(visualBarIdx, isCountIn) {
                 barBlocks.innerHTML = '';
                 const total = state.barsPerLoop;
+                const hasRepeat = state.repeatPerStep > 1;
                 for (let i = 0; i < total; i++) {
                     const block = document.createElement('div');
                     block.className = 'bar-block';
-                    block.textContent = String(i + 1).padStart(2, '0');
+                    if (hasRepeat && i === 0) block.classList.add('has-repeat-start');
+                    if (hasRepeat && i === total - 1) block.classList.add('has-repeat-end');
+                    block.innerHTML = `<span class="bar-num">${String(i + 1).padStart(2, '0')}</span>`;
                     if (isCountIn) {
                         block.classList.add('is-countin');
                     } else if (state.isPlaying) {
@@ -1320,7 +1429,7 @@
                             block.classList.add('is-active');
                         }
                     } else if (i === visualBarIdx) {
-                        block.classList.add('is-active');
+                        block.classList.add('is-active', 'is-paused');
                     }
                     barBlocks.appendChild(block);
                 }
@@ -1338,9 +1447,14 @@
                 }
             }
 
-            function updateReadouts() {
-                const pct = getCurrentPct();
-                const effBpm = getEffectiveBpm();
+            function updateReadouts(vStageIdx, vRepIdx, vBarIdx, vIsCountIn) {
+                const sIdx = vStageIdx !== undefined ? vStageIdx : state.stageIdx;
+                const rIdx = vRepIdx !== undefined ? vRepIdx : state.repIdx;
+                const bIdx = vBarIdx !== undefined ? vBarIdx : state.barIdx;
+                const cIn = vIsCountIn !== undefined ? vIsCountIn : (state.isPlaying && state.isCountingIn);
+
+                const pct = getCurrentPct(sIdx);
+                const effBpm = getEffectiveBpm(sIdx);
                 const totalBars = state.stages.length * state.repeatPerStep * state.barsPerLoop;
 
                 currPctDisplay.textContent = `${pct}%`;
@@ -1352,23 +1466,21 @@
                 baseBpmSub.textContent = `BASE ${state.baseBpm} BPM`;
                 totalBarsBadge.textContent = `${totalBars} ${t('barsTotal')}`;
                 meterBadge.textContent = `${state.numerator}/${state.denominator} · ${state.subdivision}x`;
-                stageCounter.textContent = `${t('stageWord')} ${state.stageIdx + 1} / ${state.stages.length}`;
-                navBadge.textContent = `${state.lang === 'es' ? 'C' : 'B'} ${state.barIdx + 1}/${state.barsPerLoop} · R ${state.repIdx + 1}/${state.repeatPerStep}`;
-                repInlineLabel.textContent = `REP ${state.repIdx + 1} / ${state.repeatPerStep}`;
+                stageCounter.textContent = `${t('stageWord')} ${sIdx + 1} / ${state.stages.length}`;
+                repInlineLabel.textContent = `REP ${rIdx + 1} / ${state.repeatPerStep}`;
 
-                updateBarCounterBadge(state.barIdx, state.isPlaying && state.isCountingIn);
-                renderBarBlocks(state.barIdx, state.isPlaying && state.isCountingIn);
+                updateBarCounterBadge(bIdx, cIn);
+                renderBarBlocks(bIdx, cIn);
 
-                // Overall progress bar
                 const totalLoops = state.stages.length * state.repeatPerStep;
-                const completedLoops = state.stageIdx * state.repeatPerStep + state.repIdx;
-                const loopFrac = state.barIdx / Math.max(1, state.barsPerLoop);
+                const completedLoops = sIdx * state.repeatPerStep + rIdx;
+                const loopFrac = bIdx / Math.max(1, state.barsPerLoop);
                 const progressPct = state.targetReached
                     ? 100
                     : Math.min(100, ((completedLoops + loopFrac) / Math.max(1, totalLoops)) * 100);
                 rampBarFill.style.width = `${progressPct}%`;
 
-                renderStageBlocks();
+                renderStageBlocks(sIdx);
             }
 
             /* ================= WEB AUDIO ENGINE ================= */
@@ -1407,17 +1519,17 @@
                 }
             }
 
-            function playClick(time, level, isSub, isStageCue) {
+            function playClick(time, level, isSub, isStageCue, timbreOverride) {
                 if (!audioCtx || !masterGain) return;
                 const safeTime = Math.max(time, audioCtx.currentTime);
+                const useTimbre = timbreOverride || state.timbre;
 
-                if (state.timbre === 'daw') {
+                if (useTimbre === 'daw') {
                     let bodyStart, bodyEnd, bodyDur, bodyTriVol, bodySineVol;
                     let clickFreq, clickDur, clickVol;
                     let bpFreq, bpQ, noiseDur, noiseVol;
 
                     if (isStageCue) {
-                        // Subtle higher crisp accent when advancing to a new speed %
                         bodyStart = 3400; bodyEnd = 1700; bodyDur = 0.05;
                         bodyTriVol = 0.58; bodySineVol = 0.52;
                         clickFreq = 5400; clickDur = 0.014; clickVol = 0.36;
@@ -1528,7 +1640,8 @@
                     dots.forEach((d, i) => d.classList.toggle('is-current', i === beatIdx));
 
                     if (isCountIn) {
-                        navBadge.textContent = `${t('statusCountIn').toUpperCase()} ${beatIdx + 1}/${state.numerator}`;
+                        countinOverlay.classList.add('is-visible');
+                        countinBeatNum.textContent = `${beatIdx + 1} / ${state.numerator}`;
                         heroStatus.innerHTML = `<strong>${t('statusCountIn').toUpperCase()} · ${beatIdx + 1} / ${state.numerator}</strong>`;
                         updateBarCounterBadge(0, true);
                         renderBarBlocks(0, true);
@@ -1537,7 +1650,7 @@
                         return;
                     }
 
-                    navBadge.textContent = `${state.lang === 'es' ? 'C' : 'B'} ${barIdx + 1}/${state.barsPerLoop} · R ${repIdx + 1}/${state.repeatPerStep}`;
+                    countinOverlay.classList.remove('is-visible');
                     heroStatus.innerHTML = `<strong>${state.targetReached ? t('statusHold') : t('statusPlaying')}</strong>`;
                     repInlineLabel.textContent = `REP ${repIdx + 1} / ${state.repeatPerStep}`;
                     updateBarCounterBadge(barIdx, false);
@@ -1555,7 +1668,7 @@
                         setTimeout(() => statusDot.classList.remove('flash'), 65);
                     }
 
-                    updateReadouts();
+                    updateReadouts(stageIdx, repIdx, barIdx, false);
                 }, Math.max(0, delayMs));
             }
 
@@ -1567,6 +1680,7 @@
                 playBtn.classList.remove('is-playing');
                 playBtn.textContent = t('play');
                 statusDot.classList.remove('playing', 'flash', 'stage-up');
+                countinOverlay.classList.remove('is-visible');
                 beatDots.querySelectorAll('.beat-dot').forEach(d => d.classList.remove('is-current'));
 
                 if (completed) {
@@ -1584,7 +1698,8 @@
 
                     if (state.isCountingIn) {
                         const isDownbeat = state.countInBeat === 0;
-                        playClick(nextBeatTime, isDownbeat ? 2 : 1, false, false);
+                        const countInTimbre = state.timbre === 'daw' ? 'beep' : 'daw';
+                        playClick(nextBeatTime, isDownbeat ? 2 : 1, false, false, countInTimbre);
 
                         const delayMs = (nextBeatTime - audioCtx.currentTime) * 1000;
                         scheduleVisual(state.countInBeat, state.barIdx, state.repIdx, state.stageIdx, false, true, delayMs);
@@ -1601,7 +1716,6 @@
                     const isDownbeat = state.beatIdx === 0;
                     const isStageCue = isDownbeat && state.barIdx === 0 && state.repIdx === 0 && state.stageIdx > 0 && !state.targetReached;
 
-                    // Schedule main beat & subdivisions
                     for (let s = 0; s < state.subdivision; s++) {
                         const subTime = nextBeatTime + (s / state.subdivision) * beatDurationSec;
                         playClick(subTime, isDownbeat ? 2 : 1, s > 0, isStageCue && s === 0);
@@ -1612,7 +1726,6 @@
 
                     nextBeatTime += beatDurationSec;
 
-                    // Advance beat -> bar -> rep -> stage
                     state.beatIdx++;
                     if (state.beatIdx >= state.numerator) {
                         state.beatIdx = 0;
@@ -1660,9 +1773,14 @@
                 playBtn.classList.add('is-playing');
                 playBtn.textContent = t('stop');
                 statusDot.classList.add('playing');
-                heroStatus.innerHTML = state.isCountingIn
-                    ? `<strong>${t('statusCountIn').toUpperCase()} · 1 / ${state.numerator}</strong>`
-                    : `<strong>${state.targetReached ? t('statusHold') : t('statusPlaying')}</strong>`;
+                if (state.isCountingIn) {
+                    countinOverlay.classList.add('is-visible');
+                    countinBeatNum.textContent = `1 / ${state.numerator}`;
+                    heroStatus.innerHTML = `<strong>${t('statusCountIn').toUpperCase()} · 1 / ${state.numerator}</strong>`;
+                } else {
+                    countinOverlay.classList.remove('is-visible');
+                    heroStatus.innerHTML = `<strong>${state.targetReached ? t('statusHold') : t('statusPlaying')}</strong>`;
+                }
                 scheduler();
             }
 
@@ -1674,11 +1792,10 @@
                 state.barIdx = 0;
                 state.beatIdx = 0;
                 state.targetReached = false;
-                if (state.isPlaying) {
-                    heroStatus.innerHTML = `<strong>${t('statusPlaying')}</strong>`;
-                } else {
-                    heroStatus.innerHTML = `<span>${t('statusReady')}</span>`;
-                }
+                countinOverlay.classList.remove('is-visible');
+                heroStatus.innerHTML = state.isPlaying
+                    ? `<strong>${t('statusPlaying')}</strong>`
+                    : `<span>${t('statusReady')}</span>`;
                 beatDots.querySelectorAll('.beat-dot').forEach(d => d.classList.remove('is-current'));
                 updateReadouts();
             }
