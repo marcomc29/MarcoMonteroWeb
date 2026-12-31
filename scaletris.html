@@ -521,6 +521,16 @@
                 'dim7': [0, 3, 6, 9]
             };
 
+            // Extended fusion intervals unlocked at 50,000+ points
+            const FUSION_EXTENSIONS = {
+                '':     [0, 4, 7, 11, 14],     // maj9
+                'm':    [0, 3, 7, 10, 14],     // m9
+                '7':    [0, 4, 7, 10, 14, 21], // 13
+                'm7':   [0, 3, 7, 10, 14, 17], // m11
+                'maj7': [0, 4, 7, 11, 14, 18], // maj7#11
+                'dim7': [0, 3, 6, 9, 14]
+            };
+
             /* ================= 20 MOST COMMON 4-CHORD PROGRESSIONS ================= */
             const PROGRESSIONS_DB = [
                 { name: 'Pop Axis (I-V-vi-IV)', chords: [{s:'C',r:0,q:''},{s:'G',r:7,q:''},{s:'Am',r:9,q:'m'},{s:'F',r:5,q:''}] },
@@ -548,8 +558,23 @@
             const RHYTHM_PATTERNS = [
                 [{ dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }],
                 [{ dur: 2, type: 'half' }, { dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }],
-                [{ dur: 1, type: 'quarter' }, { dur: 0.5, type: 'eighth' }, { dur: 0.5, type: 'eighth' }, { dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }],
-                [{ dur: 1, type: 'rest' }, { dur: 1, type: 'quarter' }, { dur: 0.5, type: 'eighth' }, { dur: 0.5, type: 'eighth' }, { dur: 1, type: 'quarter' }]
+                [{ dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }, { dur: 2, type: 'half' }],
+                [{ dur: 1, type: 'rest' }, { dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }]
+            ];
+
+            // 1,000+ pts: more 8th notes + slowly introducing triplets
+            const RHYTHM_PATTERNS_1K = [
+                [{ dur: 0.5, type: 'eighth' }, { dur: 0.5, type: 'eighth' }, { dur: 1, type: 'quarter' }, { dur: 0.5, type: 'eighth' }, { dur: 0.5, type: 'eighth' }, { dur: 1, type: 'quarter' }],
+                [{ dur: 1, type: 'quarter' }, { dur: 0.5, type: 'eighth' }, { dur: 0.5, type: 'eighth' }, { dur: 0.5, type: 'eighth' }, { dur: 0.5, type: 'eighth' }, { dur: 1, type: 'quarter' }],
+                [{ dur: 1/3, type: 'triplet' }, { dur: 1/3, type: 'triplet' }, { dur: 1/3, type: 'triplet' }, { dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }],
+                [{ dur: 1, type: 'quarter' }, { dur: 0.5, type: 'eighth' }, { dur: 0.5, type: 'eighth' }, { dur: 1/3, type: 'triplet' }, { dur: 1/3, type: 'triplet' }, { dur: 1/3, type: 'triplet' }, { dur: 1, type: 'quarter' }]
+            ];
+
+            // 10,000+ pts: 16th-note runs unlocked
+            const RHYTHM_PATTERNS_10K = [
+                [{ dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 1, type: 'quarter' }, { dur: 0.5, type: 'eighth' }, { dur: 0.5, type: 'eighth' }, { dur: 1, type: 'quarter' }],
+                [{ dur: 1, type: 'quarter' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 1/3, type: 'triplet' }, { dur: 1/3, type: 'triplet' }, { dur: 1/3, type: 'triplet' }, { dur: 1, type: 'quarter' }],
+                [{ dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 0.25, type: 'sixteenth' }, { dur: 1, type: 'quarter' }, { dur: 1, type: 'quarter' }]
             ];
 
             const STORAGE_KEY = 'scaletris_chord_rank_v1';
@@ -559,7 +584,7 @@
                 useMic: false,
                 clickEnabled: true,
                 progression: PROGRESSIONS_DB[0],
-                bpm: 80,
+                bpm: 62,
                 level: 1,
                 score: 0,
                 lives: 3,
@@ -765,7 +790,8 @@
 
             /* ================= CHORD-TONE NOTE GENERATOR ================= */
             function getChordFretCandidates(chord) {
-                const intervals = QUALITIES[chord.q] || QUALITIES[''];
+                const useFusion = state.score >= 50000;
+                const intervals = (useFusion ? FUSION_EXTENSIONS[chord.q] : QUALITIES[chord.q]) || QUALITIES[''];
                 const pcs = new Set(intervals.map(iv => (chord.r + iv) % 12));
                 const list = [];
                 for (let s = 5; s >= 0; s--) {
@@ -808,20 +834,34 @@
                 }
 
                 // Sort by closest musical interval + minimal fret jump from previous note
-                const scored = inBox.map(c => ({
-                    c,
-                    dist: Math.abs(c.midi - state.lastMidi) + Math.abs(c.fret - state.handFret) * 1.4
-                }));
-                scored.sort((a, b) => a.dist - b.dist);
+                inBox.sort((a, b) =>
+                    (Math.abs(a.midi - state.lastMidi) + Math.abs(a.fret - state.handFret)) -
+                    (Math.abs(b.midi - state.lastMidi) + Math.abs(b.fret - state.handFret))
+                );
 
-                // Choose from the top 3 closest natural voicings for melodic variety without big jumps
-                const topN = Math.min(3, scored.length);
-                const picked = scored[Math.floor(Math.random() * topN)].c;
-
-                // Smoothly glide the fretting hand toward the new note's position
+                // Pick randomly among the closest 3–4 natural neighboring notes
+                const poolSize = Math.min(4, inBox.length);
+                const picked = inBox[Math.floor(Math.random() * poolSize)];
                 state.handFret = Math.round(state.handFret * 0.7 + picked.fret * 0.3);
                 state.lastMidi = picked.midi;
                 return picked;
+            }
+
+            function pickRhythmTemplateForScore() {
+                if (state.score >= 50000) {
+                    const pool = [...RHYTHM_PATTERNS_10K, ...RHYTHM_PATTERNS_1K];
+                    return pool[Math.floor(Math.random() * pool.length)];
+                }
+                if (state.score >= 10000) {
+                    const pool = [...RHYTHM_PATTERNS_1K, ...RHYTHM_PATTERNS_10K, ...RHYTHM_PATTERNS_10K];
+                    return pool[Math.floor(Math.random() * pool.length)];
+                }
+                if (state.score >= 1000) {
+                    // Mix in more 8ths and slowly introduce triplets
+                    const pool = [...RHYTHM_PATTERNS_1K, ...RHYTHM_PATTERNS_1K, RHYTHM_PATTERNS[0]];
+                    return pool[Math.floor(Math.random() * pool.length)];
+                }
+                return RHYTHM_PATTERNS[Math.floor(Math.random() * RHYTHM_PATTERNS.length)];
             }
 
             function generateBarForChord(barIndex) {
@@ -831,7 +871,7 @@
                 state.barLines.push({ beat: barStartBeat, chordSymbol: chord.s, chordIdx });
 
                 const candidates = getChordFretCandidates(chord);
-                const template = RHYTHM_PATTERNS[Math.floor(Math.random() * RHYTHM_PATTERNS.length)];
+                const template = pickRhythmTemplateForScore();
                 let cursor = barStartBeat;
                 let beamGroupCounter = 0;
 
@@ -844,9 +884,9 @@
                     }
                     const picked = pickNaturalChordNote(candidates, i === 0);
                     let beamGroup = '';
-                    if (item.type === 'eighth') {
+                    if (item.type === 'eighth' || item.type === 'sixteenth' || item.type === 'triplet') {
                         const prev = template[i - 1];
-                        if (prev && prev.type === 'eighth') {
+                        if (prev && prev.type === item.type) {
                             beamGroup = `${barIndex}_${beamGroupCounter}`;
                         } else {
                             beamGroupCounter++;
@@ -988,7 +1028,7 @@
                 const newLevel = Math.floor(state.score / 1500) + 1;
                 if (newLevel > state.level) {
                     state.level = newLevel;
-                    state.bpm = Math.min(160, 80 + (state.level - 1) * 5);
+                    state.bpm = Math.min(160, 62 + (state.level - 1) * 5);
                     showToast(`LVL ${state.level} · ${state.bpm} BPM`, 'hit');
                 }
                 if (state.noMissStreak > 0 && state.noMissStreak % 100 === 0 && state.lives < state.maxLives) {
@@ -1055,7 +1095,7 @@
                 ctx.clearRect(0, 0, w, h);
 
                 const hitX = Math.max(115, Math.min(185, w * 0.18));
-                const beatsVisible = 8;
+                const beatsVisible = 12;
                 const pxPerBeat = (w - hitX - 24) / beatsVisible;
 
                 const tabGap = Math.max(24, Math.min(34, Math.floor(h * 0.095)));
@@ -1160,6 +1200,8 @@
 
                 // Draw Rhythm + TAB notes
                 const beamedEighths = {};
+                const beamedSixteenths = {};
+                const beamedTriplets = {};
                 const stemBaseY = tabTop - 16;
                 const stemTopY = rhythmTop + 34;
 
@@ -1178,6 +1220,12 @@
                     if (n.type === 'eighth' && n.beamGroup) {
                         if (!beamedEighths[n.beamGroup]) beamedEighths[n.beamGroup] = [];
                         beamedEighths[n.beamGroup].push({ x: x + 6, y: stemTopY, color });
+                    } else if (n.type === 'sixteenth' && n.beamGroup) {
+                        if (!beamedSixteenths[n.beamGroup]) beamedSixteenths[n.beamGroup] = [];
+                        beamedSixteenths[n.beamGroup].push({ x: x + 6, y: stemTopY, color });
+                    } else if (n.type === 'triplet' && n.beamGroup) {
+                        if (!beamedTriplets[n.beamGroup]) beamedTriplets[n.beamGroup] = [];
+                        beamedTriplets[n.beamGroup].push({ x: x + 6, y: stemTopY, color });
                     }
 
                     ctx.strokeStyle = color;
@@ -1194,20 +1242,20 @@
                     ctx.stroke();
 
                     ctx.fillStyle = n.status === 'pending' ? '#C88E4A' : color;
-                    ctx.font = '700 11px "Space Mono", monospace';
-                    ctx.fillText(n.label, x - 6, stemTopY - 8);
+                    ctx.font = '700 13px "Space Mono", monospace';
+                    ctx.fillText(n.label, x - 7, stemTopY - 8);
 
                     const ty = tabTop + n.stringIdx * tabGap;
                     ctx.fillStyle = n.status === 'hit' ? '#2ECC71' : (n.status === 'miss' ? '#A62B2B' : '#15191d');
-                    ctx.fillRect(x - 11, ty - 11, 22, 22);
+                    ctx.fillRect(x - 14, ty - 14, 28, 28);
                     ctx.strokeStyle = color;
-                    ctx.lineWidth = 1.5;
-                    ctx.strokeRect(x - 11, ty - 11, 22, 22);
+                    ctx.lineWidth = 1.8;
+                    ctx.strokeRect(x - 14, ty - 14, 28, 28);
 
                     ctx.fillStyle = (n.status === 'hit' || n.status === 'miss') ? '#0b0d0f' : '#E8E4DC';
-                    ctx.font = '700 13px "Space Mono", monospace';
+                    ctx.font = '700 16px "Space Mono", monospace';
                     const fs = String(n.fret);
-                    ctx.fillText(fs, x - (fs.length > 1 ? 8 : 4), ty + 5);
+                    ctx.fillText(fs, x - (fs.length > 1 ? 10 : 5), ty + 6);
                 }
 
                 Object.values(beamedEighths).forEach(group => {
@@ -1221,6 +1269,38 @@
                     }
                 });
 
+                Object.values(beamedSixteenths).forEach(group => {
+                    if (group.length >= 2) {
+                        ctx.strokeStyle = group[0].color;
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.moveTo(group[0].x, group[0].y);
+                        ctx.lineTo(group[group.length - 1].x, group[group.length - 1].y);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(group[0].x, group[0].y + 6);
+                        ctx.lineTo(group[group.length - 1].x, group[group.length - 1].y + 6);
+                        ctx.stroke();
+                    }
+                });
+
+                Object.values(beamedTriplets).forEach(group => {
+                    if (group.length >= 2) {
+                        const x0 = group[0].x;
+                        const x1 = group[group.length - 1].x;
+                        const y0 = group[0].y;
+                        ctx.strokeStyle = group[0].color;
+                        ctx.lineWidth = 3.5;
+                        ctx.beginPath();
+                        ctx.moveTo(x0, y0);
+                        ctx.lineTo(x1, y0);
+                        ctx.stroke();
+                        ctx.fillStyle = '#2ECC71';
+                        ctx.font = '700 11px "Space Mono", monospace';
+                        ctx.fillText('3', (x0 + x1) / 2 - 3, y0 - 16);
+                    }
+                });
+
                 requestAnimationFrame(drawFrame);
             }
 
@@ -1228,7 +1308,7 @@
             async function startGame(useMic) {
                 state.useMic = useMic;
                 state.progression = PROGRESSIONS_DB[Math.floor(Math.random() * PROGRESSIONS_DB.length)];
-                state.bpm = 80;
+                state.bpm = 62;
                 state.level = 1;
                 state.score = 0;
                 state.lives = 3;
